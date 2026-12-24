@@ -1,4 +1,4 @@
-// Complete Verified Penning & Eichmann Family Tree Dataset (1754–2026)
+// Complete Verified Penning, Eichmann & Drewes Family Tree Dataset (1754–2026)
 window.FAMILY_DATA = {
   "people": [
     {
@@ -15,7 +15,7 @@ window.FAMILY_DATA = {
       "confidence": "Confirmed",
       "living": true,
       "fatherId": "james-penning",
-      "parents": "James Penning",
+      "parents": "James Penning & Stephanie (Drewes) Penning",
       "matchNote": "Added by James Penning (living child; name and relationship only).",
       "placeIds": [],
       "sources": [
@@ -23,7 +23,8 @@ window.FAMILY_DATA = {
           "label": "Family record (provided by James Penning)",
           "url": "https://jamespenning.dev/penning-eichmann-family-tree/"
         }
-      ]
+      ],
+      "motherId": "stephanie-penning"
     },
     {
       "id": "leo-penning",
@@ -39,7 +40,7 @@ window.FAMILY_DATA = {
       "confidence": "Confirmed",
       "living": true,
       "fatherId": "james-penning",
-      "parents": "James Penning",
+      "parents": "James Penning & Stephanie (Drewes) Penning",
       "matchNote": "Added by James Penning (living child; name and relationship only).",
       "placeIds": [],
       "sources": [
@@ -47,7 +48,8 @@ window.FAMILY_DATA = {
           "label": "Family record (provided by James Penning)",
           "url": "https://jamespenning.dev/penning-eichmann-family-tree/"
         }
-      ]
+      ],
+      "motherId": "stephanie-penning"
     },
     {
       "id": "logan-penning",
@@ -63,7 +65,7 @@ window.FAMILY_DATA = {
       "confidence": "Confirmed",
       "living": true,
       "fatherId": "james-penning",
-      "parents": "James Penning",
+      "parents": "James Penning & Stephanie (Drewes) Penning",
       "matchNote": "Added by James Penning (living child; name and relationship only).",
       "placeIds": [],
       "sources": [
@@ -71,7 +73,8 @@ window.FAMILY_DATA = {
           "label": "Family record (provided by James Penning)",
           "url": "https://jamespenning.dev/penning-eichmann-family-tree/"
         }
-      ]
+      ],
+      "motherId": "stephanie-penning"
     },
     {
       "id": "sophie-penning",
@@ -87,7 +90,7 @@ window.FAMILY_DATA = {
       "confidence": "Confirmed",
       "living": true,
       "fatherId": "james-penning",
-      "parents": "James Penning",
+      "parents": "James Penning & Stephanie (Drewes) Penning",
       "matchNote": "Added by James Penning (living child; name and relationship only).",
       "placeIds": [],
       "sources": [
@@ -95,7 +98,8 @@ window.FAMILY_DATA = {
           "label": "Family record (provided by James Penning)",
           "url": "https://jamespenning.dev/penning-eichmann-family-tree/"
         }
-      ]
+      ],
+      "motherId": "stephanie-penning"
     },
     {
       "id": "maren-penning",
@@ -163,7 +167,9 @@ window.FAMILY_DATA = {
       ],
       "siblingIds": [
         "maren-penning"
-      ]
+      ],
+      "spouseId": "stephanie-penning",
+      "marriage": "Married Stephanie (Drewes) Penning"
     },
     {
       "id": "mark-penning",
@@ -1896,6 +1902,396 @@ window.FAMILY_DATA = {
           "url": "https://www.wikitree.com/search/Jane+Ostrander+Gray"
         }
       ]
+    },
+    {
+      "id": "stephanie-penning",
+      "name": "Stephanie (Drewes) Penning",
+      "shortName": "Stephanie Penning",
+      "monogram": "SP",
+      "gen": 1,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Drewes / Guyer",
+      "relationship": "Wife (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "spouseId": "james-penning",
+      "fatherId": "steve-drewes",
+      "motherId": "olivia-guyer",
+      "childrenIds": [
+        "hazel-penning",
+        "leo-penning",
+        "logan-penning",
+        "sophie-penning"
+      ],
+      "siblingIds": [
+        "dawn-creed",
+        "greg-drewes"
+      ],
+      "parents": "Steven \"Steve\" Drewes & Olivia Thelma (Guyer) Drewes",
+      "marriage": "Married James Penning",
+      "matchNote": "Confirmed daughter of Steven \"Steve\" Drewes & Olivia Thelma (Guyer) Drewes and wife of James Penning in Olivia Drewes’s 2017 obituary (living; name and relationship only).",
+      "placeIds": [
+        "west-union"
+      ],
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "dawn-creed",
+      "name": "Dawn (Drewes) Creed",
+      "shortName": "Dawn Creed",
+      "monogram": "DC",
+      "gen": 1,
+      "ahn": 0,
+      "side": "spouse",
+      "isSibling": true,
+      "siblingOf": "stephanie-penning",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Drewes / Guyer",
+      "relationship": "Sister-in-Law (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "fatherId": "steve-drewes",
+      "motherId": "olivia-guyer",
+      "siblingIds": [
+        "stephanie-penning",
+        "greg-drewes"
+      ],
+      "parents": "Steven \"Steve\" Drewes & Olivia Thelma (Guyer) Drewes",
+      "marriage": "Married Garry Creed",
+      "matchNote": "Named as surviving daughter Dawn (Garry) Creed in Olivia Drewes’s 2017 obituary (living; name and relationship only).",
+      "placeIds": [
+        "west-union"
+      ],
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "greg-drewes",
+      "name": "Gregory \"Greg\" Drewes",
+      "shortName": "Greg Drewes",
+      "monogram": "GD",
+      "gen": 1,
+      "ahn": 0,
+      "side": "spouse",
+      "isSibling": true,
+      "siblingOf": "stephanie-penning",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Drewes / Guyer",
+      "relationship": "Brother-in-Law (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "fatherId": "steve-drewes",
+      "motherId": "olivia-guyer",
+      "siblingIds": [
+        "stephanie-penning",
+        "dawn-creed"
+      ],
+      "parents": "Steven \"Steve\" Drewes & Olivia Thelma (Guyer) Drewes",
+      "marriage": "Married Julie Drewes",
+      "matchNote": "Named as surviving son Gregory (Julie) Drewes in Olivia Drewes’s 2017 obituary (living; name and relationship only).",
+      "placeIds": [
+        "west-union"
+      ],
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "steve-drewes",
+      "name": "Steven \"Steve\" Drewes",
+      "shortName": "Steve Drewes",
+      "monogram": "SD",
+      "gen": 2,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Drewes (West Union, IA)",
+      "relationship": "Father-in-Law (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "spouseId": "olivia-guyer",
+      "childId": "stephanie-penning",
+      "childrenIds": [
+        "stephanie-penning",
+        "dawn-creed",
+        "greg-drewes"
+      ],
+      "marriageYear": 1965,
+      "marriage": "10 Jul 1965 to Olivia Thelma Guyer, Zion Lutheran Church, West Union, IA (51 years)",
+      "brickWall": "drewes",
+      "matchNote": "Confirmed husband of Olivia Thelma (Guyer) Drewes and father of Dawn, Greg, and Stephanie in Olivia’s 2017 Grau Funeral Home obituary (living; privacy protected).",
+      "placeIds": [
+        "west-union"
+      ],
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        },
+        {
+          "label": "Fayette County IAGenWeb Drewes directory",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "olivia-guyer",
+      "name": "Olivia Thelma (Guyer) Drewes",
+      "shortName": "Olivia Guyer",
+      "monogram": "OG",
+      "gen": 2,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Guyer / Christianson",
+      "relationship": "Mother-in-Law",
+      "confidence": "Confirmed",
+      "years": "1945–2017",
+      "birthYear": 1945,
+      "deathYear": 2017,
+      "birth": "28 Feb 1945, West Union, Fayette County, IA",
+      "death": "14 Apr 2017 (Good Friday), Oelwein, Fayette County, IA (age 72)",
+      "burial": "Funeral at Zion Lutheran Church, West Union, IA (18 Apr 2017; Burnham-Wood-Grau FH)",
+      "marriage": "10 Jul 1965 to Steven \"Steve\" Drewes, Zion Lutheran Church, West Union, IA (51 years)",
+      "places": "West Union & Oelwein, Fayette County, IA",
+      "parents": "Aubrey Clifford Guyer & Mabel Etta Christianson",
+      "spouseId": "steve-drewes",
+      "childId": "stephanie-penning",
+      "childrenIds": [
+        "stephanie-penning",
+        "dawn-creed",
+        "greg-drewes"
+      ],
+      "fatherId": "aubrey-guyer",
+      "motherId": "mabel-christianson",
+      "placeIds": [
+        "west-union",
+        "clermont-elgin"
+      ],
+      "bio": "Lifelong resident of West Union, Iowa who ran an in-home daycare for local families for over 30 years; active in Zion Lutheran Church (WELCA) and the West Union Civic Club. Mother of Dawn (Garry) Creed, Gregory (Julie) Drewes, and Stephanie (James) Penning.",
+      "matchNote": "Full name Olivia Thelma (Guyer) Drewes, exact dates, parents Aubrey & Mable (Christensen) Guyer, and children confirmed directly in her 2017 Grau Funeral Homes obituary.",
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        },
+        {
+          "label": "Brother Ethan Guyer Sr. obituary (Waukon Standard, 2018)",
+          "url": "https://www.waukonstandard.com/"
+        }
+      ]
+    },
+    {
+      "id": "aubrey-guyer",
+      "name": "Aubrey Clifford Guyer",
+      "shortName": "Aubrey Guyer",
+      "monogram": "AG",
+      "gen": 3,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Guyer (Fayette Co., IA)",
+      "relationship": "Stephanie’s Maternal Grandfather",
+      "confidence": "Confirmed",
+      "years": "m. 1927 (50+ yrs)",
+      "birthYear": 1904,
+      "deathYear": 1985,
+      "birthApprox": true,
+      "deathApprox": true,
+      "marriageYear": 1927,
+      "birth": "Early 1900s, Fayette County, IA",
+      "marriage": "21 Aug 1927 to Mabel Etta Christianson, Clermont, Fayette County, IA (celebrated 50th anniversary Aug 1977)",
+      "places": "Dover Township, Elgin, Clermont & West Union, Fayette County, IA",
+      "parents": "Ethan Grant Guyer & Emma Josephine Nelson",
+      "spouseId": "mabel-christianson",
+      "childId": "olivia-guyer",
+      "fatherId": "ethan-guyer-sr",
+      "motherId": "emma-nelson",
+      "placeIds": [
+        "clermont-elgin",
+        "west-union"
+      ],
+      "bio": "Farmed near Elgin and Clermont in Fayette County, Iowa and was active in the National Farmers Organization and West Clermont Lutheran Church. Raised a remarkable family of 15 children with Mabel: Douglas (1928–2007), Patricia, Angeline, Rodney, Beatrice/Betty, Ethan (1936–2018), Arabella, John, Gary, Kay, Waunita, Olivia (1945–2017), Rebecca, Rachel, and Cynthia.",
+      "matchNote": "Confirmed as Olivia Drewes’s father across Olivia’s 2017 obituary, brother Ethan’s 2018 obituary, brother Douglas’s 2007 IAGenWeb record, and 1977 Clermont 50th-anniversary press notice; linked to parents Ethan Grant Guyer & Emma Josephine Nelson on FamilySearch & IAGenWeb.",
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        },
+        {
+          "label": "Son Ethan Grant Guyer Sr. obituary (2018)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        },
+        {
+          "label": "Fayette County IAGenWeb Guyer records",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "mabel-christianson",
+      "name": "Mabel Etta (Christianson) Guyer",
+      "shortName": "Mabel Christianson",
+      "monogram": "MC",
+      "gen": 3,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Christianson (IA)",
+      "relationship": "Stephanie’s Maternal Grandmother",
+      "confidence": "Confirmed",
+      "years": "m. 1927 (50+ yrs)",
+      "birthYear": 1907,
+      "deathYear": 1988,
+      "birthApprox": true,
+      "deathApprox": true,
+      "birth": "Early 1900s, Fayette County, IA",
+      "marriage": "21 Aug 1927 to Aubrey Clifford Guyer, Clermont, Fayette County, IA",
+      "places": "Clermont, Elgin & Dover Township, Fayette County, IA",
+      "parents": "Ole Christianson",
+      "spouseId": "aubrey-guyer",
+      "childId": "olivia-guyer",
+      "fatherId": "ole-christianson",
+      "placeIds": [
+        "clermont-elgin"
+      ],
+      "bio": "Daughter of Ole Christianson of the Clermont/Elgin community (spelled both Christianson and Christensen across family records). Married Aubrey Clifford Guyer in Clermont in August 1927 and raised 15 children on the family farm near Elgin.",
+      "matchNote": "Confirmed as Olivia Drewes’s mother (Mable Christensen / Mabel Etta Christianson) in Olivia’s 2017 obituary, Douglas Dinsmore Guyer’s 2007 IAGenWeb record, and Elgin Echo family columns.",
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        },
+        {
+          "label": "Fayette County IAGenWeb Guyer & Christianson records",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "ethan-guyer-sr",
+      "name": "Ethan Grant Guyer",
+      "shortName": "Ethan Guyer (b.~1864)",
+      "monogram": "EG",
+      "gen": 4,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Guyer (Dover Twp, IA)",
+      "relationship": "Stephanie’s Maternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "b. ~1864",
+      "birthYear": 1864,
+      "deathYear": null,
+      "birthApprox": true,
+      "birth": "~1864 (age 53 at son Lyle Arnold Guyer’s birth in Oct 1917)",
+      "places": "Dover Township, Eldorado, Elgin & Clermont, Fayette County, IA",
+      "spouseId": "emma-nelson",
+      "childId": "aubrey-guyer",
+      "brickWall": "guyer",
+      "placeIds": [
+        "clermont-elgin"
+      ],
+      "bio": "Fayette County, Iowa farmer in Dover Township (known locally as E.G. Guyer). Father of Aubrey Clifford, Lyle Arnold (b. 1917), Russell Eugene, Harvey Edward, Victor Millard, Jesse Elroy, and Rose Caroline Guyer with Emma Josephine Nelson.",
+      "matchNote": "Confirmed as father of Aubrey Clifford Guyer and husband of Emma Josephine Nelson in FamilySearch Fayette County records and IAGenWeb.",
+      "sources": [
+        {
+          "label": "FamilySearch: Ethan Grant Guyer & Emma Josephine Nelson",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Ethan+Grant&q.surname=Guyer"
+        },
+        {
+          "label": "Fayette County IAGenWeb records",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "emma-nelson",
+      "name": "Emma Josephine (Nelson) Guyer",
+      "shortName": "Emma Nelson",
+      "monogram": "EN",
+      "gen": 4,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Nelson (Fayette Co., IA)",
+      "relationship": "Stephanie’s Maternal Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "b. ~1876",
+      "birthYear": 1876,
+      "deathYear": null,
+      "birthApprox": true,
+      "birth": "~1876 (age 41 at son Lyle Arnold Guyer’s birth in Oct 1917)",
+      "places": "Dover Township, Clermont & Elgin, Fayette County, IA",
+      "spouseId": "ethan-guyer-sr",
+      "childId": "aubrey-guyer",
+      "brickWall": "guyer",
+      "placeIds": [
+        "clermont-elgin"
+      ],
+      "bio": "Wife of Ethan Grant Guyer and mother of Aubrey Clifford Guyer and his siblings in Dover Township, Fayette County, Iowa.",
+      "matchNote": "Confirmed as Aubrey Clifford Guyer’s mother and Ethan Grant Guyer’s wife in FamilySearch and Fayette County IAGenWeb records.",
+      "sources": [
+        {
+          "label": "FamilySearch: Emma Josephine Nelson Guyer",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Emma+Josephine&q.surname=Nelson"
+        }
+      ]
+    },
+    {
+      "id": "ole-christianson",
+      "name": "Ole Christianson",
+      "shortName": "Ole Christianson",
+      "monogram": "OC",
+      "gen": 4,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Christianson (Norway → IA)",
+      "relationship": "Stephanie’s Maternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "fl. 1900s–1940s",
+      "birthYear": 1878,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Clermont & Elgin, Fayette County, IA",
+      "childId": "mabel-christianson",
+      "brickWall": "christianson",
+      "placeIds": [
+        "clermont-elgin"
+      ],
+      "bio": "Resident of the Clermont and Elgin, Iowa Lutheran community; father of Mabel Etta (Guyer), Frances (married Robert Sperry at Clermont Lutheran Church in Sep 1937), Thelma (Olivia’s middle namesake), and Ethan Christianson. (Distinct from the childless 1855-born Ole Christianson of Gunder, IA.)",
+      "matchNote": "Documented as father of Mabel Etta Christianson, Frances Sperry, Thelma, and Ethan in Fayette County IAGenWeb, Elgin Echo, and Fayette County Leader archives.",
+      "sources": [
+        {
+          "label": "Fayette County IAGenWeb archives",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
     }
   ],
   "branches": {
@@ -1940,6 +2336,13 @@ window.FAMILY_DATA = {
       "color": "#A78BFA",
       "lightColor": "#7C3AED",
       "line": "maternal"
+    },
+    "drewes-guyer": {
+      "label": "Drewes & Guyer",
+      "short": "West Union & Elgin, IA",
+      "color": "#34D399",
+      "lightColor": "#059669",
+      "line": "spouse"
     }
   },
   "mapMarkers": [
@@ -2070,6 +2473,22 @@ window.FAMILY_DATA = {
       "label": "Elkader, Clayton Co., IA",
       "detail": "1900 marriage of James Edward Grapes Sr. & Augusta Lamphiear; home of Ambrose & Edith Lamphiear.",
       "category": "Grapes & Lamphiear"
+    },
+    {
+      "id": "west-union",
+      "lat": 42.963,
+      "lng": -91.808,
+      "label": "West Union, Fayette Co., IA",
+      "detail": "Home of Steve & Olivia Drewes (m. 1965, Zion Lutheran Church), where Dawn, Greg & Stephanie grew up.",
+      "category": "Drewes & Guyer"
+    },
+    {
+      "id": "clermont-elgin",
+      "lat": 42.987,
+      "lng": -91.648,
+      "label": "Clermont & Elgin, Fayette Co., IA",
+      "detail": "Home of Ethan & Emma Guyer (~1864), Ole Christianson, and Aubrey & Mabel Guyer’s farm (15 children).",
+      "category": "Drewes & Guyer"
     }
   ],
   "placeNotes": {
@@ -2152,6 +2571,16 @@ window.FAMILY_DATA = {
       "title": "Elkader, Clayton County, Iowa",
       "era": "1874–1920",
       "summary": "Northeast Iowa county seat where Ambrose Bradley Lamphiear lived until 1920 and where James Edward Grapes Sr. married Augusta Ellen Lamphiear on 1 December 1900."
+    },
+    "west-union": {
+      "title": "West Union, Fayette County, Iowa",
+      "era": "1945–2017",
+      "summary": "Hometown of Stephanie (Drewes) Penning, Dawn Creed, and Greg Drewes. Steve Drewes and Olivia Thelma Guyer married at Zion Lutheran Church in West Union on 10 July 1965 and shared 51 years here; Olivia ran an in-home daycare for over 30 years."
+    },
+    "clermont-elgin": {
+      "title": "Clermont, Elgin & Dover Township, Fayette County, Iowa",
+      "era": "1864–2018",
+      "summary": "Heart of Olivia’s Guyer and Christianson roots: Ethan Grant Guyer (b. ~1864) and Emma Josephine Nelson farmed Dover Township; Ole Christianson raised Mabel, Frances, Thelma, and Ethan nearby; Aubrey Clifford Guyer and Mabel Etta Christianson married in Clermont in 1927 and raised 15 children near Elgin."
     }
   },
   "migrationArcs": [
@@ -2244,6 +2673,15 @@ window.FAMILY_DATA = {
       "year": 1874,
       "label": "Ambrose Bradley Lamphiear settles in Elkader, Clayton County, IA",
       "era": "1870s"
+    },
+    {
+      "id": "arc-clermont-westunion",
+      "from": "clermont-elgin",
+      "to": "west-union",
+      "branch": "drewes-guyer",
+      "year": 1965,
+      "label": "Guyer & Christianson roots in Elgin/Clermont unite with the Drewes family in West Union, IA",
+      "era": "1927–1965"
     }
   ],
   "timelineEvents": [
@@ -2338,6 +2776,15 @@ window.FAMILY_DATA = {
       "branch": "gieser-flatten"
     },
     {
+      "year": 1927,
+      "endYear": 1945,
+      "lead": "1927–1945",
+      "title": "Clermont & Elgin, Fayette County, Iowa",
+      "detail": "Aubrey Clifford Guyer (son of Ethan & Emma Guyer) marries Mabel Etta Christianson (daughter of Ole Christianson) in Clermont (1927) and raises 15 children, including Olivia (b. 1945).",
+      "placeId": "clermont-elgin",
+      "branch": "drewes-guyer"
+    },
+    {
       "year": 1929,
       "endYear": 1950,
       "lead": "1929–1950",
@@ -2363,6 +2810,15 @@ window.FAMILY_DATA = {
       "detail": "Rocky and Lois Penning build their family in Austin, MN; Willie and Eleanor Eichmann spend 66 years together and retire to Sioux Falls, SD.",
       "placeId": "salem-sf",
       "branch": "eichmann-horning"
+    },
+    {
+      "year": 1965,
+      "endYear": 2017,
+      "lead": "1965–2017",
+      "title": "West Union, Fayette County, Iowa",
+      "detail": "Steven \"Steve\" Drewes marries Olivia Thelma Guyer at Zion Lutheran Church (1965); they spend 51 years in West Union raising Dawn, Greg, and Stephanie.",
+      "placeId": "west-union",
+      "branch": "drewes-guyer"
     }
   ],
   "historicalEras": [
@@ -2528,6 +2984,54 @@ window.FAMILY_DATA = {
         "Chester B. Grapes Jr.",
         "Kenny Marquardt (half-brother)"
       ]
+    },
+    {
+      "line": "spouse",
+      "title": "Stephanie’s Maternal Aunts & Uncles (Olivia’s 14 Siblings)",
+      "source": "Ethan Guyer Sr. (2018) & Douglas Guyer (2007) obituaries",
+      "items": [
+        "Douglas Dinsmore Guyer (1928–2007)",
+        "Ethan Grant Guyer Sr. (1936–2018)",
+        "Angeline (Carl) Andrews",
+        "Rodney (Doris) Guyer",
+        "Betty (Paul) Benjegerdes",
+        "Kay (Allen) Benkhen",
+        "John (Ellen) Guyer",
+        "Gary Guyer",
+        "Waunita (Harry) Pape",
+        "Rebecca (Bob) Kehner",
+        "Rachel (Gary) Woodson",
+        "Cynthia (Dale) Bilden",
+        "Patty Hoffman (dec.)",
+        "Arabella Kleppe (dec.)"
+      ]
+    },
+    {
+      "line": "spouse",
+      "title": "Drewes Nieces, Nephews & Grandchildren of Steve & Olivia",
+      "source": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+      "items": [
+        "Garry Creed (brother-in-law)",
+        "Julie Drewes (sister-in-law)",
+        "Bethany, Kyle, Tyler & Hannah Creed",
+        "Sean & Daniel Drewes"
+      ]
+    },
+    {
+      "line": "spouse",
+      "title": "Aubrey & Mabel’s Extended Siblings (Elgin & Clermont, IA)",
+      "source": "FamilySearch, IAGenWeb & Elgin Echo archives",
+      "items": [
+        "Lyle Arnold Guyer (1917–1989)",
+        "Russell Eugene Guyer",
+        "Harvey Edward Guyer",
+        "Victor Millard Guyer",
+        "Jesse Elroy Guyer",
+        "Rose Caroline Guyer",
+        "Frances (Christianson) Sperry",
+        "Thelma Christianson",
+        "Ethan Christianson"
+      ]
     }
   ],
   "deadEnds": [
@@ -2633,6 +3137,45 @@ window.FAMILY_DATA = {
       "recordsNeeded": [
         "Arkivalieronline Tybjerg Parish Books",
         "1834–1880 Danish Censuses"
+      ]
+    },
+    {
+      "id": "drewes",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "surname": "Drewes",
+      "personId": "steve-drewes",
+      "title": "Steven \"Steve\" Drewes’s Parents (West Union, Fayette Co., IA)",
+      "detail": "Fayette County IAGenWeb documents two prominent West Union Drewes couples of the right generation: (1) Rodney H. Drewes (1915–2004) & Gertrude E. Koester (1915–2000) [descended from John Diedrich Drewes 1889–1966 & Verna Grafenberg, and Henry Drews & Adelaide Ney of Eldorado]; and (2) Raymond Fritz Drewes (1909–1993) & Helen M. Blockhus (1910–2001). Confirming Steve’s parents’ names will immediately unlock 3–4 additional generations back to 1825 Anna Drewes (St. Peter’s, Eldorado).",
+      "recordsNeeded": [
+        "Confirm Steve’s Parents’ Names",
+        "1950 U.S. Census (West Union, IA)"
+      ]
+    },
+    {
+      "id": "guyer",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "surname": "Guyer & Nelson",
+      "personId": "ethan-guyer-sr",
+      "title": "Ethan Grant Guyer (b. ~1864) & Emma Josephine Nelson (b. ~1876)",
+      "detail": "Farmed Dover Township, Fayette County, IA. WikiTree documents pioneer Ishmael Guyer & Mary (Bell) from Keighley, Yorkshire, England settling in Fayette, IA—checking the 1870/1880/1900 Fayette County censuses will test whether Ethan Grant Guyer descends from that Yorkshire line and reveal Emma Nelson’s parents.",
+      "recordsNeeded": [
+        "1870/1880/1900 Fayette Co., IA Census",
+        "Ethan & Emma Marriage Record"
+      ]
+    },
+    {
+      "id": "christianson",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "surname": "Christianson",
+      "personId": "ole-christianson",
+      "title": "Ole Christianson (Clermont / Elgin, Fayette Co., IA)",
+      "detail": "Father of Mabel Etta (Guyer), Frances (Sperry), Thelma, and Ethan Christianson. Needs 1910/1920/1930 Fayette County census to confirm his wife’s maiden name, birth year, and Norwegian parish of origin (separate from the childless 1855 Gunder, IA Ole Christianson).",
+      "recordsNeeded": [
+        "1910/1920/1930 Fayette Co. Census",
+        "West Clermont Lutheran Parish Records"
       ]
     }
   ],

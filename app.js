@@ -56,6 +56,7 @@
     layout: { nodes: new Map(), frontiers: [], edges: [], marriages: [], bounds: { w: 2600, h: 1600 }, genPositions: new Map() },
 
     // Fan chart
+    fanRoot: "combined", // "combined" | "james-penning" | "stephanie-penning"
     fanMode: "adaptive", // "adaptive" | "ahnentafel"
     fanShowFrontiers: true,
 
@@ -112,12 +113,11 @@
   function getLineageToRoot(personId) {
     const start = PEOPLE_BY_ID.get(personId);
     if (!start) return [];
-    // Children (Gen 0): trace [child, james-penning]
     if (start.gen === 0) {
       const james = PEOPLE_BY_ID.get("james-penning");
-      return james ? [start, james] : [start];
+      const steph = PEOPLE_BY_ID.get("stephanie-penning");
+      return [start, james, steph].filter(Boolean);
     }
-    // Sister Maren (Gen 1 sibling): highlight Maren + parents Mark & Cathy
     if (start.isSibling) {
       return [start];
     }
@@ -129,7 +129,16 @@
       chain.push(cur);
       cur = cur.childId ? PEOPLE_BY_ID.get(cur.childId) : null;
     }
-    return chain; // [ancestor, ..., james-penning]
+    return chain; // [ancestor, ..., james-penning or stephanie-penning]
+  }
+
+  function passesFilters(person) {
+    if (state.lineFilter === "paternal" && person.line !== "paternal" && person.line !== "root") return false;
+    if (state.lineFilter === "maternal" && person.line !== "maternal" && person.line !== "root") return false;
+    if (state.lineFilter === "spouse" && person.line !== "spouse" && person.gen !== 0) return false;
+    if (state.confFilter !== "all" && person.confidence !== state.confFilter) return false;
+    if (state.branchHighlight && person.branch !== state.branchHighlight && person.branch !== "root") return false;
+    return true;
   }
 
   function getPathIdSet(personId) {
@@ -142,14 +151,6 @@
       return s;
     }
     return new Set(getLineageToRoot(personId).map((x) => x.id));
-  }
-
-  function passesFilters(person) {
-    if (state.lineFilter === "paternal" && person.line !== "paternal" && person.line !== "root") return false;
-    if (state.lineFilter === "maternal" && person.line !== "maternal" && person.line !== "root") return false;
-    if (state.confFilter !== "all" && person.confidence !== state.confFilter) return false;
-    if (state.branchHighlight && person.branch !== state.branchHighlight && person.branch !== "root") return false;
-    return true;
   }
 
   function estimateDeathForTimeline(p) {
@@ -297,25 +298,42 @@
     }
 
     assignSlot("james-penning", false);
+    cursor += 1.4; // clean architectural breathing room between James’s & Stephanie’s lineages
+    assignSlot("stephanie-penning", false);
 
-    // Place Sister Maren Penning cleanly right next to James in Gen 1
+    // Place Sister Maren Penning cleanly right below James in Gen 1
     const jamesNode = nodes.get("james-penning");
+    const stephNode = nodes.get("stephanie-penning");
     const maren = PEOPLE_BY_ID.get("maren-penning");
     if (jamesNode && maren) {
       const mx = isHoriz ? jamesNode.x : jamesNode.x + COL_STEP;
-      const my = isHoriz ? jamesNode.y + ROW_STEP + 10 : jamesNode.y;
+      const my = isHoriz ? jamesNode.y + ROW_STEP + 6 : jamesNode.y;
       nodes.set(maren.id, { person: maren, x: mx, y: my, w: CARD_W, h: CARD_H, slot: jamesNode.slot + 1 });
     }
 
-    // Place Gen 0 Children (Hazel, Leo, Logan, Sophie) cleanly in Column 0 / Bottom Row centered around James
+    // Place Stephanie’s siblings (Dawn & Greg) cleanly right below Stephanie in Gen 1
+    const stephSibs = ["dawn-creed", "greg-drewes"];
+    if (stephNode) {
+      stephSibs.forEach((sid, idx) => {
+        const sp = PEOPLE_BY_ID.get(sid);
+        if (!sp) return;
+        const sx = isHoriz ? stephNode.x : stephNode.x + (idx + 1) * COL_STEP;
+        const sy = isHoriz ? stephNode.y + (idx + 1) * (ROW_STEP + 4) : stephNode.y;
+        nodes.set(sp.id, { person: sp, x: sx, y: sy, w: CARD_W, h: CARD_H, slot: stephNode.slot + idx + 1 });
+      });
+    }
+
+    // Place Gen 0 Children (Hazel, Leo, Logan, Sophie) cleanly in Column 0 / Bottom Row centered between James & Stephanie
     const childIds = ["hazel-penning", "leo-penning", "logan-penning", "sophie-penning"];
-    if (jamesNode) {
+    if (jamesNode && stephNode) {
+      const midY = (jamesNode.y + stephNode.y) / 2;
+      const midX = (jamesNode.x + stephNode.x) / 2;
       childIds.forEach((cid, idx) => {
         const cp = PEOPLE_BY_ID.get(cid);
         if (!cp) return;
         const offset = idx - (childIds.length - 1) / 2;
-        const cx = isHoriz ? PAD_X : jamesNode.x + offset * (CARD_W + 24);
-        const cy = isHoriz ? jamesNode.y + offset * 98 : jamesNode.y + ROW_STEP;
+        const cx = isHoriz ? PAD_X : midX + offset * (CARD_W + 24);
+        const cy = isHoriz ? midY + offset * 98 : Math.max(jamesNode.y, stephNode.y) + ROW_STEP;
         nodes.set(cp.id, { person: cp, x: cx, y: cy, w: CARD_W, h: CARD_H, slot: idx });
       });
     }
@@ -330,9 +348,9 @@
         edges.push({ from: node, to: fNode, parentId: fNode.person.id, childId: p.id, branch: p.gen === 0 ? "root" : fNode.person.branch });
       }
       if (mNode) {
-        edges.push({ from: node, to: mNode, parentId: mNode.person.id, childId: p.id, branch: mNode.person.branch });
+        edges.push({ from: node, to: mNode, parentId: mNode.person.id, childId: p.id, branch: p.gen === 0 ? "drewes-guyer" : mNode.person.branch });
       }
-      if (!p.isSibling && fNode && mNode && fNode.person.marriageYear) {
+      if (!p.isSibling && p.gen > 0 && fNode && mNode && fNode.person.marriageYear) {
         const mx = isHoriz
           ? (node.x + node.w + fNode.x) / 2
           : (fNode.x + fNode.w / 2 + mNode.x + mNode.w / 2) / 2;
@@ -557,13 +575,14 @@
     const banner = document.getElementById("bloodlineBanner");
     const bannerText = document.getElementById("bloodlineText");
     const clearBtn = document.getElementById("bloodlineClear");
-    if (activeFocusId && activeFocusId !== "james-penning" && focusPerson) {
+    if (activeFocusId && activeFocusId !== "james-penning" && activeFocusId !== "stephanie-penning" && focusPerson) {
       if (focusPerson.gen === 0) {
-        bannerText.innerHTML = `<strong>Next Generation:</strong> ${escapeHtml(focusPerson.shortName)} &rarr; James Penning`;
+        bannerText.innerHTML = `<strong>Next Generation:</strong> ${escapeHtml(focusPerson.shortName)} &rarr; James Penning &amp; Stephanie (Drewes) Penning`;
       } else if (focusPerson.isSibling) {
-        bannerText.innerHTML = `<strong>Sibling:</strong> Maren Penning &rarr; Mark Penning &amp; Cathy Eichmann`;
+        const parentLabel = focusPerson.side === "spouse" ? "Steve &amp; Olivia Drewes" : "Mark Penning &amp; Cathy Eichmann";
+        bannerText.innerHTML = `<strong>Sibling:</strong> ${escapeHtml(focusPerson.shortName)} &rarr; ${parentLabel}`;
       } else {
-        const chain = getLineageToRoot(activeFocusId).reverse(); // James → ... → Ancestor
+        const chain = getLineageToRoot(activeFocusId).reverse();
         bannerText.innerHTML = `<strong>${chain.length - 1} gen path:</strong> ` + chain.map((c) => escapeHtml(c.shortName)).join(" &rarr; ");
       }
       banner.hidden = false;
@@ -850,11 +869,17 @@
     const cy = 500;
     const START_ANGLE = -188;
     const END_ANGLE = 8;
-    const TOTAL_SPAN = END_ANGLE - START_ANGLE; // 196 deg
+    const TOTAL_SPAN = END_ANGLE - START_ANGLE;
 
-    const RING_RADII = [0, 58, 108, 158, 208, 258, 308, 354, 398, 442];
+    const isCombined = state.fanRoot === "combined";
+    const isStephOnly = state.fanRoot === "stephanie-penning";
+    // RING_RADII[0] = core radius; ringDepth d draws from RING_RADII[d-1] to RING_RADII[d]
+    const RING_RADII = isCombined
+      ? [54, 94, 134, 174, 214, 254, 294, 334, 374, 412, 448]
+      : isStephOnly
+      ? [64, 136, 210, 286, 364]
+      : [56, 104, 152, 200, 248, 296, 344, 388, 430];
 
-    // Compute adaptive weights
     const weights = new Map();
     function computeWeight(id) {
       const p = PEOPLE_BY_ID.get(id);
@@ -870,71 +895,79 @@
       return total;
     }
     computeWeight("james-penning");
+    computeWeight("stephanie-penning");
 
     const sectors = [];
     const frontierCaps = [];
 
-    function traverseAdaptive(id, a0, a1) {
+    function traverseAdaptive(id, a0, a1, ringDepth) {
       const p = PEOPLE_BY_ID.get(id);
       if (!p) return;
-      if (p.gen > 1) {
-        sectors.push({ person: p, a0, a1, r0: RING_RADII[p.gen - 1], r1: RING_RADII[p.gen] });
+      if (ringDepth >= 1 && ringDepth < RING_RADII.length) {
+        sectors.push({ person: p, a0, a1, r0: RING_RADII[ringDepth - 1], r1: RING_RADII[ringDepth], ringDepth });
       }
       if (p.fatherId || p.motherId) {
         const fw = p.fatherId ? weights.get(p.fatherId) : 0;
         const mw = p.motherId ? weights.get(p.motherId) : 0;
         const sum = fw + mw;
         const mid = a0 + ((a1 - a0) * fw) / sum;
-        if (p.fatherId) traverseAdaptive(p.fatherId, a0, mid);
-        if (p.motherId) traverseAdaptive(p.motherId, mid, a1);
+        if (p.fatherId) traverseAdaptive(p.fatherId, a0, mid, ringDepth + 1);
+        if (p.motherId) traverseAdaptive(p.motherId, mid, a1, ringDepth + 1);
       } else if (state.fanShowFrontiers && p.brickWall) {
         const lead = DEAD_ENDS_BY_ID.get(p.brickWall);
-        if (lead && p.gen < 9) {
+        if (lead && ringDepth < RING_RADII.length - 1) {
           frontierCaps.push({
             person: p,
             lead,
             a0: a0 + 0.5,
             a1: a1 - 0.5,
-            r0: RING_RADII[p.gen] + 4,
-            r1: RING_RADII[p.gen] + 18
+            r0: RING_RADII[ringDepth] + 4,
+            r1: RING_RADII[ringDepth] + 18
           });
         }
       }
     }
 
-    function traverseAhnentafel() {
-      for (const p of PEOPLE) {
-        if (p.gen <= 1 || !p.ahn) continue;
-        const slotsInGen = Math.pow(2, p.gen - 1);
-        const idx = p.ahn - slotsInGen;
-        const step = TOTAL_SPAN / slotsInGen;
-        const a0 = START_ANGLE + idx * step;
-        const a1 = a0 + step;
-        sectors.push({ person: p, a0, a1, r0: RING_RADII[p.gen - 1], r1: RING_RADII[p.gen] });
-        if (state.fanShowFrontiers && p.brickWall && !p.fatherId && !p.motherId && p.gen < 9) {
-          const lead = DEAD_ENDS_BY_ID.get(p.brickWall);
-          if (lead) {
-            frontierCaps.push({ person: p, lead, a0, a1, r0: RING_RADII[p.gen] + 4, r1: RING_RADII[p.gen] + 16 });
-          }
+    function traverseBinary(id, a0, a1, ringDepth) {
+      const p = PEOPLE_BY_ID.get(id);
+      if (!p) return;
+      if (ringDepth >= 1 && ringDepth < RING_RADII.length) {
+        sectors.push({ person: p, a0, a1, r0: RING_RADII[ringDepth - 1], r1: RING_RADII[ringDepth], ringDepth });
+      }
+      const mid = (a0 + a1) / 2;
+      if (p.fatherId) traverseBinary(p.fatherId, a0, mid, ringDepth + 1);
+      if (p.motherId) traverseBinary(p.motherId, mid, a1, ringDepth + 1);
+      if (!p.fatherId && !p.motherId && state.fanShowFrontiers && p.brickWall) {
+        const lead = DEAD_ENDS_BY_ID.get(p.brickWall);
+        if (lead && ringDepth < RING_RADII.length - 1) {
+          frontierCaps.push({ person: p, lead, a0, a1, r0: RING_RADII[ringDepth] + 4, r1: RING_RADII[ringDepth] + 16 });
         }
       }
     }
 
-    if (state.fanMode === "adaptive") {
-      traverseAdaptive("james-penning", START_ANGLE, END_ANGLE);
+    const walker = state.fanMode === "adaptive" ? traverseAdaptive : traverseBinary;
+    if (isCombined) {
+      const jW = weights.get("james-penning") || 1;
+      const sW = Math.max(jW * 0.42, weights.get("stephanie-penning") || 1);
+      const splitAngle = state.fanMode === "adaptive"
+        ? START_ANGLE + TOTAL_SPAN * (jW / (jW + sW))
+        : START_ANGLE + TOTAL_SPAN / 2;
+      walker("james-penning", START_ANGLE, splitAngle, 1);
+      walker("stephanie-penning", splitAngle, END_ANGLE, 1);
+    } else if (isStephOnly) {
+      walker("stephanie-penning", START_ANGLE, END_ANGLE, 0);
     } else {
-      traverseAhnentafel();
+      walker("james-penning", START_ANGLE, END_ANGLE, 0);
     }
 
     const isDark = state.theme === "dark";
-    const strokeCol = isDark ? "#0b0e15" : "#faf8f3";
     const textCol = isDark ? "#f4f5f8" : "#14161c";
     const subCol = isDark ? "rgba(255,255,255,0.68)" : "rgba(20,22,28,0.72)";
 
     let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
 
     // Subtle concentric guide rings
-    for (let g = 2; g <= 9; g++) {
+    for (let g = 1; g < RING_RADII.length; g++) {
       const r = RING_RADII[g];
       const p1 = polarToCartesian(cx, cy, r, START_ANGLE);
       const p2 = polarToCartesian(cx, cy, r, END_ANGLE);
@@ -954,31 +987,30 @@
       const midR = (s.r0 + s.r1) / 2;
       const pos = polarToCartesian(cx, cy, midR, midA);
 
-      // Determine label orientation & truncation
       let labelHtml = "";
-      if (span >= 7) {
-        const tangential = span > 26 || p.gen <= 3;
+      if (span >= 6.2) {
+        const tangential = span > 24 || s.ringDepth <= 2;
         let rot = tangential ? midA + 90 : midA;
         if (rot > 90) rot -= 180;
         if (rot < -90) rot += 180;
         const maxChars = tangential ? Math.floor(span * 0.45) : 13;
-        let nameStr = p.shortName.replace(/"[^"]*"\s*/g, "");
+        let nameStr = p.shortName.replace(/"[^"]*"\s*/g, "").replace(/\s*\(b\..*?\)/g, "");
         if (nameStr.length > maxChars) {
           const parts = nameStr.split(" ");
           nameStr = parts[0].length <= maxChars ? parts[0] : nameStr.slice(0, Math.max(4, maxChars - 1)) + "…";
         }
-        const fSize = p.gen <= 3 ? 11.5 : p.gen <= 5 ? 10.2 : 9.2;
+        const fSize = s.ringDepth <= 2 ? 11.2 : s.ringDepth <= 5 ? 10 : 9;
         labelHtml = `
           <text x="${pos.x.toFixed(1)}" y="${pos.y.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${pos.x.toFixed(1)} ${pos.y.toFixed(1)})"
             text-anchor="middle" dominant-baseline="central" fill="${textCol}" font-size="${fSize}" font-weight="600" style="pointer-events:none;">
             ${escapeHtml(nameStr)}
           </text>
         `;
-        if (tangential && p.years && p.gen <= 4) {
+        if (tangential && p.years && s.ringDepth <= 3 && (s.r1 - s.r0) >= 44) {
           const yrPos = polarToCartesian(cx, cy, midR - 13, midA);
           labelHtml += `
             <text x="${yrPos.x.toFixed(1)}" y="${yrPos.y.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${yrPos.x.toFixed(1)} ${yrPos.y.toFixed(1)})"
-              text-anchor="middle" dominant-baseline="central" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8.5" style="pointer-events:none;">
+              text-anchor="middle" dominant-baseline="central" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8.2" style="pointer-events:none;">
               ${escapeHtml(p.years)}
             </text>
           `;
@@ -1003,22 +1035,44 @@
       `;
     }
 
-    // Core medallion: James Penning
-    const rootCol = branchColor("root");
-    svg += `
-      <g class="fan-wedge" data-id="james-penning">
-        <circle cx="${cx}" cy="${cy}" r="54" fill="${rootCol}" fill-opacity="${isDark ? 0.24 : 0.18}" stroke="${rootCol}" stroke-width="2" />
-        <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="19">James</text>
-        <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="17">Penning</text>
-        <text x="${cx}" y="${cy + 29}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8">GEN I · ROOT</text>
-      </g>
-    `;
+    // Core medallion
+    const rootCol = isStephOnly ? branchColor("drewes-guyer") : branchColor("root");
+    const coreR = RING_RADII[0] - 2;
+    if (isCombined) {
+      svg += `
+        <g class="fan-wedge" data-id="hazel-penning">
+          <circle cx="${cx}" cy="${cy}" r="${coreR}" fill="${rootCol}" fill-opacity="${isDark ? 0.24 : 0.18}" stroke="${rootCol}" stroke-width="2" />
+          <text x="${cx}" y="${cy - 11}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="17">Hazel · Leo</text>
+          <text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="16">Logan · Sophie</text>
+          <text x="${cx}" y="${cy + 27}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="7.5">GEN 0 · CHILDREN</text>
+        </g>
+      `;
+    } else if (isStephOnly) {
+      svg += `
+        <g class="fan-wedge" data-id="stephanie-penning">
+          <circle cx="${cx}" cy="${cy}" r="${coreR}" fill="${rootCol}" fill-opacity="${isDark ? 0.24 : 0.18}" stroke="${rootCol}" stroke-width="2" />
+          <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="20">Stephanie</text>
+          <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="17">Penning</text>
+          <text x="${cx}" y="${cy + 31}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8">NÉE DREWES</text>
+        </g>
+      `;
+    } else {
+      svg += `
+        <g class="fan-wedge" data-id="james-penning">
+          <circle cx="${cx}" cy="${cy}" r="${coreR}" fill="${rootCol}" fill-opacity="${isDark ? 0.24 : 0.18}" stroke="${rootCol}" stroke-width="2" />
+          <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="19">James</text>
+          <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="17">Penning</text>
+          <text x="${cx}" y="${cy + 29}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8">GEN I · ROOT</text>
+        </g>
+      `;
+    }
 
     // Generation ring ticks along right horizon
-    for (let g = 2; g <= 9; g++) {
+    for (let g = 1; g < RING_RADII.length; g++) {
       const r = (RING_RADII[g - 1] + RING_RADII[g]) / 2;
       const pt = polarToCartesian(cx, cy, r, END_ANGLE + 5);
-      svg += `<text x="${pt.x.toFixed(1)}" y="${pt.y.toFixed(1)}" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="start">G${g}</text>`;
+      const label = isCombined ? `G${g}` : `G${g + 1}`;
+      svg += `<text x="${pt.x.toFixed(1)}" y="${pt.y.toFixed(1)}" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="start">${label}</text>`;
     }
 
     svg += `</svg>`;
@@ -1030,8 +1084,10 @@
           return cp ? `<button class="fan-desc-chip" data-open="${cp.id}">${escapeHtml(cp.shortName.split(" ")[0])}</button>` : "";
         }).join("")}
         <span class="fan-desc-sep"></span>
-        <span class="fan-desc-label">Sister</span>
-        <button class="fan-desc-chip" data-open="maren-penning">Maren Penning</button>
+        <span class="fan-desc-label">Siblings</span>
+        <button class="fan-desc-chip" data-open="maren-penning">Maren</button>
+        <button class="fan-desc-chip" style="border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1);" data-open="dawn-creed">Dawn</button>
+        <button class="fan-desc-chip" style="border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1);" data-open="greg-drewes">Greg</button>
       </div>
     `;
     wrap.innerHTML = svg + familyBarHtml;
@@ -1302,6 +1358,7 @@
     if (cat === "Penning & Weber") return "penning-weber";
     if (cat === "Hansen & Andersen") return "hansen-andersen";
     if (cat === "Grapes & Lamphiear") return "grapes-bramow";
+    if (cat === "Drewes & Guyer") return "drewes-guyer";
     return "eichmann-horning";
   }
 
@@ -1402,14 +1459,18 @@
       juniata: [14, -10],
       bayham: [14, -10],
       galena: [14, 14],
-      elkader: [14, 0]
+      elkader: [14, 0],
+      "west-union": [-14, -12],
+      "clermont-elgin": [14, -10]
     };
 
     const shortLabels = {
       myrtle: "Myrtle",
       glenville: "Glenville",
       "salem-sf": "Salem / Sioux Falls",
-      juniata: "Juniata Co., PA"
+      juniata: "Juniata Co., PA",
+      "west-union": "West Union",
+      "clermont-elgin": "Clermont & Elgin"
     };
 
     MARKERS.forEach((m, idx) => {
@@ -1423,7 +1484,7 @@
       const showLabel = isSelected ||
         (state.atlasRegion === "transatlantic" && ["zirkwitz", "tybjerg", "baltimore", "austin", "salem-sf", "santa-rosa"].includes(m.id)) ||
         (state.atlasRegion === "europe") ||
-        (state.atlasRegion === "america" && !["myrtle", "glenville", "elkader"].includes(m.id));
+        (state.atlasRegion === "america" && !["myrtle", "glenville", "elkader", "clermont-elgin"].includes(m.id));
 
       svg += `
         <g class="atlas-pin" data-place="${m.id}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
@@ -1563,8 +1624,8 @@
   }
 
   // ==================== VIEW 5: EDITORIAL CHRONICLE & RESEARCH VAULT ====================
-  function inlineLink(id, label, maternal = false) {
-    return `<button class="inline-person-link ${maternal ? "maternal" : ""}" data-person="${id}">${escapeHtml(label)}</button>`;
+  function inlineLink(id, label, variant = "") {
+    return `<button class="inline-person-link ${variant}" data-person="${id}">${escapeHtml(label)}</button>`;
   }
 
   function renderChronicle() {
@@ -1580,8 +1641,14 @@
       <article class="story-card">
         <span class="eyebrow" style="color:var(--branch-eichmann);">Maternal Line &middot; 7 Generations &middot; 1815–2026</span>
         <h3>Story of the Eichmann &amp; Grapes Line</h3>
-        <p>Your maternal grandfather’s line begins in the records in Gerzlow, Kreis Soldin, in the Neumark region of Brandenburg, Prussia (now Jarosławsko, Poland), where ${inlineLink("ludwig-eichman", "Ludwig John Eichman", true)} was born in 1852 (brother to Frederich J. and August Eichman) and married ${inlineLink("ernestine-schultz", "Ernestine Wilhelmina “Minnie” Schultz", true)} (b. May 1857) in 1879. They immigrated through Baltimore in 1883 with eldest daughter Emelie Bertha (1880–1953) and staked a homestead in Clarno Township, Lake County, South Dakota—where daughters Ida Johanna Sophia Weerts (1884–1967) and son ${inlineLink("edward-eichmann", "Edward William Eichmann", true)} (1888–1974) grew up. After Ludwig and Minnie retired to Santa Rosa, California, Edward and ${inlineLink("frances-horning", "Frances Johana Horning", true)} (married in Canistota in 1911) raised ten children on the homestead—the youngest of whom was ${inlineLink("wilbert-eichmann", "Wilbert Franklin “Willie” Eichmann", true)}, born June 25, 1933.</p>
-        <p>On your maternal grandmother’s side, deeper WikiTree and Iowa records extend ${inlineLink("chester-grapes", "Chester Burdette Grapes", true)} (1909–1952) three additional generations (marked Probable pending 1910/1920 census confirmation) through ${inlineLink("james-grapes-sr", "James Edward Grapes Sr.", true)} (1877–1948, Delaware Co., IA &rarr; Salem, SD) and ${inlineLink("augusta-lamphiear", "Augusta Ellen Lamphiear", true)} (1881–1911) back to ${inlineLink("jeremiah-grapes", "Jeremiah B. Grapes", true)} &amp; ${inlineLink("samuel-grapes", "Samuel Grapes", true)} (~1815, Juniata Co., PA) and ${inlineLink("ambrose-lamphiear", "Ambrose Lamphiear", true)} (Galena, IL) &amp; Ontario-born ${inlineLink("edith-gray", "Edith L. Gray", true)} (Bayham, Canada). Chester and ${inlineLink("isadora-bramow", "Isadora Isabella Maria Bramow", true)} (1914–2009, who later married Ray Marquardt after Chester’s passing) moved from outside Manchester, Iowa to Salem, South Dakota—where ${inlineLink("eleanor-grapes", "Eleanor Marie", true)} married Willie Eichmann on December 23, 1956, beginning a 66-year partnership of teaching, church music, and Laborers For Christ.</p>
+        <p>Your maternal grandfather’s line begins in the records in Gerzlow, Kreis Soldin, in the Neumark region of Brandenburg, Prussia (now Jarosławsko, Poland), where ${inlineLink("ludwig-eichman", "Ludwig John Eichman", "maternal")} was born in 1852 (brother to Frederich J. and August Eichman) and married ${inlineLink("ernestine-schultz", "Ernestine Wilhelmina “Minnie” Schultz", "maternal")} (b. May 1857) in 1879. They immigrated through Baltimore in 1883 with eldest daughter Emelie Bertha (1880–1953) and staked a homestead in Clarno Township, Lake County, South Dakota—where daughters Ida Johanna Sophia Weerts (1884–1967) and son ${inlineLink("edward-eichmann", "Edward William Eichmann", "maternal")} (1888–1974) grew up. After Ludwig and Minnie retired to Santa Rosa, California, Edward and ${inlineLink("frances-horning", "Frances Johana Horning", "maternal")} (married in Canistota in 1911) raised ten children on the homestead—the youngest of whom was ${inlineLink("wilbert-eichmann", "Wilbert Franklin “Willie” Eichmann", "maternal")}, born June 25, 1933.</p>
+        <p>On your maternal grandmother’s side, deeper WikiTree and Iowa records extend ${inlineLink("chester-grapes", "Chester Burdette Grapes", "maternal")} (1909–1952) three additional generations (marked Probable pending 1910/1920 census confirmation) through ${inlineLink("james-grapes-sr", "James Edward Grapes Sr.", "maternal")} (1877–1948, Delaware Co., IA &rarr; Salem, SD) and ${inlineLink("augusta-lamphiear", "Augusta Ellen Lamphiear", "maternal")} (1881–1911) back to ${inlineLink("jeremiah-grapes", "Jeremiah B. Grapes", "maternal")} &amp; ${inlineLink("samuel-grapes", "Samuel Grapes", "maternal")} (~1815, Juniata Co., PA) and ${inlineLink("ambrose-lamphiear", "Ambrose Lamphiear", "maternal")} (Galena, IL) &amp; Ontario-born ${inlineLink("edith-gray", "Edith L. Gray", "maternal")} (Bayham, Canada). Chester and ${inlineLink("isadora-bramow", "Isadora Isabella Maria Bramow", "maternal")} (1914–2009, who later married Ray Marquardt after Chester’s passing) moved from outside Manchester, Iowa to Salem, South Dakota—where ${inlineLink("eleanor-grapes", "Eleanor Marie", "maternal")} married Willie Eichmann on December 23, 1956, beginning a 66-year partnership of teaching, church music, and Laborers For Christ.</p>
+      </article>
+      <article class="story-card span-wide">
+        <span class="eyebrow" style="color:var(--branch-drewes);">Stephanie’s Lineage &middot; Fayette County, Iowa &middot; 1864–2026</span>
+        <h3>Story of the Drewes, Guyer &amp; Christianson Line</h3>
+        <p>Your wife ${inlineLink("stephanie-penning", "Stephanie (Drewes) Penning", "spouse")} grew up in West Union, Fayette County, Iowa—the heart of northeast Iowa’s Lutheran farming country—alongside sister ${inlineLink("dawn-creed", "Dawn (Drewes) Creed", "spouse")} and brother ${inlineLink("greg-drewes", "Gregory “Greg” Drewes", "spouse")}. Their parents, ${inlineLink("steve-drewes", "Steven “Steve” Drewes", "spouse")} and ${inlineLink("olivia-guyer", "Olivia Thelma (Guyer) Drewes", "spouse")} (1945–2017), married at Zion Lutheran Church in West Union on July 10, 1965, sharing 51 years together while Olivia ran a beloved in-home daycare for local families for over three decades.</p>
+        <p>Olivia’s roots run deep across neighboring Clermont, Elgin, and Dover Township in Fayette County: her parents, ${inlineLink("aubrey-guyer", "Aubrey Clifford Guyer", "spouse")} and ${inlineLink("mabel-christianson", "Mabel Etta Christianson", "spouse")}, married in Clermont in August 1927 (celebrating their 50th anniversary there in 1977) and raised a remarkable family of fifteen children on their farm near Elgin. Public records trace Aubrey back to Dover Township farmers ${inlineLink("ethan-guyer-sr", "Ethan Grant Guyer", "spouse")} (b. ~1864) and ${inlineLink("emma-nelson", "Emma Josephine Nelson", "spouse")} (b. ~1876), and trace Mabel to Clermont/Elgin Lutheran community member ${inlineLink("ole-christianson", "Ole Christianson", "spouse")} (whose daughter Thelma gave Olivia her middle name). On Steve’s Drewes side, Fayette County cemetery records preserve deep West Union and Eldorado roots (back to 1825 Anna Drewes)—ready to connect as soon as Steve’s parents’ names are confirmed between the documented West Union Drewes families.</p>
       </article>
     `;
     storiesEl.querySelectorAll(".inline-person-link").forEach((btn) => {
@@ -1615,7 +1682,7 @@
     const colEl = document.getElementById("collateralGrid");
     colEl.innerHTML = COLLATERAL.map((g) => `
       <div class="collateral-card">
-        <span class="eyebrow" style="color:${g.line === "maternal" ? "var(--branch-eichmann)" : "var(--branch-penning)"};">${g.line} line</span>
+        <span class="eyebrow" style="color:${g.line === "maternal" ? "var(--branch-eichmann)" : (g.line === "spouse" ? "var(--branch-drewes)" : "var(--branch-penning)")};">${g.line === "spouse" ? "drewes & guyer" : g.line + " line"}</span>
         <h3>${escapeHtml(g.title)}</h3>
         <div class="collateral-source">${escapeHtml(g.source)}</div>
         <div class="collateral-chips">
@@ -1736,7 +1803,9 @@
     if (mother) kinHtml.push(`<button class="kin-chip" data-open="${mother.id}"><span class="kin-role">Mother</span><span>${escapeHtml(mother.shortName)}</span></button>`);
     if (spouse) kinHtml.push(`<button class="kin-chip" data-open="${spouse.id}"><span class="kin-role">Spouse</span><span>${escapeHtml(spouse.shortName)}</span></button>`);
     for (const sib of siblings) {
-      const role = sib.id === "maren-penning" ? "Sister" : (sib.id === "james-penning" ? "Brother" : "Sibling");
+      const role = ["maren-penning", "dawn-creed", "stephanie-penning"].includes(sib.id)
+        ? "Sister"
+        : (["james-penning", "greg-drewes"].includes(sib.id) ? "Brother" : "Sibling");
       kinHtml.push(`<button class="kin-chip" data-open="${sib.id}"><span class="kin-role">${role}</span><span>${escapeHtml(sib.shortName)}</span></button>`);
     }
     if (extraChildren.length) {
@@ -2014,7 +2083,7 @@
 
     // Branch Legend Chips
     const legendEl = document.getElementById("branchLegend");
-    const keys = ["penning-weber", "hansen-andersen", "gieser-flatten", "eichmann-horning", "grapes-bramow"];
+    const keys = ["penning-weber", "hansen-andersen", "gieser-flatten", "eichmann-horning", "grapes-bramow", "drewes-guyer"];
     legendEl.innerHTML = keys.map((k) => {
       const b = BRANCHES[k];
       return `
@@ -2124,6 +2193,13 @@
     document.getElementById("centerRootBtn").addEventListener("click", () => focusNodeInTree("james-penning", 0.96));
 
     // Fan chart controls
+    document.querySelectorAll("[data-fan-root]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.fanRoot = btn.dataset.fanRoot;
+        document.querySelectorAll("[data-fan-root]").forEach((b) => b.classList.toggle("active", b.dataset.fanRoot === state.fanRoot));
+        renderFanChart();
+      });
+    });
     document.querySelectorAll("[data-fan-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.fanMode = btn.dataset.fanMode;
@@ -2264,11 +2340,14 @@
       const vh = vp.clientHeight || window.innerHeight - 60;
       const rootNode = state.layout.nodes.get("hazel-penning") || state.layout.nodes.get("james-penning");
       const jamesNode = state.layout.nodes.get("james-penning");
-      if (rootNode && jamesNode && vw >= 900) {
-        const s = 0.62;
+      const stephNode = state.layout.nodes.get("stephanie-penning");
+      if (rootNode && jamesNode && stephNode && vw >= 900) {
+        const spanY = (stephNode.y + 320) - (jamesNode.y - 120);
+        const s = Math.max(0.42, Math.min(0.54, (vh - 150) / spanY));
+        const midY = (jamesNode.y + stephNode.y + 120) / 2;
         state.cam = {
           x: 42 - rootNode.x * s,
-          y: vh / 2 - (jamesNode.y + jamesNode.h / 2) * s + 16,
+          y: vh / 2 - midY * s + 8,
           scale: s
         };
         applyCameraTransform();

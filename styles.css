@@ -48,6 +48,7 @@
   --branch-gieser: #f472b6;
   --branch-eichmann: #60a5fa;
   --branch-grapes: #a78bfa;
+  --branch-drewes: #34d399;
 
   --status-confirmed: #34d399;
   --status-confirmed-bg: rgba(52, 211, 153, 0.12);
@@ -93,6 +94,7 @@
   --branch-gieser: #be185d;
   --branch-eichmann: #2563eb;
   --branch-grapes: #7c3aed;
+  --branch-drewes: #059669;
 
   --status-confirmed: #059669;
   --status-confirmed-bg: rgba(5, 150, 105, 0.11);
@@ -1842,6 +1844,17 @@ a {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
+}
+
+.story-card.span-wide {
+  grid-column: 1 / -1;
+}
+
+.inline-person-link.spouse {
+  background: rgba(52, 211, 153, 0.14);
+}
+.inline-person-link.spouse:hover {
+  background: rgba(52, 211, 153, 0.28);
 }
 
 .story-card {

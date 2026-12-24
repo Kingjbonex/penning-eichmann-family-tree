@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Penning &amp; Eichmann — Interactive Family Lineage Atlas (1754–2026)</title>
+  <title>Penning, Eichmann &amp; Drewes — Interactive Family Lineage Atlas (1754–2026)</title>
   <meta name="description" content="Nine generations, 35 verified direct-line ancestors, and 272 years of documented history across Prussian Pomerania, Brandenburg, Denmark, and the American Midwest." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,6 +59,7 @@
   --branch-gieser: #f472b6;
   --branch-eichmann: #60a5fa;
   --branch-grapes: #a78bfa;
+  --branch-drewes: #34d399;
 
   --status-confirmed: #34d399;
   --status-confirmed-bg: rgba(52, 211, 153, 0.12);
@@ -104,6 +105,7 @@
   --branch-gieser: #be185d;
   --branch-eichmann: #2563eb;
   --branch-grapes: #7c3aed;
+  --branch-drewes: #059669;
 
   --status-confirmed: #059669;
   --status-confirmed-bg: rgba(5, 150, 105, 0.11);
@@ -1855,6 +1857,17 @@ a {
   gap: 20px;
 }
 
+.story-card.span-wide {
+  grid-column: 1 / -1;
+}
+
+.inline-person-link.spouse {
+  background: rgba(52, 211, 153, 0.14);
+}
+.inline-person-link.spouse:hover {
+  background: rgba(52, 211, 153, 0.28);
+}
+
 .story-card {
   padding: 28px;
   border-radius: var(--radius-lg);
@@ -2679,8 +2692,8 @@ a {
           </svg>
         </span>
         <span class="brand-copy">
-          <span class="brand-title">Penning &amp; Eichmann</span>
-          <span class="brand-meta">1754–2026 &middot; 10 GEN &middot; 50 FAMILY MEMBERS</span>
+          <span class="brand-title">Penning &middot; Eichmann &middot; Drewes</span>
+          <span class="brand-meta">1754–2026 &middot; 10 GEN &middot; 60 FAMILY MEMBERS</span>
         </span>
       </button>
     </div>
@@ -2732,9 +2745,10 @@ a {
       <!-- Floating Filter Toolbar -->
       <div class="floating-panel tree-filters">
         <div class="pill-group" role="group" aria-label="Lineage filter">
-          <button class="pill-btn active" data-line="all">All <span class="pill-count">50</span></button>
+          <button class="pill-btn active" data-line="all">All <span class="pill-count">60</span></button>
           <button class="pill-btn" data-line="paternal">Penning &amp; Gieser <span class="pill-count">24</span></button>
           <button class="pill-btn" data-line="maternal">Eichmann &amp; Grapes <span class="pill-count">20</span></button>
+          <button class="pill-btn" data-line="spouse">Drewes &amp; Guyer <span class="pill-count">10</span></button>
         </div>
         <div class="toolbar-divider"></div>
         <div class="pill-group" role="group" aria-label="Confidence filter">
@@ -2801,9 +2815,14 @@ a {
         <div class="fan-title-block">
           <span class="eyebrow">10-Generation Radial Pedigree</span>
           <h2>Ancestral Canopy</h2>
-          <p class="subtitle">Radiating outward from James Penning &amp; his children at the core to Prussian Pomerania (1754) and early Pennsylvania &amp; Ontario (1815). Dashed arcs mark uncharted public-record frontiers.</p>
+          <p class="subtitle">Uniting James Penning’s &amp; Stephanie (Drewes) Penning’s lineages for Hazel, Leo, Logan, and Sophie—from West Union, Iowa to 1754 Prussia.</p>
         </div>
         <div class="fan-controls">
+          <div class="pill-group" role="group" aria-label="Fan chart focus person">
+            <button class="pill-btn active" data-fan-root="combined">Combined</button>
+            <button class="pill-btn" data-fan-root="james-penning">James</button>
+            <button class="pill-btn" data-fan-root="stephanie-penning">Stephanie</button>
+          </div>
           <div class="pill-group" role="group" aria-label="Fan chart scaling mode">
             <button class="pill-btn active" data-fan-mode="adaptive">Adaptive Fit</button>
             <button class="pill-btn" data-fan-mode="ahnentafel">True Binary Scale</button>
@@ -2824,7 +2843,7 @@ a {
             <p>Each concentric ring represents one generation back in time. Click any ancestor to open their full archival dossier, or click a dashed frontier cap to inspect the missing records.</p>
             <div class="fan-stats-mini">
               <div><strong>10</strong><span>Generations</span></div>
-              <div><strong>35 / 50</strong><span>Confirmed</span></div>
+              <div><strong>45 / 60</strong><span>Confirmed</span></div>
               <div><strong>272 yrs</strong><span>1754–2026</span></div>
             </div>
           </div>
@@ -2910,7 +2929,7 @@ a {
           <div class="atlas-place-card" id="atlasPlaceCard"></div>
           <div class="atlas-chapters-header">
             <span class="eyebrow">Documented Movements</span>
-            <span class="chapter-count">13 Chapters</span>
+            <span class="chapter-count">15 Chapters</span>
           </div>
           <div class="atlas-chapters-list" id="atlasChaptersList"></div>
         </aside>
@@ -2923,7 +2942,7 @@ a {
         <header class="chronicle-hero">
           <span class="eyebrow">Verified Archival Dossier &middot; Built Strictly From Public Records</span>
           <h1>From Prussian Pomerania to the American Heartland</h1>
-          <p class="chronicle-lead">Built from obituaries, Find a Grave memorials, U.S. Federal Censuses, FamilySearch, WikiTree, and German church-book indexes (GEDBAS), this archive connects James Penning, his sister Maren, and children Hazel, Leo, Logan, and Sophie across ten generations—back to 1754 in Prussian Pomerania on the paternal line and 1815 Pennsylvania / 1852 Brandenburg on the maternal line. Living relatives show names and relationships only.</p>
+          <p class="chronicle-lead">Built from obituaries, Find a Grave memorials, U.S. Federal Censuses, FamilySearch, WikiTree, IAGenWeb, and German church-book indexes (GEDBAS), this archive unites James Penning’s and Stephanie (Drewes) Penning’s family trees for Hazel, Leo, Logan, and Sophie—stretching from West Union &amp; Elgin, Iowa to 1815 Pennsylvania, 1852 Brandenburg, Denmark, and 1754 Prussian Pomerania. Living relatives show names and relationships only.</p>
           <div class="metrics-grid">
             <div class="metric-tile">
               <span class="metric-num">10</span>
@@ -2931,9 +2950,9 @@ a {
               <span class="metric-sub">Children &rarr; 1754 Prussia</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-num">50</span>
+              <span class="metric-num">60</span>
               <span class="metric-label">Family Members</span>
-              <span class="metric-sub">35 confirmed &middot; 15 probable</span>
+              <span class="metric-sub">45 confirmed &middot; 15 probable</span>
             </div>
             <div class="metric-tile">
               <span class="metric-num">1775</span>
@@ -2952,7 +2971,7 @@ a {
         <section class="chronicle-section">
           <div class="section-head">
             <span class="eyebrow">Lineage Narratives</span>
-            <h2>Two Families, Three Old-World Homelands</h2>
+            <h2>Three Families, Four Roots Across Two Continents</h2>
             <p class="section-hint">Click any highlighted ancestor in the story to inspect their full dossier.</p>
           </div>
           <div class="stories-grid" id="storiesGrid"></div>
@@ -3041,7 +3060,7 @@ window.GEO_US_STATES = [{"n":"Minnesota","c":"MN","p":[[[-89.96,47.29],[-90.13,4
 
 </script>
 <script>
-// Complete Verified Penning & Eichmann Family Tree Dataset (1754–2026)
+// Complete Verified Penning, Eichmann & Drewes Family Tree Dataset (1754–2026)
 window.FAMILY_DATA = {
   "people": [
     {
@@ -3058,7 +3077,7 @@ window.FAMILY_DATA = {
       "confidence": "Confirmed",
       "living": true,
       "fatherId": "james-penning",
-      "parents": "James Penning",
+      "parents": "James Penning & Stephanie (Drewes) Penning",
       "matchNote": "Added by James Penning (living child; name and relationship only).",
       "placeIds": [],
       "sources": [
@@ -3066,7 +3085,8 @@ window.FAMILY_DATA = {
           "label": "Family record (provided by James Penning)",
           "url": "https://jamespenning.dev/penning-eichmann-family-tree/"
         }
-      ]
+      ],
+      "motherId": "stephanie-penning"
     },
     {
       "id": "leo-penning",
@@ -3082,7 +3102,7 @@ window.FAMILY_DATA = {
       "confidence": "Confirmed",
       "living": true,
       "fatherId": "james-penning",
-      "parents": "James Penning",
+      "parents": "James Penning & Stephanie (Drewes) Penning",
       "matchNote": "Added by James Penning (living child; name and relationship only).",
       "placeIds": [],
       "sources": [
@@ -3090,7 +3110,8 @@ window.FAMILY_DATA = {
           "label": "Family record (provided by James Penning)",
           "url": "https://jamespenning.dev/penning-eichmann-family-tree/"
         }
-      ]
+      ],
+      "motherId": "stephanie-penning"
     },
     {
       "id": "logan-penning",
@@ -3106,7 +3127,7 @@ window.FAMILY_DATA = {
       "confidence": "Confirmed",
       "living": true,
       "fatherId": "james-penning",
-      "parents": "James Penning",
+      "parents": "James Penning & Stephanie (Drewes) Penning",
       "matchNote": "Added by James Penning (living child; name and relationship only).",
       "placeIds": [],
       "sources": [
@@ -3114,7 +3135,8 @@ window.FAMILY_DATA = {
           "label": "Family record (provided by James Penning)",
           "url": "https://jamespenning.dev/penning-eichmann-family-tree/"
         }
-      ]
+      ],
+      "motherId": "stephanie-penning"
     },
     {
       "id": "sophie-penning",
@@ -3130,7 +3152,7 @@ window.FAMILY_DATA = {
       "confidence": "Confirmed",
       "living": true,
       "fatherId": "james-penning",
-      "parents": "James Penning",
+      "parents": "James Penning & Stephanie (Drewes) Penning",
       "matchNote": "Added by James Penning (living child; name and relationship only).",
       "placeIds": [],
       "sources": [
@@ -3138,7 +3160,8 @@ window.FAMILY_DATA = {
           "label": "Family record (provided by James Penning)",
           "url": "https://jamespenning.dev/penning-eichmann-family-tree/"
         }
-      ]
+      ],
+      "motherId": "stephanie-penning"
     },
     {
       "id": "maren-penning",
@@ -3206,7 +3229,9 @@ window.FAMILY_DATA = {
       ],
       "siblingIds": [
         "maren-penning"
-      ]
+      ],
+      "spouseId": "stephanie-penning",
+      "marriage": "Married Stephanie (Drewes) Penning"
     },
     {
       "id": "mark-penning",
@@ -4939,6 +4964,396 @@ window.FAMILY_DATA = {
           "url": "https://www.wikitree.com/search/Jane+Ostrander+Gray"
         }
       ]
+    },
+    {
+      "id": "stephanie-penning",
+      "name": "Stephanie (Drewes) Penning",
+      "shortName": "Stephanie Penning",
+      "monogram": "SP",
+      "gen": 1,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Drewes / Guyer",
+      "relationship": "Wife (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "spouseId": "james-penning",
+      "fatherId": "steve-drewes",
+      "motherId": "olivia-guyer",
+      "childrenIds": [
+        "hazel-penning",
+        "leo-penning",
+        "logan-penning",
+        "sophie-penning"
+      ],
+      "siblingIds": [
+        "dawn-creed",
+        "greg-drewes"
+      ],
+      "parents": "Steven \"Steve\" Drewes & Olivia Thelma (Guyer) Drewes",
+      "marriage": "Married James Penning",
+      "matchNote": "Confirmed daughter of Steven \"Steve\" Drewes & Olivia Thelma (Guyer) Drewes and wife of James Penning in Olivia Drewes’s 2017 obituary (living; name and relationship only).",
+      "placeIds": [
+        "west-union"
+      ],
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "dawn-creed",
+      "name": "Dawn (Drewes) Creed",
+      "shortName": "Dawn Creed",
+      "monogram": "DC",
+      "gen": 1,
+      "ahn": 0,
+      "side": "spouse",
+      "isSibling": true,
+      "siblingOf": "stephanie-penning",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Drewes / Guyer",
+      "relationship": "Sister-in-Law (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "fatherId": "steve-drewes",
+      "motherId": "olivia-guyer",
+      "siblingIds": [
+        "stephanie-penning",
+        "greg-drewes"
+      ],
+      "parents": "Steven \"Steve\" Drewes & Olivia Thelma (Guyer) Drewes",
+      "marriage": "Married Garry Creed",
+      "matchNote": "Named as surviving daughter Dawn (Garry) Creed in Olivia Drewes’s 2017 obituary (living; name and relationship only).",
+      "placeIds": [
+        "west-union"
+      ],
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "greg-drewes",
+      "name": "Gregory \"Greg\" Drewes",
+      "shortName": "Greg Drewes",
+      "monogram": "GD",
+      "gen": 1,
+      "ahn": 0,
+      "side": "spouse",
+      "isSibling": true,
+      "siblingOf": "stephanie-penning",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Drewes / Guyer",
+      "relationship": "Brother-in-Law (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "fatherId": "steve-drewes",
+      "motherId": "olivia-guyer",
+      "siblingIds": [
+        "stephanie-penning",
+        "dawn-creed"
+      ],
+      "parents": "Steven \"Steve\" Drewes & Olivia Thelma (Guyer) Drewes",
+      "marriage": "Married Julie Drewes",
+      "matchNote": "Named as surviving son Gregory (Julie) Drewes in Olivia Drewes’s 2017 obituary (living; name and relationship only).",
+      "placeIds": [
+        "west-union"
+      ],
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "steve-drewes",
+      "name": "Steven \"Steve\" Drewes",
+      "shortName": "Steve Drewes",
+      "monogram": "SD",
+      "gen": 2,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Drewes (West Union, IA)",
+      "relationship": "Father-in-Law (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "spouseId": "olivia-guyer",
+      "childId": "stephanie-penning",
+      "childrenIds": [
+        "stephanie-penning",
+        "dawn-creed",
+        "greg-drewes"
+      ],
+      "marriageYear": 1965,
+      "marriage": "10 Jul 1965 to Olivia Thelma Guyer, Zion Lutheran Church, West Union, IA (51 years)",
+      "brickWall": "drewes",
+      "matchNote": "Confirmed husband of Olivia Thelma (Guyer) Drewes and father of Dawn, Greg, and Stephanie in Olivia’s 2017 Grau Funeral Home obituary (living; privacy protected).",
+      "placeIds": [
+        "west-union"
+      ],
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        },
+        {
+          "label": "Fayette County IAGenWeb Drewes directory",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "olivia-guyer",
+      "name": "Olivia Thelma (Guyer) Drewes",
+      "shortName": "Olivia Guyer",
+      "monogram": "OG",
+      "gen": 2,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Guyer / Christianson",
+      "relationship": "Mother-in-Law",
+      "confidence": "Confirmed",
+      "years": "1945–2017",
+      "birthYear": 1945,
+      "deathYear": 2017,
+      "birth": "28 Feb 1945, West Union, Fayette County, IA",
+      "death": "14 Apr 2017 (Good Friday), Oelwein, Fayette County, IA (age 72)",
+      "burial": "Funeral at Zion Lutheran Church, West Union, IA (18 Apr 2017; Burnham-Wood-Grau FH)",
+      "marriage": "10 Jul 1965 to Steven \"Steve\" Drewes, Zion Lutheran Church, West Union, IA (51 years)",
+      "places": "West Union & Oelwein, Fayette County, IA",
+      "parents": "Aubrey Clifford Guyer & Mabel Etta Christianson",
+      "spouseId": "steve-drewes",
+      "childId": "stephanie-penning",
+      "childrenIds": [
+        "stephanie-penning",
+        "dawn-creed",
+        "greg-drewes"
+      ],
+      "fatherId": "aubrey-guyer",
+      "motherId": "mabel-christianson",
+      "placeIds": [
+        "west-union",
+        "clermont-elgin"
+      ],
+      "bio": "Lifelong resident of West Union, Iowa who ran an in-home daycare for local families for over 30 years; active in Zion Lutheran Church (WELCA) and the West Union Civic Club. Mother of Dawn (Garry) Creed, Gregory (Julie) Drewes, and Stephanie (James) Penning.",
+      "matchNote": "Full name Olivia Thelma (Guyer) Drewes, exact dates, parents Aubrey & Mable (Christensen) Guyer, and children confirmed directly in her 2017 Grau Funeral Homes obituary.",
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        },
+        {
+          "label": "Brother Ethan Guyer Sr. obituary (Waukon Standard, 2018)",
+          "url": "https://www.waukonstandard.com/"
+        }
+      ]
+    },
+    {
+      "id": "aubrey-guyer",
+      "name": "Aubrey Clifford Guyer",
+      "shortName": "Aubrey Guyer",
+      "monogram": "AG",
+      "gen": 3,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Guyer (Fayette Co., IA)",
+      "relationship": "Stephanie’s Maternal Grandfather",
+      "confidence": "Confirmed",
+      "years": "m. 1927 (50+ yrs)",
+      "birthYear": 1904,
+      "deathYear": 1985,
+      "birthApprox": true,
+      "deathApprox": true,
+      "marriageYear": 1927,
+      "birth": "Early 1900s, Fayette County, IA",
+      "marriage": "21 Aug 1927 to Mabel Etta Christianson, Clermont, Fayette County, IA (celebrated 50th anniversary Aug 1977)",
+      "places": "Dover Township, Elgin, Clermont & West Union, Fayette County, IA",
+      "parents": "Ethan Grant Guyer & Emma Josephine Nelson",
+      "spouseId": "mabel-christianson",
+      "childId": "olivia-guyer",
+      "fatherId": "ethan-guyer-sr",
+      "motherId": "emma-nelson",
+      "placeIds": [
+        "clermont-elgin",
+        "west-union"
+      ],
+      "bio": "Farmed near Elgin and Clermont in Fayette County, Iowa and was active in the National Farmers Organization and West Clermont Lutheran Church. Raised a remarkable family of 15 children with Mabel: Douglas (1928–2007), Patricia, Angeline, Rodney, Beatrice/Betty, Ethan (1936–2018), Arabella, John, Gary, Kay, Waunita, Olivia (1945–2017), Rebecca, Rachel, and Cynthia.",
+      "matchNote": "Confirmed as Olivia Drewes’s father across Olivia’s 2017 obituary, brother Ethan’s 2018 obituary, brother Douglas’s 2007 IAGenWeb record, and 1977 Clermont 50th-anniversary press notice; linked to parents Ethan Grant Guyer & Emma Josephine Nelson on FamilySearch & IAGenWeb.",
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        },
+        {
+          "label": "Son Ethan Grant Guyer Sr. obituary (2018)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        },
+        {
+          "label": "Fayette County IAGenWeb Guyer records",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "mabel-christianson",
+      "name": "Mabel Etta (Christianson) Guyer",
+      "shortName": "Mabel Christianson",
+      "monogram": "MC",
+      "gen": 3,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Christianson (IA)",
+      "relationship": "Stephanie’s Maternal Grandmother",
+      "confidence": "Confirmed",
+      "years": "m. 1927 (50+ yrs)",
+      "birthYear": 1907,
+      "deathYear": 1988,
+      "birthApprox": true,
+      "deathApprox": true,
+      "birth": "Early 1900s, Fayette County, IA",
+      "marriage": "21 Aug 1927 to Aubrey Clifford Guyer, Clermont, Fayette County, IA",
+      "places": "Clermont, Elgin & Dover Township, Fayette County, IA",
+      "parents": "Ole Christianson",
+      "spouseId": "aubrey-guyer",
+      "childId": "olivia-guyer",
+      "fatherId": "ole-christianson",
+      "placeIds": [
+        "clermont-elgin"
+      ],
+      "bio": "Daughter of Ole Christianson of the Clermont/Elgin community (spelled both Christianson and Christensen across family records). Married Aubrey Clifford Guyer in Clermont in August 1927 and raised 15 children on the family farm near Elgin.",
+      "matchNote": "Confirmed as Olivia Drewes’s mother (Mable Christensen / Mabel Etta Christianson) in Olivia’s 2017 obituary, Douglas Dinsmore Guyer’s 2007 IAGenWeb record, and Elgin Echo family columns.",
+      "sources": [
+        {
+          "label": "Olivia Drewes obituary (2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        },
+        {
+          "label": "Fayette County IAGenWeb Guyer & Christianson records",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "ethan-guyer-sr",
+      "name": "Ethan Grant Guyer",
+      "shortName": "Ethan Guyer (b.~1864)",
+      "monogram": "EG",
+      "gen": 4,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Guyer (Dover Twp, IA)",
+      "relationship": "Stephanie’s Maternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "b. ~1864",
+      "birthYear": 1864,
+      "deathYear": null,
+      "birthApprox": true,
+      "birth": "~1864 (age 53 at son Lyle Arnold Guyer’s birth in Oct 1917)",
+      "places": "Dover Township, Eldorado, Elgin & Clermont, Fayette County, IA",
+      "spouseId": "emma-nelson",
+      "childId": "aubrey-guyer",
+      "brickWall": "guyer",
+      "placeIds": [
+        "clermont-elgin"
+      ],
+      "bio": "Fayette County, Iowa farmer in Dover Township (known locally as E.G. Guyer). Father of Aubrey Clifford, Lyle Arnold (b. 1917), Russell Eugene, Harvey Edward, Victor Millard, Jesse Elroy, and Rose Caroline Guyer with Emma Josephine Nelson.",
+      "matchNote": "Confirmed as father of Aubrey Clifford Guyer and husband of Emma Josephine Nelson in FamilySearch Fayette County records and IAGenWeb.",
+      "sources": [
+        {
+          "label": "FamilySearch: Ethan Grant Guyer & Emma Josephine Nelson",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Ethan+Grant&q.surname=Guyer"
+        },
+        {
+          "label": "Fayette County IAGenWeb records",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "emma-nelson",
+      "name": "Emma Josephine (Nelson) Guyer",
+      "shortName": "Emma Nelson",
+      "monogram": "EN",
+      "gen": 4,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Nelson (Fayette Co., IA)",
+      "relationship": "Stephanie’s Maternal Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "b. ~1876",
+      "birthYear": 1876,
+      "deathYear": null,
+      "birthApprox": true,
+      "birth": "~1876 (age 41 at son Lyle Arnold Guyer’s birth in Oct 1917)",
+      "places": "Dover Township, Clermont & Elgin, Fayette County, IA",
+      "spouseId": "ethan-guyer-sr",
+      "childId": "aubrey-guyer",
+      "brickWall": "guyer",
+      "placeIds": [
+        "clermont-elgin"
+      ],
+      "bio": "Wife of Ethan Grant Guyer and mother of Aubrey Clifford Guyer and his siblings in Dover Township, Fayette County, Iowa.",
+      "matchNote": "Confirmed as Aubrey Clifford Guyer’s mother and Ethan Grant Guyer’s wife in FamilySearch and Fayette County IAGenWeb records.",
+      "sources": [
+        {
+          "label": "FamilySearch: Emma Josephine Nelson Guyer",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Emma+Josephine&q.surname=Nelson"
+        }
+      ]
+    },
+    {
+      "id": "ole-christianson",
+      "name": "Ole Christianson",
+      "shortName": "Ole Christianson",
+      "monogram": "OC",
+      "gen": 4,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Christianson (Norway → IA)",
+      "relationship": "Stephanie’s Maternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "fl. 1900s–1940s",
+      "birthYear": 1878,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Clermont & Elgin, Fayette County, IA",
+      "childId": "mabel-christianson",
+      "brickWall": "christianson",
+      "placeIds": [
+        "clermont-elgin"
+      ],
+      "bio": "Resident of the Clermont and Elgin, Iowa Lutheran community; father of Mabel Etta (Guyer), Frances (married Robert Sperry at Clermont Lutheran Church in Sep 1937), Thelma (Olivia’s middle namesake), and Ethan Christianson. (Distinct from the childless 1855-born Ole Christianson of Gunder, IA.)",
+      "matchNote": "Documented as father of Mabel Etta Christianson, Frances Sperry, Thelma, and Ethan in Fayette County IAGenWeb, Elgin Echo, and Fayette County Leader archives.",
+      "sources": [
+        {
+          "label": "Fayette County IAGenWeb archives",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
     }
   ],
   "branches": {
@@ -4983,6 +5398,13 @@ window.FAMILY_DATA = {
       "color": "#A78BFA",
       "lightColor": "#7C3AED",
       "line": "maternal"
+    },
+    "drewes-guyer": {
+      "label": "Drewes & Guyer",
+      "short": "West Union & Elgin, IA",
+      "color": "#34D399",
+      "lightColor": "#059669",
+      "line": "spouse"
     }
   },
   "mapMarkers": [
@@ -5113,6 +5535,22 @@ window.FAMILY_DATA = {
       "label": "Elkader, Clayton Co., IA",
       "detail": "1900 marriage of James Edward Grapes Sr. & Augusta Lamphiear; home of Ambrose & Edith Lamphiear.",
       "category": "Grapes & Lamphiear"
+    },
+    {
+      "id": "west-union",
+      "lat": 42.963,
+      "lng": -91.808,
+      "label": "West Union, Fayette Co., IA",
+      "detail": "Home of Steve & Olivia Drewes (m. 1965, Zion Lutheran Church), where Dawn, Greg & Stephanie grew up.",
+      "category": "Drewes & Guyer"
+    },
+    {
+      "id": "clermont-elgin",
+      "lat": 42.987,
+      "lng": -91.648,
+      "label": "Clermont & Elgin, Fayette Co., IA",
+      "detail": "Home of Ethan & Emma Guyer (~1864), Ole Christianson, and Aubrey & Mabel Guyer’s farm (15 children).",
+      "category": "Drewes & Guyer"
     }
   ],
   "placeNotes": {
@@ -5195,6 +5633,16 @@ window.FAMILY_DATA = {
       "title": "Elkader, Clayton County, Iowa",
       "era": "1874–1920",
       "summary": "Northeast Iowa county seat where Ambrose Bradley Lamphiear lived until 1920 and where James Edward Grapes Sr. married Augusta Ellen Lamphiear on 1 December 1900."
+    },
+    "west-union": {
+      "title": "West Union, Fayette County, Iowa",
+      "era": "1945–2017",
+      "summary": "Hometown of Stephanie (Drewes) Penning, Dawn Creed, and Greg Drewes. Steve Drewes and Olivia Thelma Guyer married at Zion Lutheran Church in West Union on 10 July 1965 and shared 51 years here; Olivia ran an in-home daycare for over 30 years."
+    },
+    "clermont-elgin": {
+      "title": "Clermont, Elgin & Dover Township, Fayette County, Iowa",
+      "era": "1864–2018",
+      "summary": "Heart of Olivia’s Guyer and Christianson roots: Ethan Grant Guyer (b. ~1864) and Emma Josephine Nelson farmed Dover Township; Ole Christianson raised Mabel, Frances, Thelma, and Ethan nearby; Aubrey Clifford Guyer and Mabel Etta Christianson married in Clermont in 1927 and raised 15 children near Elgin."
     }
   },
   "migrationArcs": [
@@ -5287,6 +5735,15 @@ window.FAMILY_DATA = {
       "year": 1874,
       "label": "Ambrose Bradley Lamphiear settles in Elkader, Clayton County, IA",
       "era": "1870s"
+    },
+    {
+      "id": "arc-clermont-westunion",
+      "from": "clermont-elgin",
+      "to": "west-union",
+      "branch": "drewes-guyer",
+      "year": 1965,
+      "label": "Guyer & Christianson roots in Elgin/Clermont unite with the Drewes family in West Union, IA",
+      "era": "1927–1965"
     }
   ],
   "timelineEvents": [
@@ -5381,6 +5838,15 @@ window.FAMILY_DATA = {
       "branch": "gieser-flatten"
     },
     {
+      "year": 1927,
+      "endYear": 1945,
+      "lead": "1927–1945",
+      "title": "Clermont & Elgin, Fayette County, Iowa",
+      "detail": "Aubrey Clifford Guyer (son of Ethan & Emma Guyer) marries Mabel Etta Christianson (daughter of Ole Christianson) in Clermont (1927) and raises 15 children, including Olivia (b. 1945).",
+      "placeId": "clermont-elgin",
+      "branch": "drewes-guyer"
+    },
+    {
       "year": 1929,
       "endYear": 1950,
       "lead": "1929–1950",
@@ -5406,6 +5872,15 @@ window.FAMILY_DATA = {
       "detail": "Rocky and Lois Penning build their family in Austin, MN; Willie and Eleanor Eichmann spend 66 years together and retire to Sioux Falls, SD.",
       "placeId": "salem-sf",
       "branch": "eichmann-horning"
+    },
+    {
+      "year": 1965,
+      "endYear": 2017,
+      "lead": "1965–2017",
+      "title": "West Union, Fayette County, Iowa",
+      "detail": "Steven \"Steve\" Drewes marries Olivia Thelma Guyer at Zion Lutheran Church (1965); they spend 51 years in West Union raising Dawn, Greg, and Stephanie.",
+      "placeId": "west-union",
+      "branch": "drewes-guyer"
     }
   ],
   "historicalEras": [
@@ -5571,6 +6046,54 @@ window.FAMILY_DATA = {
         "Chester B. Grapes Jr.",
         "Kenny Marquardt (half-brother)"
       ]
+    },
+    {
+      "line": "spouse",
+      "title": "Stephanie’s Maternal Aunts & Uncles (Olivia’s 14 Siblings)",
+      "source": "Ethan Guyer Sr. (2018) & Douglas Guyer (2007) obituaries",
+      "items": [
+        "Douglas Dinsmore Guyer (1928–2007)",
+        "Ethan Grant Guyer Sr. (1936–2018)",
+        "Angeline (Carl) Andrews",
+        "Rodney (Doris) Guyer",
+        "Betty (Paul) Benjegerdes",
+        "Kay (Allen) Benkhen",
+        "John (Ellen) Guyer",
+        "Gary Guyer",
+        "Waunita (Harry) Pape",
+        "Rebecca (Bob) Kehner",
+        "Rachel (Gary) Woodson",
+        "Cynthia (Dale) Bilden",
+        "Patty Hoffman (dec.)",
+        "Arabella Kleppe (dec.)"
+      ]
+    },
+    {
+      "line": "spouse",
+      "title": "Drewes Nieces, Nephews & Grandchildren of Steve & Olivia",
+      "source": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
+      "items": [
+        "Garry Creed (brother-in-law)",
+        "Julie Drewes (sister-in-law)",
+        "Bethany, Kyle, Tyler & Hannah Creed",
+        "Sean & Daniel Drewes"
+      ]
+    },
+    {
+      "line": "spouse",
+      "title": "Aubrey & Mabel’s Extended Siblings (Elgin & Clermont, IA)",
+      "source": "FamilySearch, IAGenWeb & Elgin Echo archives",
+      "items": [
+        "Lyle Arnold Guyer (1917–1989)",
+        "Russell Eugene Guyer",
+        "Harvey Edward Guyer",
+        "Victor Millard Guyer",
+        "Jesse Elroy Guyer",
+        "Rose Caroline Guyer",
+        "Frances (Christianson) Sperry",
+        "Thelma Christianson",
+        "Ethan Christianson"
+      ]
     }
   ],
   "deadEnds": [
@@ -5677,6 +6200,45 @@ window.FAMILY_DATA = {
         "Arkivalieronline Tybjerg Parish Books",
         "1834–1880 Danish Censuses"
       ]
+    },
+    {
+      "id": "drewes",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "surname": "Drewes",
+      "personId": "steve-drewes",
+      "title": "Steven \"Steve\" Drewes’s Parents (West Union, Fayette Co., IA)",
+      "detail": "Fayette County IAGenWeb documents two prominent West Union Drewes couples of the right generation: (1) Rodney H. Drewes (1915–2004) & Gertrude E. Koester (1915–2000) [descended from John Diedrich Drewes 1889–1966 & Verna Grafenberg, and Henry Drews & Adelaide Ney of Eldorado]; and (2) Raymond Fritz Drewes (1909–1993) & Helen M. Blockhus (1910–2001). Confirming Steve’s parents’ names will immediately unlock 3–4 additional generations back to 1825 Anna Drewes (St. Peter’s, Eldorado).",
+      "recordsNeeded": [
+        "Confirm Steve’s Parents’ Names",
+        "1950 U.S. Census (West Union, IA)"
+      ]
+    },
+    {
+      "id": "guyer",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "surname": "Guyer & Nelson",
+      "personId": "ethan-guyer-sr",
+      "title": "Ethan Grant Guyer (b. ~1864) & Emma Josephine Nelson (b. ~1876)",
+      "detail": "Farmed Dover Township, Fayette County, IA. WikiTree documents pioneer Ishmael Guyer & Mary (Bell) from Keighley, Yorkshire, England settling in Fayette, IA—checking the 1870/1880/1900 Fayette County censuses will test whether Ethan Grant Guyer descends from that Yorkshire line and reveal Emma Nelson’s parents.",
+      "recordsNeeded": [
+        "1870/1880/1900 Fayette Co., IA Census",
+        "Ethan & Emma Marriage Record"
+      ]
+    },
+    {
+      "id": "christianson",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "surname": "Christianson",
+      "personId": "ole-christianson",
+      "title": "Ole Christianson (Clermont / Elgin, Fayette Co., IA)",
+      "detail": "Father of Mabel Etta (Guyer), Frances (Sperry), Thelma, and Ethan Christianson. Needs 1910/1920/1930 Fayette County census to confirm his wife’s maiden name, birth year, and Norwegian parish of origin (separate from the childless 1855 Gunder, IA Ole Christianson).",
+      "recordsNeeded": [
+        "1910/1920/1930 Fayette Co. Census",
+        "West Clermont Lutheran Parish Records"
+      ]
     }
   ],
   "topUnlocks": [
@@ -5758,6 +6320,7 @@ window.FAMILY_DATA = {
     layout: { nodes: new Map(), frontiers: [], edges: [], marriages: [], bounds: { w: 2600, h: 1600 }, genPositions: new Map() },
 
     // Fan chart
+    fanRoot: "combined", // "combined" | "james-penning" | "stephanie-penning"
     fanMode: "adaptive", // "adaptive" | "ahnentafel"
     fanShowFrontiers: true,
 
@@ -5814,12 +6377,11 @@ window.FAMILY_DATA = {
   function getLineageToRoot(personId) {
     const start = PEOPLE_BY_ID.get(personId);
     if (!start) return [];
-    // Children (Gen 0): trace [child, james-penning]
     if (start.gen === 0) {
       const james = PEOPLE_BY_ID.get("james-penning");
-      return james ? [start, james] : [start];
+      const steph = PEOPLE_BY_ID.get("stephanie-penning");
+      return [start, james, steph].filter(Boolean);
     }
-    // Sister Maren (Gen 1 sibling): highlight Maren + parents Mark & Cathy
     if (start.isSibling) {
       return [start];
     }
@@ -5831,7 +6393,16 @@ window.FAMILY_DATA = {
       chain.push(cur);
       cur = cur.childId ? PEOPLE_BY_ID.get(cur.childId) : null;
     }
-    return chain; // [ancestor, ..., james-penning]
+    return chain; // [ancestor, ..., james-penning or stephanie-penning]
+  }
+
+  function passesFilters(person) {
+    if (state.lineFilter === "paternal" && person.line !== "paternal" && person.line !== "root") return false;
+    if (state.lineFilter === "maternal" && person.line !== "maternal" && person.line !== "root") return false;
+    if (state.lineFilter === "spouse" && person.line !== "spouse" && person.gen !== 0) return false;
+    if (state.confFilter !== "all" && person.confidence !== state.confFilter) return false;
+    if (state.branchHighlight && person.branch !== state.branchHighlight && person.branch !== "root") return false;
+    return true;
   }
 
   function getPathIdSet(personId) {
@@ -5844,14 +6415,6 @@ window.FAMILY_DATA = {
       return s;
     }
     return new Set(getLineageToRoot(personId).map((x) => x.id));
-  }
-
-  function passesFilters(person) {
-    if (state.lineFilter === "paternal" && person.line !== "paternal" && person.line !== "root") return false;
-    if (state.lineFilter === "maternal" && person.line !== "maternal" && person.line !== "root") return false;
-    if (state.confFilter !== "all" && person.confidence !== state.confFilter) return false;
-    if (state.branchHighlight && person.branch !== state.branchHighlight && person.branch !== "root") return false;
-    return true;
   }
 
   function estimateDeathForTimeline(p) {
@@ -5999,25 +6562,42 @@ window.FAMILY_DATA = {
     }
 
     assignSlot("james-penning", false);
+    cursor += 1.4; // clean architectural breathing room between James’s & Stephanie’s lineages
+    assignSlot("stephanie-penning", false);
 
-    // Place Sister Maren Penning cleanly right next to James in Gen 1
+    // Place Sister Maren Penning cleanly right below James in Gen 1
     const jamesNode = nodes.get("james-penning");
+    const stephNode = nodes.get("stephanie-penning");
     const maren = PEOPLE_BY_ID.get("maren-penning");
     if (jamesNode && maren) {
       const mx = isHoriz ? jamesNode.x : jamesNode.x + COL_STEP;
-      const my = isHoriz ? jamesNode.y + ROW_STEP + 10 : jamesNode.y;
+      const my = isHoriz ? jamesNode.y + ROW_STEP + 6 : jamesNode.y;
       nodes.set(maren.id, { person: maren, x: mx, y: my, w: CARD_W, h: CARD_H, slot: jamesNode.slot + 1 });
     }
 
-    // Place Gen 0 Children (Hazel, Leo, Logan, Sophie) cleanly in Column 0 / Bottom Row centered around James
+    // Place Stephanie’s siblings (Dawn & Greg) cleanly right below Stephanie in Gen 1
+    const stephSibs = ["dawn-creed", "greg-drewes"];
+    if (stephNode) {
+      stephSibs.forEach((sid, idx) => {
+        const sp = PEOPLE_BY_ID.get(sid);
+        if (!sp) return;
+        const sx = isHoriz ? stephNode.x : stephNode.x + (idx + 1) * COL_STEP;
+        const sy = isHoriz ? stephNode.y + (idx + 1) * (ROW_STEP + 4) : stephNode.y;
+        nodes.set(sp.id, { person: sp, x: sx, y: sy, w: CARD_W, h: CARD_H, slot: stephNode.slot + idx + 1 });
+      });
+    }
+
+    // Place Gen 0 Children (Hazel, Leo, Logan, Sophie) cleanly in Column 0 / Bottom Row centered between James & Stephanie
     const childIds = ["hazel-penning", "leo-penning", "logan-penning", "sophie-penning"];
-    if (jamesNode) {
+    if (jamesNode && stephNode) {
+      const midY = (jamesNode.y + stephNode.y) / 2;
+      const midX = (jamesNode.x + stephNode.x) / 2;
       childIds.forEach((cid, idx) => {
         const cp = PEOPLE_BY_ID.get(cid);
         if (!cp) return;
         const offset = idx - (childIds.length - 1) / 2;
-        const cx = isHoriz ? PAD_X : jamesNode.x + offset * (CARD_W + 24);
-        const cy = isHoriz ? jamesNode.y + offset * 98 : jamesNode.y + ROW_STEP;
+        const cx = isHoriz ? PAD_X : midX + offset * (CARD_W + 24);
+        const cy = isHoriz ? midY + offset * 98 : Math.max(jamesNode.y, stephNode.y) + ROW_STEP;
         nodes.set(cp.id, { person: cp, x: cx, y: cy, w: CARD_W, h: CARD_H, slot: idx });
       });
     }
@@ -6032,9 +6612,9 @@ window.FAMILY_DATA = {
         edges.push({ from: node, to: fNode, parentId: fNode.person.id, childId: p.id, branch: p.gen === 0 ? "root" : fNode.person.branch });
       }
       if (mNode) {
-        edges.push({ from: node, to: mNode, parentId: mNode.person.id, childId: p.id, branch: mNode.person.branch });
+        edges.push({ from: node, to: mNode, parentId: mNode.person.id, childId: p.id, branch: p.gen === 0 ? "drewes-guyer" : mNode.person.branch });
       }
-      if (!p.isSibling && fNode && mNode && fNode.person.marriageYear) {
+      if (!p.isSibling && p.gen > 0 && fNode && mNode && fNode.person.marriageYear) {
         const mx = isHoriz
           ? (node.x + node.w + fNode.x) / 2
           : (fNode.x + fNode.w / 2 + mNode.x + mNode.w / 2) / 2;
@@ -6259,13 +6839,14 @@ window.FAMILY_DATA = {
     const banner = document.getElementById("bloodlineBanner");
     const bannerText = document.getElementById("bloodlineText");
     const clearBtn = document.getElementById("bloodlineClear");
-    if (activeFocusId && activeFocusId !== "james-penning" && focusPerson) {
+    if (activeFocusId && activeFocusId !== "james-penning" && activeFocusId !== "stephanie-penning" && focusPerson) {
       if (focusPerson.gen === 0) {
-        bannerText.innerHTML = `<strong>Next Generation:</strong> ${escapeHtml(focusPerson.shortName)} &rarr; James Penning`;
+        bannerText.innerHTML = `<strong>Next Generation:</strong> ${escapeHtml(focusPerson.shortName)} &rarr; James Penning &amp; Stephanie (Drewes) Penning`;
       } else if (focusPerson.isSibling) {
-        bannerText.innerHTML = `<strong>Sibling:</strong> Maren Penning &rarr; Mark Penning &amp; Cathy Eichmann`;
+        const parentLabel = focusPerson.side === "spouse" ? "Steve &amp; Olivia Drewes" : "Mark Penning &amp; Cathy Eichmann";
+        bannerText.innerHTML = `<strong>Sibling:</strong> ${escapeHtml(focusPerson.shortName)} &rarr; ${parentLabel}`;
       } else {
-        const chain = getLineageToRoot(activeFocusId).reverse(); // James → ... → Ancestor
+        const chain = getLineageToRoot(activeFocusId).reverse();
         bannerText.innerHTML = `<strong>${chain.length - 1} gen path:</strong> ` + chain.map((c) => escapeHtml(c.shortName)).join(" &rarr; ");
       }
       banner.hidden = false;
@@ -6552,11 +7133,17 @@ window.FAMILY_DATA = {
     const cy = 500;
     const START_ANGLE = -188;
     const END_ANGLE = 8;
-    const TOTAL_SPAN = END_ANGLE - START_ANGLE; // 196 deg
+    const TOTAL_SPAN = END_ANGLE - START_ANGLE;
 
-    const RING_RADII = [0, 58, 108, 158, 208, 258, 308, 354, 398, 442];
+    const isCombined = state.fanRoot === "combined";
+    const isStephOnly = state.fanRoot === "stephanie-penning";
+    // RING_RADII[0] = core radius; ringDepth d draws from RING_RADII[d-1] to RING_RADII[d]
+    const RING_RADII = isCombined
+      ? [54, 94, 134, 174, 214, 254, 294, 334, 374, 412, 448]
+      : isStephOnly
+      ? [64, 136, 210, 286, 364]
+      : [56, 104, 152, 200, 248, 296, 344, 388, 430];
 
-    // Compute adaptive weights
     const weights = new Map();
     function computeWeight(id) {
       const p = PEOPLE_BY_ID.get(id);
@@ -6572,71 +7159,79 @@ window.FAMILY_DATA = {
       return total;
     }
     computeWeight("james-penning");
+    computeWeight("stephanie-penning");
 
     const sectors = [];
     const frontierCaps = [];
 
-    function traverseAdaptive(id, a0, a1) {
+    function traverseAdaptive(id, a0, a1, ringDepth) {
       const p = PEOPLE_BY_ID.get(id);
       if (!p) return;
-      if (p.gen > 1) {
-        sectors.push({ person: p, a0, a1, r0: RING_RADII[p.gen - 1], r1: RING_RADII[p.gen] });
+      if (ringDepth >= 1 && ringDepth < RING_RADII.length) {
+        sectors.push({ person: p, a0, a1, r0: RING_RADII[ringDepth - 1], r1: RING_RADII[ringDepth], ringDepth });
       }
       if (p.fatherId || p.motherId) {
         const fw = p.fatherId ? weights.get(p.fatherId) : 0;
         const mw = p.motherId ? weights.get(p.motherId) : 0;
         const sum = fw + mw;
         const mid = a0 + ((a1 - a0) * fw) / sum;
-        if (p.fatherId) traverseAdaptive(p.fatherId, a0, mid);
-        if (p.motherId) traverseAdaptive(p.motherId, mid, a1);
+        if (p.fatherId) traverseAdaptive(p.fatherId, a0, mid, ringDepth + 1);
+        if (p.motherId) traverseAdaptive(p.motherId, mid, a1, ringDepth + 1);
       } else if (state.fanShowFrontiers && p.brickWall) {
         const lead = DEAD_ENDS_BY_ID.get(p.brickWall);
-        if (lead && p.gen < 9) {
+        if (lead && ringDepth < RING_RADII.length - 1) {
           frontierCaps.push({
             person: p,
             lead,
             a0: a0 + 0.5,
             a1: a1 - 0.5,
-            r0: RING_RADII[p.gen] + 4,
-            r1: RING_RADII[p.gen] + 18
+            r0: RING_RADII[ringDepth] + 4,
+            r1: RING_RADII[ringDepth] + 18
           });
         }
       }
     }
 
-    function traverseAhnentafel() {
-      for (const p of PEOPLE) {
-        if (p.gen <= 1 || !p.ahn) continue;
-        const slotsInGen = Math.pow(2, p.gen - 1);
-        const idx = p.ahn - slotsInGen;
-        const step = TOTAL_SPAN / slotsInGen;
-        const a0 = START_ANGLE + idx * step;
-        const a1 = a0 + step;
-        sectors.push({ person: p, a0, a1, r0: RING_RADII[p.gen - 1], r1: RING_RADII[p.gen] });
-        if (state.fanShowFrontiers && p.brickWall && !p.fatherId && !p.motherId && p.gen < 9) {
-          const lead = DEAD_ENDS_BY_ID.get(p.brickWall);
-          if (lead) {
-            frontierCaps.push({ person: p, lead, a0, a1, r0: RING_RADII[p.gen] + 4, r1: RING_RADII[p.gen] + 16 });
-          }
+    function traverseBinary(id, a0, a1, ringDepth) {
+      const p = PEOPLE_BY_ID.get(id);
+      if (!p) return;
+      if (ringDepth >= 1 && ringDepth < RING_RADII.length) {
+        sectors.push({ person: p, a0, a1, r0: RING_RADII[ringDepth - 1], r1: RING_RADII[ringDepth], ringDepth });
+      }
+      const mid = (a0 + a1) / 2;
+      if (p.fatherId) traverseBinary(p.fatherId, a0, mid, ringDepth + 1);
+      if (p.motherId) traverseBinary(p.motherId, mid, a1, ringDepth + 1);
+      if (!p.fatherId && !p.motherId && state.fanShowFrontiers && p.brickWall) {
+        const lead = DEAD_ENDS_BY_ID.get(p.brickWall);
+        if (lead && ringDepth < RING_RADII.length - 1) {
+          frontierCaps.push({ person: p, lead, a0, a1, r0: RING_RADII[ringDepth] + 4, r1: RING_RADII[ringDepth] + 16 });
         }
       }
     }
 
-    if (state.fanMode === "adaptive") {
-      traverseAdaptive("james-penning", START_ANGLE, END_ANGLE);
+    const walker = state.fanMode === "adaptive" ? traverseAdaptive : traverseBinary;
+    if (isCombined) {
+      const jW = weights.get("james-penning") || 1;
+      const sW = Math.max(jW * 0.42, weights.get("stephanie-penning") || 1);
+      const splitAngle = state.fanMode === "adaptive"
+        ? START_ANGLE + TOTAL_SPAN * (jW / (jW + sW))
+        : START_ANGLE + TOTAL_SPAN / 2;
+      walker("james-penning", START_ANGLE, splitAngle, 1);
+      walker("stephanie-penning", splitAngle, END_ANGLE, 1);
+    } else if (isStephOnly) {
+      walker("stephanie-penning", START_ANGLE, END_ANGLE, 0);
     } else {
-      traverseAhnentafel();
+      walker("james-penning", START_ANGLE, END_ANGLE, 0);
     }
 
     const isDark = state.theme === "dark";
-    const strokeCol = isDark ? "#0b0e15" : "#faf8f3";
     const textCol = isDark ? "#f4f5f8" : "#14161c";
     const subCol = isDark ? "rgba(255,255,255,0.68)" : "rgba(20,22,28,0.72)";
 
     let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
 
     // Subtle concentric guide rings
-    for (let g = 2; g <= 9; g++) {
+    for (let g = 1; g < RING_RADII.length; g++) {
       const r = RING_RADII[g];
       const p1 = polarToCartesian(cx, cy, r, START_ANGLE);
       const p2 = polarToCartesian(cx, cy, r, END_ANGLE);
@@ -6656,31 +7251,30 @@ window.FAMILY_DATA = {
       const midR = (s.r0 + s.r1) / 2;
       const pos = polarToCartesian(cx, cy, midR, midA);
 
-      // Determine label orientation & truncation
       let labelHtml = "";
-      if (span >= 7) {
-        const tangential = span > 26 || p.gen <= 3;
+      if (span >= 6.2) {
+        const tangential = span > 24 || s.ringDepth <= 2;
         let rot = tangential ? midA + 90 : midA;
         if (rot > 90) rot -= 180;
         if (rot < -90) rot += 180;
         const maxChars = tangential ? Math.floor(span * 0.45) : 13;
-        let nameStr = p.shortName.replace(/"[^"]*"\s*/g, "");
+        let nameStr = p.shortName.replace(/"[^"]*"\s*/g, "").replace(/\s*\(b\..*?\)/g, "");
         if (nameStr.length > maxChars) {
           const parts = nameStr.split(" ");
           nameStr = parts[0].length <= maxChars ? parts[0] : nameStr.slice(0, Math.max(4, maxChars - 1)) + "…";
         }
-        const fSize = p.gen <= 3 ? 11.5 : p.gen <= 5 ? 10.2 : 9.2;
+        const fSize = s.ringDepth <= 2 ? 11.2 : s.ringDepth <= 5 ? 10 : 9;
         labelHtml = `
           <text x="${pos.x.toFixed(1)}" y="${pos.y.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${pos.x.toFixed(1)} ${pos.y.toFixed(1)})"
             text-anchor="middle" dominant-baseline="central" fill="${textCol}" font-size="${fSize}" font-weight="600" style="pointer-events:none;">
             ${escapeHtml(nameStr)}
           </text>
         `;
-        if (tangential && p.years && p.gen <= 4) {
+        if (tangential && p.years && s.ringDepth <= 3 && (s.r1 - s.r0) >= 44) {
           const yrPos = polarToCartesian(cx, cy, midR - 13, midA);
           labelHtml += `
             <text x="${yrPos.x.toFixed(1)}" y="${yrPos.y.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${yrPos.x.toFixed(1)} ${yrPos.y.toFixed(1)})"
-              text-anchor="middle" dominant-baseline="central" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8.5" style="pointer-events:none;">
+              text-anchor="middle" dominant-baseline="central" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8.2" style="pointer-events:none;">
               ${escapeHtml(p.years)}
             </text>
           `;
@@ -6705,22 +7299,44 @@ window.FAMILY_DATA = {
       `;
     }
 
-    // Core medallion: James Penning
-    const rootCol = branchColor("root");
-    svg += `
-      <g class="fan-wedge" data-id="james-penning">
-        <circle cx="${cx}" cy="${cy}" r="54" fill="${rootCol}" fill-opacity="${isDark ? 0.24 : 0.18}" stroke="${rootCol}" stroke-width="2" />
-        <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="19">James</text>
-        <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="17">Penning</text>
-        <text x="${cx}" y="${cy + 29}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8">GEN I · ROOT</text>
-      </g>
-    `;
+    // Core medallion
+    const rootCol = isStephOnly ? branchColor("drewes-guyer") : branchColor("root");
+    const coreR = RING_RADII[0] - 2;
+    if (isCombined) {
+      svg += `
+        <g class="fan-wedge" data-id="hazel-penning">
+          <circle cx="${cx}" cy="${cy}" r="${coreR}" fill="${rootCol}" fill-opacity="${isDark ? 0.24 : 0.18}" stroke="${rootCol}" stroke-width="2" />
+          <text x="${cx}" y="${cy - 11}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="17">Hazel · Leo</text>
+          <text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="16">Logan · Sophie</text>
+          <text x="${cx}" y="${cy + 27}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="7.5">GEN 0 · CHILDREN</text>
+        </g>
+      `;
+    } else if (isStephOnly) {
+      svg += `
+        <g class="fan-wedge" data-id="stephanie-penning">
+          <circle cx="${cx}" cy="${cy}" r="${coreR}" fill="${rootCol}" fill-opacity="${isDark ? 0.24 : 0.18}" stroke="${rootCol}" stroke-width="2" />
+          <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="20">Stephanie</text>
+          <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="17">Penning</text>
+          <text x="${cx}" y="${cy + 31}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8">NÉE DREWES</text>
+        </g>
+      `;
+    } else {
+      svg += `
+        <g class="fan-wedge" data-id="james-penning">
+          <circle cx="${cx}" cy="${cy}" r="${coreR}" fill="${rootCol}" fill-opacity="${isDark ? 0.24 : 0.18}" stroke="${rootCol}" stroke-width="2" />
+          <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="19">James</text>
+          <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="17">Penning</text>
+          <text x="${cx}" y="${cy + 29}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8">GEN I · ROOT</text>
+        </g>
+      `;
+    }
 
     // Generation ring ticks along right horizon
-    for (let g = 2; g <= 9; g++) {
+    for (let g = 1; g < RING_RADII.length; g++) {
       const r = (RING_RADII[g - 1] + RING_RADII[g]) / 2;
       const pt = polarToCartesian(cx, cy, r, END_ANGLE + 5);
-      svg += `<text x="${pt.x.toFixed(1)}" y="${pt.y.toFixed(1)}" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="start">G${g}</text>`;
+      const label = isCombined ? `G${g}` : `G${g + 1}`;
+      svg += `<text x="${pt.x.toFixed(1)}" y="${pt.y.toFixed(1)}" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="start">${label}</text>`;
     }
 
     svg += `</svg>`;
@@ -6732,8 +7348,10 @@ window.FAMILY_DATA = {
           return cp ? `<button class="fan-desc-chip" data-open="${cp.id}">${escapeHtml(cp.shortName.split(" ")[0])}</button>` : "";
         }).join("")}
         <span class="fan-desc-sep"></span>
-        <span class="fan-desc-label">Sister</span>
-        <button class="fan-desc-chip" data-open="maren-penning">Maren Penning</button>
+        <span class="fan-desc-label">Siblings</span>
+        <button class="fan-desc-chip" data-open="maren-penning">Maren</button>
+        <button class="fan-desc-chip" style="border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1);" data-open="dawn-creed">Dawn</button>
+        <button class="fan-desc-chip" style="border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1);" data-open="greg-drewes">Greg</button>
       </div>
     `;
     wrap.innerHTML = svg + familyBarHtml;
@@ -7004,6 +7622,7 @@ window.FAMILY_DATA = {
     if (cat === "Penning & Weber") return "penning-weber";
     if (cat === "Hansen & Andersen") return "hansen-andersen";
     if (cat === "Grapes & Lamphiear") return "grapes-bramow";
+    if (cat === "Drewes & Guyer") return "drewes-guyer";
     return "eichmann-horning";
   }
 
@@ -7104,14 +7723,18 @@ window.FAMILY_DATA = {
       juniata: [14, -10],
       bayham: [14, -10],
       galena: [14, 14],
-      elkader: [14, 0]
+      elkader: [14, 0],
+      "west-union": [-14, -12],
+      "clermont-elgin": [14, -10]
     };
 
     const shortLabels = {
       myrtle: "Myrtle",
       glenville: "Glenville",
       "salem-sf": "Salem / Sioux Falls",
-      juniata: "Juniata Co., PA"
+      juniata: "Juniata Co., PA",
+      "west-union": "West Union",
+      "clermont-elgin": "Clermont & Elgin"
     };
 
     MARKERS.forEach((m, idx) => {
@@ -7125,7 +7748,7 @@ window.FAMILY_DATA = {
       const showLabel = isSelected ||
         (state.atlasRegion === "transatlantic" && ["zirkwitz", "tybjerg", "baltimore", "austin", "salem-sf", "santa-rosa"].includes(m.id)) ||
         (state.atlasRegion === "europe") ||
-        (state.atlasRegion === "america" && !["myrtle", "glenville", "elkader"].includes(m.id));
+        (state.atlasRegion === "america" && !["myrtle", "glenville", "elkader", "clermont-elgin"].includes(m.id));
 
       svg += `
         <g class="atlas-pin" data-place="${m.id}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
@@ -7265,8 +7888,8 @@ window.FAMILY_DATA = {
   }
 
   // ==================== VIEW 5: EDITORIAL CHRONICLE & RESEARCH VAULT ====================
-  function inlineLink(id, label, maternal = false) {
-    return `<button class="inline-person-link ${maternal ? "maternal" : ""}" data-person="${id}">${escapeHtml(label)}</button>`;
+  function inlineLink(id, label, variant = "") {
+    return `<button class="inline-person-link ${variant}" data-person="${id}">${escapeHtml(label)}</button>`;
   }
 
   function renderChronicle() {
@@ -7282,8 +7905,14 @@ window.FAMILY_DATA = {
       <article class="story-card">
         <span class="eyebrow" style="color:var(--branch-eichmann);">Maternal Line &middot; 7 Generations &middot; 1815–2026</span>
         <h3>Story of the Eichmann &amp; Grapes Line</h3>
-        <p>Your maternal grandfather’s line begins in the records in Gerzlow, Kreis Soldin, in the Neumark region of Brandenburg, Prussia (now Jarosławsko, Poland), where ${inlineLink("ludwig-eichman", "Ludwig John Eichman", true)} was born in 1852 (brother to Frederich J. and August Eichman) and married ${inlineLink("ernestine-schultz", "Ernestine Wilhelmina “Minnie” Schultz", true)} (b. May 1857) in 1879. They immigrated through Baltimore in 1883 with eldest daughter Emelie Bertha (1880–1953) and staked a homestead in Clarno Township, Lake County, South Dakota—where daughters Ida Johanna Sophia Weerts (1884–1967) and son ${inlineLink("edward-eichmann", "Edward William Eichmann", true)} (1888–1974) grew up. After Ludwig and Minnie retired to Santa Rosa, California, Edward and ${inlineLink("frances-horning", "Frances Johana Horning", true)} (married in Canistota in 1911) raised ten children on the homestead—the youngest of whom was ${inlineLink("wilbert-eichmann", "Wilbert Franklin “Willie” Eichmann", true)}, born June 25, 1933.</p>
-        <p>On your maternal grandmother’s side, deeper WikiTree and Iowa records extend ${inlineLink("chester-grapes", "Chester Burdette Grapes", true)} (1909–1952) three additional generations (marked Probable pending 1910/1920 census confirmation) through ${inlineLink("james-grapes-sr", "James Edward Grapes Sr.", true)} (1877–1948, Delaware Co., IA &rarr; Salem, SD) and ${inlineLink("augusta-lamphiear", "Augusta Ellen Lamphiear", true)} (1881–1911) back to ${inlineLink("jeremiah-grapes", "Jeremiah B. Grapes", true)} &amp; ${inlineLink("samuel-grapes", "Samuel Grapes", true)} (~1815, Juniata Co., PA) and ${inlineLink("ambrose-lamphiear", "Ambrose Lamphiear", true)} (Galena, IL) &amp; Ontario-born ${inlineLink("edith-gray", "Edith L. Gray", true)} (Bayham, Canada). Chester and ${inlineLink("isadora-bramow", "Isadora Isabella Maria Bramow", true)} (1914–2009, who later married Ray Marquardt after Chester’s passing) moved from outside Manchester, Iowa to Salem, South Dakota—where ${inlineLink("eleanor-grapes", "Eleanor Marie", true)} married Willie Eichmann on December 23, 1956, beginning a 66-year partnership of teaching, church music, and Laborers For Christ.</p>
+        <p>Your maternal grandfather’s line begins in the records in Gerzlow, Kreis Soldin, in the Neumark region of Brandenburg, Prussia (now Jarosławsko, Poland), where ${inlineLink("ludwig-eichman", "Ludwig John Eichman", "maternal")} was born in 1852 (brother to Frederich J. and August Eichman) and married ${inlineLink("ernestine-schultz", "Ernestine Wilhelmina “Minnie” Schultz", "maternal")} (b. May 1857) in 1879. They immigrated through Baltimore in 1883 with eldest daughter Emelie Bertha (1880–1953) and staked a homestead in Clarno Township, Lake County, South Dakota—where daughters Ida Johanna Sophia Weerts (1884–1967) and son ${inlineLink("edward-eichmann", "Edward William Eichmann", "maternal")} (1888–1974) grew up. After Ludwig and Minnie retired to Santa Rosa, California, Edward and ${inlineLink("frances-horning", "Frances Johana Horning", "maternal")} (married in Canistota in 1911) raised ten children on the homestead—the youngest of whom was ${inlineLink("wilbert-eichmann", "Wilbert Franklin “Willie” Eichmann", "maternal")}, born June 25, 1933.</p>
+        <p>On your maternal grandmother’s side, deeper WikiTree and Iowa records extend ${inlineLink("chester-grapes", "Chester Burdette Grapes", "maternal")} (1909–1952) three additional generations (marked Probable pending 1910/1920 census confirmation) through ${inlineLink("james-grapes-sr", "James Edward Grapes Sr.", "maternal")} (1877–1948, Delaware Co., IA &rarr; Salem, SD) and ${inlineLink("augusta-lamphiear", "Augusta Ellen Lamphiear", "maternal")} (1881–1911) back to ${inlineLink("jeremiah-grapes", "Jeremiah B. Grapes", "maternal")} &amp; ${inlineLink("samuel-grapes", "Samuel Grapes", "maternal")} (~1815, Juniata Co., PA) and ${inlineLink("ambrose-lamphiear", "Ambrose Lamphiear", "maternal")} (Galena, IL) &amp; Ontario-born ${inlineLink("edith-gray", "Edith L. Gray", "maternal")} (Bayham, Canada). Chester and ${inlineLink("isadora-bramow", "Isadora Isabella Maria Bramow", "maternal")} (1914–2009, who later married Ray Marquardt after Chester’s passing) moved from outside Manchester, Iowa to Salem, South Dakota—where ${inlineLink("eleanor-grapes", "Eleanor Marie", "maternal")} married Willie Eichmann on December 23, 1956, beginning a 66-year partnership of teaching, church music, and Laborers For Christ.</p>
+      </article>
+      <article class="story-card span-wide">
+        <span class="eyebrow" style="color:var(--branch-drewes);">Stephanie’s Lineage &middot; Fayette County, Iowa &middot; 1864–2026</span>
+        <h3>Story of the Drewes, Guyer &amp; Christianson Line</h3>
+        <p>Your wife ${inlineLink("stephanie-penning", "Stephanie (Drewes) Penning", "spouse")} grew up in West Union, Fayette County, Iowa—the heart of northeast Iowa’s Lutheran farming country—alongside sister ${inlineLink("dawn-creed", "Dawn (Drewes) Creed", "spouse")} and brother ${inlineLink("greg-drewes", "Gregory “Greg” Drewes", "spouse")}. Their parents, ${inlineLink("steve-drewes", "Steven “Steve” Drewes", "spouse")} and ${inlineLink("olivia-guyer", "Olivia Thelma (Guyer) Drewes", "spouse")} (1945–2017), married at Zion Lutheran Church in West Union on July 10, 1965, sharing 51 years together while Olivia ran a beloved in-home daycare for local families for over three decades.</p>
+        <p>Olivia’s roots run deep across neighboring Clermont, Elgin, and Dover Township in Fayette County: her parents, ${inlineLink("aubrey-guyer", "Aubrey Clifford Guyer", "spouse")} and ${inlineLink("mabel-christianson", "Mabel Etta Christianson", "spouse")}, married in Clermont in August 1927 (celebrating their 50th anniversary there in 1977) and raised a remarkable family of fifteen children on their farm near Elgin. Public records trace Aubrey back to Dover Township farmers ${inlineLink("ethan-guyer-sr", "Ethan Grant Guyer", "spouse")} (b. ~1864) and ${inlineLink("emma-nelson", "Emma Josephine Nelson", "spouse")} (b. ~1876), and trace Mabel to Clermont/Elgin Lutheran community member ${inlineLink("ole-christianson", "Ole Christianson", "spouse")} (whose daughter Thelma gave Olivia her middle name). On Steve’s Drewes side, Fayette County cemetery records preserve deep West Union and Eldorado roots (back to 1825 Anna Drewes)—ready to connect as soon as Steve’s parents’ names are confirmed between the documented West Union Drewes families.</p>
       </article>
     `;
     storiesEl.querySelectorAll(".inline-person-link").forEach((btn) => {
@@ -7317,7 +7946,7 @@ window.FAMILY_DATA = {
     const colEl = document.getElementById("collateralGrid");
     colEl.innerHTML = COLLATERAL.map((g) => `
       <div class="collateral-card">
-        <span class="eyebrow" style="color:${g.line === "maternal" ? "var(--branch-eichmann)" : "var(--branch-penning)"};">${g.line} line</span>
+        <span class="eyebrow" style="color:${g.line === "maternal" ? "var(--branch-eichmann)" : (g.line === "spouse" ? "var(--branch-drewes)" : "var(--branch-penning)")};">${g.line === "spouse" ? "drewes & guyer" : g.line + " line"}</span>
         <h3>${escapeHtml(g.title)}</h3>
         <div class="collateral-source">${escapeHtml(g.source)}</div>
         <div class="collateral-chips">
@@ -7438,7 +8067,9 @@ window.FAMILY_DATA = {
     if (mother) kinHtml.push(`<button class="kin-chip" data-open="${mother.id}"><span class="kin-role">Mother</span><span>${escapeHtml(mother.shortName)}</span></button>`);
     if (spouse) kinHtml.push(`<button class="kin-chip" data-open="${spouse.id}"><span class="kin-role">Spouse</span><span>${escapeHtml(spouse.shortName)}</span></button>`);
     for (const sib of siblings) {
-      const role = sib.id === "maren-penning" ? "Sister" : (sib.id === "james-penning" ? "Brother" : "Sibling");
+      const role = ["maren-penning", "dawn-creed", "stephanie-penning"].includes(sib.id)
+        ? "Sister"
+        : (["james-penning", "greg-drewes"].includes(sib.id) ? "Brother" : "Sibling");
       kinHtml.push(`<button class="kin-chip" data-open="${sib.id}"><span class="kin-role">${role}</span><span>${escapeHtml(sib.shortName)}</span></button>`);
     }
     if (extraChildren.length) {
@@ -7716,7 +8347,7 @@ window.FAMILY_DATA = {
 
     // Branch Legend Chips
     const legendEl = document.getElementById("branchLegend");
-    const keys = ["penning-weber", "hansen-andersen", "gieser-flatten", "eichmann-horning", "grapes-bramow"];
+    const keys = ["penning-weber", "hansen-andersen", "gieser-flatten", "eichmann-horning", "grapes-bramow", "drewes-guyer"];
     legendEl.innerHTML = keys.map((k) => {
       const b = BRANCHES[k];
       return `
@@ -7826,6 +8457,13 @@ window.FAMILY_DATA = {
     document.getElementById("centerRootBtn").addEventListener("click", () => focusNodeInTree("james-penning", 0.96));
 
     // Fan chart controls
+    document.querySelectorAll("[data-fan-root]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.fanRoot = btn.dataset.fanRoot;
+        document.querySelectorAll("[data-fan-root]").forEach((b) => b.classList.toggle("active", b.dataset.fanRoot === state.fanRoot));
+        renderFanChart();
+      });
+    });
     document.querySelectorAll("[data-fan-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.fanMode = btn.dataset.fanMode;
@@ -7966,11 +8604,14 @@ window.FAMILY_DATA = {
       const vh = vp.clientHeight || window.innerHeight - 60;
       const rootNode = state.layout.nodes.get("hazel-penning") || state.layout.nodes.get("james-penning");
       const jamesNode = state.layout.nodes.get("james-penning");
-      if (rootNode && jamesNode && vw >= 900) {
-        const s = 0.62;
+      const stephNode = state.layout.nodes.get("stephanie-penning");
+      if (rootNode && jamesNode && stephNode && vw >= 900) {
+        const spanY = (stephNode.y + 320) - (jamesNode.y - 120);
+        const s = Math.max(0.42, Math.min(0.54, (vh - 150) / spanY));
+        const midY = (jamesNode.y + stephNode.y + 120) / 2;
         state.cam = {
           x: 42 - rootNode.x * s,
-          y: vh / 2 - (jamesNode.y + jamesNode.h / 2) * s + 16,
+          y: vh / 2 - midY * s + 8,
           scale: s
         };
         applyCameraTransform();

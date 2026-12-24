@@ -877,7 +877,7 @@
     const RING_RADII = isCombined
       ? [54, 94, 134, 174, 214, 254, 294, 334, 374, 412, 448]
       : isStephOnly
-      ? [64, 136, 210, 286, 364]
+      ? [58, 112, 166, 220, 274, 328, 382, 434]
       : [56, 104, 152, 200, 248, 296, 344, 388, 430];
 
     const weights = new Map();
@@ -1350,7 +1350,7 @@
   // ==================== VIEW 4: TRANSATLANTIC MIGRATION ATLAS ====================
   const ATLAS_REGIONS = {
     transatlantic: { minLng: -134, maxLng: 28, minLat: 20, maxLat: 65 },
-    europe: { minLng: 3, maxLng: 23, minLat: 48.5, maxLat: 59 },
+    europe: { minLng: 3, maxLng: 23, minLat: 47.8, maxLat: 59 },
     america: { minLng: -129, maxLng: -69, minLat: 30, maxLat: 51 }
   };
 
@@ -1461,7 +1461,10 @@
       galena: [14, 14],
       elkader: [14, 0],
       "west-union": [-14, -12],
-      "clermont-elgin": [14, -10]
+      "clermont-elgin": [14, -10],
+      westersode: [-14, -10],
+      "bad-windsheim": [-14, 10],
+      eldorado: [-14, -14]
     };
 
     const shortLabels = {
@@ -1470,7 +1473,10 @@
       "salem-sf": "Salem / Sioux Falls",
       juniata: "Juniata Co., PA",
       "west-union": "West Union",
-      "clermont-elgin": "Clermont & Elgin"
+      "clermont-elgin": "Clermont & Elgin",
+      westersode: "Westersode",
+      "bad-windsheim": "Bad Windsheim",
+      eldorado: "Eldorado, IA"
     };
 
     MARKERS.forEach((m, idx) => {
@@ -1482,9 +1488,9 @@
       const anchor = ox < 0 ? "end" : "start";
       const shortCity = shortLabels[m.id] || m.label.split(",")[0];
       const showLabel = isSelected ||
-        (state.atlasRegion === "transatlantic" && ["zirkwitz", "tybjerg", "baltimore", "austin", "salem-sf", "santa-rosa"].includes(m.id)) ||
+        (state.atlasRegion === "transatlantic" && ["zirkwitz", "tybjerg", "westersode", "bad-windsheim", "baltimore", "austin", "salem-sf", "santa-rosa"].includes(m.id)) ||
         (state.atlasRegion === "europe") ||
-        (state.atlasRegion === "america" && !["myrtle", "glenville", "elkader", "clermont-elgin"].includes(m.id));
+        (state.atlasRegion === "america" && !["myrtle", "glenville", "elkader", "clermont-elgin", "eldorado"].includes(m.id));
 
       svg += `
         <g class="atlas-pin" data-place="${m.id}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
@@ -1528,7 +1534,7 @@
     if (!ch) return;
     state.selectedPlaceId = ch.placeId;
     if (autoZoom) {
-      if (["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow"].includes(ch.placeId)) {
+      if (["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow", "westersode", "bad-windsheim"].includes(ch.placeId)) {
         state.atlasRegion = "europe";
       } else if (ch.placeId === "baltimore") {
         state.atlasRegion = "transatlantic";
@@ -1645,10 +1651,11 @@
         <p>On your maternal grandmother’s side, deeper WikiTree and Iowa records extend ${inlineLink("chester-grapes", "Chester Burdette Grapes", "maternal")} (1909–1952) three additional generations (marked Probable pending 1910/1920 census confirmation) through ${inlineLink("james-grapes-sr", "James Edward Grapes Sr.", "maternal")} (1877–1948, Delaware Co., IA &rarr; Salem, SD) and ${inlineLink("augusta-lamphiear", "Augusta Ellen Lamphiear", "maternal")} (1881–1911) back to ${inlineLink("jeremiah-grapes", "Jeremiah B. Grapes", "maternal")} &amp; ${inlineLink("samuel-grapes", "Samuel Grapes", "maternal")} (~1815, Juniata Co., PA) and ${inlineLink("ambrose-lamphiear", "Ambrose Lamphiear", "maternal")} (Galena, IL) &amp; Ontario-born ${inlineLink("edith-gray", "Edith L. Gray", "maternal")} (Bayham, Canada). Chester and ${inlineLink("isadora-bramow", "Isadora Isabella Maria Bramow", "maternal")} (1914–2009, who later married Ray Marquardt after Chester’s passing) moved from outside Manchester, Iowa to Salem, South Dakota—where ${inlineLink("eleanor-grapes", "Eleanor Marie", "maternal")} married Willie Eichmann on December 23, 1956, beginning a 66-year partnership of teaching, church music, and Laborers For Christ.</p>
       </article>
       <article class="story-card span-wide">
-        <span class="eyebrow" style="color:var(--branch-drewes);">Stephanie’s Lineage &middot; Fayette County, Iowa &middot; 1864–2026</span>
-        <h3>Story of the Drewes, Guyer &amp; Christianson Line</h3>
-        <p>Your wife ${inlineLink("stephanie-penning", "Stephanie (Drewes) Penning", "spouse")} grew up in West Union, Fayette County, Iowa—the heart of northeast Iowa’s Lutheran farming country—alongside sister ${inlineLink("dawn-creed", "Dawn (Drewes) Creed", "spouse")} and brother ${inlineLink("greg-drewes", "Gregory “Greg” Drewes", "spouse")}. Their parents, ${inlineLink("steve-drewes", "Steven “Steve” Drewes", "spouse")} and ${inlineLink("olivia-guyer", "Olivia Thelma (Guyer) Drewes", "spouse")} (1945–2017), married at Zion Lutheran Church in West Union on July 10, 1965, sharing 51 years together while Olivia ran a beloved in-home daycare for local families for over three decades.</p>
-        <p>Olivia’s roots run deep across neighboring Clermont, Elgin, and Dover Township in Fayette County: her parents, ${inlineLink("aubrey-guyer", "Aubrey Clifford Guyer", "spouse")} and ${inlineLink("mabel-christianson", "Mabel Etta Christianson", "spouse")}, married in Clermont in August 1927 (celebrating their 50th anniversary there in 1977) and raised a remarkable family of fifteen children on their farm near Elgin. Public records trace Aubrey back to Dover Township farmers ${inlineLink("ethan-guyer-sr", "Ethan Grant Guyer", "spouse")} (b. ~1864) and ${inlineLink("emma-nelson", "Emma Josephine Nelson", "spouse")} (b. ~1876), and trace Mabel to Clermont/Elgin Lutheran community member ${inlineLink("ole-christianson", "Ole Christianson", "spouse")} (whose daughter Thelma gave Olivia her middle name). On Steve’s Drewes side, Fayette County cemetery records preserve deep West Union and Eldorado roots (back to 1825 Anna Drewes)—ready to connect as soon as Steve’s parents’ names are confirmed between the documented West Union Drewes families.</p>
+        <span class="eyebrow" style="color:var(--branch-drewes);">Stephanie’s Lineage &middot; 7 Generations &middot; 1790s Hanover &amp; Bavaria &rarr; Fayette County, Iowa</span>
+        <h3>Story of the Drewes, Koester &amp; Guyer Line</h3>
+        <p>Your wife ${inlineLink("stephanie-penning", "Stephanie (Drewes) Penning", "spouse")} grew up in West Union, Fayette County, Iowa alongside sister ${inlineLink("dawn-creed", "Dawn (Drewes) Creed", "spouse")} and brother ${inlineLink("greg-drewes", "Gregory “Greg” Drewes", "spouse")}. Their parents, ${inlineLink("steve-drewes", "Steven “Steve” Drewes", "spouse")} and ${inlineLink("olivia-guyer", "Olivia Thelma (Guyer) Drewes", "spouse")} (1945–2017), married at Zion Lutheran Church in West Union on July 10, 1965, sharing 51 years together while Olivia ran a beloved in-home daycare for over three decades.</p>
+        <p>Steve’s parents, West Union farmers ${inlineLink("rodney-drewes", "Rodney H. Drewes", "spouse")} (1915–2004) and ${inlineLink("gertrude-koester", "Gertrude E. Koester", "spouse")} (1915–2000), unite four deeply rooted German-Lutheran pioneer families of Eldorado, Iowa. Rodney’s parents were ${inlineLink("john-drewes", "John Diedrich Drewes", "spouse")} (1889–1966, son of ${inlineLink("henry-drewes", "Henry Drewes", "spouse")} &amp; ${inlineLink("adelaide-ney", "Adelheid Ney", "spouse")}) and ${inlineLink("verna-grafenberg", "Verna E. Grafenberg", "spouse")} (1894–1973, daughter of German-born Holstein breeder ${inlineLink("max-grafenberg", "Max Fredwig Grafenberg", "spouse")} &amp; ${inlineLink("mary-trapp", "Mary Anna Trapp", "spouse")}, and granddaughter of ${inlineLink("william-grafenberg", "William Grafenberg", "spouse")} &amp; ${inlineLink("hulda-schatz", "Hulda Schatz", "spouse")}). Gertrude’s father, ${inlineLink("philip-koester", "Philip Henry Koester", "spouse")} (1879–1964, married ${inlineLink("clara-hanneman", "Clara Annetta Hanneman", "spouse")} in 1903), traces directly back to Hanover and Bavaria: his father ${inlineLink("johann-koster", "Johann Köster", "spouse")} (1851–1925) came from Westersode, Hanover with his widowed mother ${inlineLink("anna-ahrens", "Anna Margaretha Ahrens", "spouse")} (1819–1901, daughter of ${inlineLink("gerd-ahrens", "Gerd Ahrens", "spouse")} &amp; ${inlineLink("trine-steffens", "Trine Adelheid Steffens", "spouse")}) and married ${inlineLink("anna-maria-trapp", "Anna Maria Trapp", "spouse")} (b. 1851 in Bad Windsheim, Bavaria) in Fort Atkinson in 1870.</p>
+        <p>On Olivia’s side, her parents ${inlineLink("aubrey-guyer", "Aubrey Clifford Guyer", "spouse")} and ${inlineLink("mabel-christianson", "Mabel Etta Christianson", "spouse")} married in Clermont in August 1927 (celebrating their 50th anniversary in 1977) and raised fifteen children on their farm near Elgin—tracing back to Dover Township farmers ${inlineLink("ethan-guyer-sr", "Ethan Grant Guyer", "spouse")} (b. ~1864) and ${inlineLink("emma-nelson", "Emma Josephine Nelson", "spouse")} (b. ~1876), and Clermont’s ${inlineLink("ole-christianson", "Ole Christianson", "spouse")}.</p>
       </article>
     `;
     storiesEl.querySelectorAll(".inline-person-link").forEach((btn) => {
@@ -1920,7 +1927,7 @@
       atlasBtn.addEventListener("click", () => {
         closeDossier();
         state.selectedPlaceId = p.placeIds[0];
-        if (["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow"].includes(state.selectedPlaceId)) {
+        if (["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow", "westersode", "bad-windsheim"].includes(state.selectedPlaceId)) {
           state.atlasRegion = "europe";
         } else {
           state.atlasRegion = "america";
@@ -2025,7 +2032,7 @@
         action: () => {
           closeCmd();
           state.selectedPlaceId = m.id;
-          state.atlasRegion = ["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow"].includes(m.id) ? "europe" : "america";
+          state.atlasRegion = ["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow", "westersode", "bad-windsheim"].includes(m.id) ? "europe" : "america";
           switchView("atlas");
         }
       });

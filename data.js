@@ -2036,8 +2036,7 @@ window.FAMILY_DATA = {
       ],
       "marriageYear": 1965,
       "marriage": "10 Jul 1965 to Olivia Thelma Guyer, Zion Lutheran Church, West Union, IA (51 years)",
-      "brickWall": "drewes",
-      "matchNote": "Confirmed husband of Olivia Thelma (Guyer) Drewes and father of Dawn, Greg, and Stephanie in Olivia’s 2017 Grau Funeral Home obituary (living; privacy protected).",
+      "matchNote": "Confirmed son of Rodney H. Drewes (1915–2004) & Gertrude E. (Koester) Drewes (1915–2000) by family confirmation; married Olivia Thelma Guyer on 10 Jul 1965 at Zion Lutheran Church, West Union, IA.",
       "placeIds": [
         "west-union"
       ],
@@ -2050,7 +2049,10 @@ window.FAMILY_DATA = {
           "label": "Fayette County IAGenWeb Drewes directory",
           "url": "https://iagenweb.org/fayette/"
         }
-      ]
+      ],
+      "fatherId": "rodney-drewes",
+      "motherId": "gertrude-koester",
+      "parents": "Rodney H. Drewes & Gertrude E. (Koester) Drewes"
     },
     {
       "id": "olivia-guyer",
@@ -2292,6 +2294,682 @@ window.FAMILY_DATA = {
           "url": "https://iagenweb.org/fayette/"
         }
       ]
+    },
+    {
+      "id": "rodney-drewes",
+      "name": "Rodney H. Drewes",
+      "shortName": "Rodney Drewes",
+      "monogram": "RD",
+      "gen": 3,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Drewes (West Union, IA)",
+      "relationship": "Stephanie’s Paternal Grandfather",
+      "confidence": "Confirmed",
+      "years": "1915–2004",
+      "birthYear": 1915,
+      "deathYear": 2004,
+      "birth": "12 Dec 1915, Fayette County, IA",
+      "death": "24 Apr 2004, West Union, Fayette County, IA (age 88)",
+      "burial": "West Union Cemetery, West Union, Fayette County, IA",
+      "marriage": "Married Gertrude E. Koester",
+      "places": "Eldorado & West Union, Fayette County, IA",
+      "parents": "John Diedrich Drewes & Verna E. (Grafenberg) Drewes",
+      "spouseId": "gertrude-koester",
+      "childId": "steve-drewes",
+      "fatherId": "john-drewes",
+      "motherId": "verna-grafenberg",
+      "placeIds": [
+        "west-union",
+        "eldorado"
+      ],
+      "bio": "Longtime West Union, Iowa farmer active in the Fayette County Farm Bureau and rural electric cooperatives; older brother of Irene Elizabeth (Drewes) Gross (1919–2011).",
+      "matchNote": "Confirmed as Steven Drewes’s father by family confirmation; vital dates, spouse Gertrude Koester, and parents John & Verna (Grafenberg) Drewes confirmed in West Union Cemetery (Fayette Co. IAGenWeb) and FamilySearch.",
+      "sources": [
+        {
+          "label": "Fayette County IAGenWeb — West Union Cemetery",
+          "url": "https://iagenweb.org/fayette/"
+        },
+        {
+          "label": "FamilySearch: Rodney H. Drewes (1915–2004)",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Rodney&q.surname=Drewes"
+        }
+      ]
+    },
+    {
+      "id": "gertrude-koester",
+      "name": "Gertrude E. (Koester) Drewes",
+      "shortName": "Gertrude Koester",
+      "monogram": "GK",
+      "gen": 3,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Koester / Hanneman",
+      "relationship": "Stephanie’s Paternal Grandmother",
+      "confidence": "Confirmed",
+      "years": "1915–2000",
+      "birthYear": 1915,
+      "deathYear": 2000,
+      "birth": "21 May 1915, Fayette County, IA",
+      "death": "30 Jun 2000, West Union, Fayette County, IA (age 85)",
+      "burial": "West Union Cemetery, West Union, Fayette County, IA",
+      "marriage": "Married Rodney H. Drewes",
+      "places": "Eldorado & West Union, Fayette County, IA",
+      "parents": "Philip Henry Koester & Clara Annetta (Hanneman) Koester",
+      "spouseId": "rodney-drewes",
+      "childId": "steve-drewes",
+      "fatherId": "philip-koester",
+      "motherId": "clara-hanneman",
+      "placeIds": [
+        "west-union",
+        "eldorado"
+      ],
+      "bio": "Daughter of Philip and Clara Annetta (Hanneman) Koester of Eldorado; raised her family in West Union alongside husband Rodney Drewes.",
+      "matchNote": "Confirmed as Steven Drewes’s mother by family confirmation; exact dates, burial at West Union Cemetery, and parents Philip & Annetta (Hanneman) Koester confirmed via Fayette County IAGenWeb and FamilySearch.",
+      "sources": [
+        {
+          "label": "Fayette County IAGenWeb — West Union Cemetery",
+          "url": "https://iagenweb.org/fayette/"
+        },
+        {
+          "label": "FamilySearch: Philip Henry Koester family",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Philip+Henry&q.surname=Koester"
+        }
+      ]
+    },
+    {
+      "id": "john-drewes",
+      "name": "John Diedrich Drewes",
+      "shortName": "John Drewes",
+      "monogram": "JD",
+      "gen": 4,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Drewes / Ney",
+      "relationship": "Stephanie’s Paternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1889–1966",
+      "birthYear": 1889,
+      "deathYear": 1966,
+      "marriageYear": 1912,
+      "birth": "18 Dec 1889, Dover Township, Fayette County, IA",
+      "death": "23 Jun 1966, West Union, Fayette County, IA (age 76)",
+      "burial": "West Union Cemetery, West Union, Fayette County, IA",
+      "marriage": "30 Oct 1912 to Verna E. Grafenberg, Fayette County, IA",
+      "places": "Dover Township, Eldorado & West Union, Fayette County, IA",
+      "parents": "Henry Drewes (Drews) & Adelheid \"Adelaide\" Ney",
+      "spouseId": "verna-grafenberg",
+      "childId": "rodney-drewes",
+      "fatherId": "henry-drewes",
+      "motherId": "adelaide-ney",
+      "placeIds": [
+        "eldorado",
+        "west-union"
+      ],
+      "bio": "Born in Dover Township, Fayette County, Iowa to Henry and Adelheid (Ney) Drewes; farmed around Eldorado and West Union and raised Rodney H. (1915–2004) and Irene Elizabeth Gross (1919–2011) with wife Verna.",
+      "matchNote": "Confirmed across FamilySearch and Fayette County IAGenWeb West Union Cemetery directory.",
+      "sources": [
+        {
+          "label": "FamilySearch: John Diedrich Drewes (1889–1966)",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=John+Diedrich&q.surname=Drewes"
+        },
+        {
+          "label": "Fayette County IAGenWeb — West Union Cemetery",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "verna-grafenberg",
+      "name": "Verna E. (Grafenberg) Drewes",
+      "shortName": "Verna Grafenberg",
+      "monogram": "VG",
+      "gen": 4,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Grafenberg / Trapp",
+      "relationship": "Stephanie’s Paternal Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1894–1973",
+      "birthYear": 1894,
+      "deathYear": 1973,
+      "birth": "1894, Fayette County, IA (FamilySearch & county birth/marriage records)",
+      "death": "1973 (FamilySearch; see conflict note)",
+      "burial": "West Union Cemetery, West Union, Fayette County, IA",
+      "marriage": "30 Oct 1912 to John Diedrich Drewes, Fayette County, IA",
+      "places": "Eldorado & West Union, Fayette County, IA",
+      "parents": "Max Fredwig Grafenberg & Mary Anna \"Marie\" Trapp",
+      "spouseId": "john-drewes",
+      "childId": "rodney-drewes",
+      "fatherId": "max-grafenberg",
+      "motherId": "mary-trapp",
+      "placeIds": [
+        "eldorado",
+        "west-union"
+      ],
+      "bio": "Daughter of German-born Holstein breeder Max Fredwig Grafenberg and Mary Anna Trapp; married John Diedrich Drewes in 1912 and raised Rodney and Irene.",
+      "conflict": "FamilySearch and marriage/birth records confirm Verna E. Grafenberg was born 1894 and died 1973 (consistent with marrying John Drewes on 30 Oct 1912 and giving birth to Rodney in Dec 1915). A West Union Cemetery IAGenWeb index entry mistakenly prints 1 Apr 1903 – 17 Sep 1992 (likely conflating a younger relative or transcription error).",
+      "matchNote": "Confirmed wife of John Diedrich Drewes and daughter of Max Grafenberg & Mary Anna Trapp across FamilySearch and IAGenWeb.",
+      "sources": [
+        {
+          "label": "FamilySearch: Verna E. Grafenberg Drewes (1894–1973)",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Verna&q.surname=Grafenberg"
+        },
+        {
+          "label": "Fayette County IAGenWeb — West Union Cemetery",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "philip-koester",
+      "name": "Philip Henry Koester",
+      "shortName": "Philip Koester",
+      "monogram": "PK",
+      "gen": 4,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Koester (Hanover → IA)",
+      "relationship": "Stephanie’s Paternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1879–1964",
+      "birthYear": 1879,
+      "deathYear": 1964,
+      "marriageYear": 1903,
+      "birth": "8 May 1879, Eldorado, Fayette County, IA",
+      "death": "17 Dec 1964, Eldorado, Fayette County, IA (age 85)",
+      "burial": "Eldorado, Fayette County, IA",
+      "marriage": "31 Dec 1903 to Clara Annetta Hanneman, Howard County, IA",
+      "places": "Eldorado & Auburn Township, Fayette County, IA; Howard County, IA",
+      "parents": "Johann \"John\" Köster & Anna Maria Trapp",
+      "spouseId": "clara-hanneman",
+      "childId": "gertrude-koester",
+      "fatherId": "johann-koster",
+      "motherId": "anna-maria-trapp",
+      "placeIds": [
+        "eldorado"
+      ],
+      "bio": "Son of German immigrants Johann Köster (Hanover) and Anna Maria Trapp (Bavaria). Raised Ernest, Annetta, Anna, Henrietta, Arthur, Rueben, and Gertrude with wife Clara Annetta Hanneman in Eldorado, Iowa.",
+      "matchNote": "Confirmed father of Gertrude E. (Koester) Drewes and son of Johann Köster & Anna Maria Trapp on FamilySearch and Fayette County IAGenWeb.",
+      "sources": [
+        {
+          "label": "FamilySearch: Philip Henry Koester (1879–1964)",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Philip+Henry&q.surname=Koester"
+        }
+      ]
+    },
+    {
+      "id": "clara-hanneman",
+      "name": "Clara Annetta (Hanneman) Koester",
+      "shortName": "Clara Hanneman",
+      "monogram": "CH",
+      "gen": 4,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Hanneman (IA)",
+      "relationship": "Stephanie’s Paternal Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1877–1938",
+      "birthYear": 1877,
+      "deathYear": 1938,
+      "birth": "1877, Iowa",
+      "death": "1938 (age ~61)",
+      "marriage": "31 Dec 1903 to Philip Henry Koester, Howard County, IA",
+      "places": "Howard County & Eldorado, Fayette County, IA",
+      "spouseId": "philip-koester",
+      "childId": "gertrude-koester",
+      "brickWall": "hanneman",
+      "placeIds": [
+        "eldorado"
+      ],
+      "bio": "Married Philip Henry Koester on New Year’s Eve 1903 in Howard County, Iowa; mother of seven children including Gertrude E. (Koester) Drewes.",
+      "matchNote": "Confirmed mother of Gertrude E. Koester and wife of Philip Henry Koester on FamilySearch and West Union Cemetery records.",
+      "sources": [
+        {
+          "label": "FamilySearch: Clara Annetta Hanneman (1877–1938)",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Clara+Annetta&q.surname=Hanneman"
+        }
+      ]
+    },
+    {
+      "id": "henry-drewes",
+      "name": "Henry (Heinrich) Drewes",
+      "shortName": "Henry Drewes",
+      "monogram": "HD",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Drewes (Germany → IA)",
+      "relationship": "Stephanie’s Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "b. ~1863",
+      "birthYear": 1863,
+      "deathYear": null,
+      "birthApprox": true,
+      "birth": "~1863 (Germany or Iowa)",
+      "places": "Dover Township & Eldorado, Fayette County, IA",
+      "spouseId": "adelaide-ney",
+      "childId": "john-drewes",
+      "brickWall": "drewes-eldorado",
+      "placeIds": [
+        "eldorado"
+      ],
+      "bio": "Pioneer Dover Township / Eldorado farmer; father of John Diedrich (1889–1966), William Henry, Hulda Katherine, Alta Anna Margaret, and Inez A. Drewes. Strongly linked to the Eldorado German-immigrant family of Dietrich Drews & Anna Winter (1825–1898, buried St. Peter’s, Eldorado) alongside brother/kinsman Claus Drewes (1857–1918).",
+      "matchNote": "Confirmed father of John Diedrich Drewes on FamilySearch and West Union Cemetery records.",
+      "sources": [
+        {
+          "label": "FamilySearch: Henry Drews & Adelaide Ney",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Henry&q.surname=Drewes"
+        },
+        {
+          "label": "Fayette County IAGenWeb — St. Peter’s Cemetery, Eldorado",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "adelaide-ney",
+      "name": "Adelheid \"Adelaide\" (Ney) Drewes",
+      "shortName": "Adelaide Ney",
+      "monogram": "AN",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Ney (Eldorado, IA)",
+      "relationship": "Stephanie’s Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1867–1911",
+      "birthYear": 1867,
+      "deathYear": 1911,
+      "birth": "~1867",
+      "death": "23 Jul 1911 (age ~44)",
+      "burial": "St. Peter’s Cemetery (St. Petr Kirchof), Eldorado, Fayette County, IA",
+      "places": "Dover Township & Eldorado, Fayette County, IA",
+      "spouseId": "henry-drewes",
+      "childId": "john-drewes",
+      "placeIds": [
+        "eldorado"
+      ],
+      "matchNote": "Confirmed mother of John Diedrich Drewes on FamilySearch and West Union Cemetery records; burial at St. Peter’s Churchyard in Eldorado confirmed on Fayette County IAGenWeb.",
+      "sources": [
+        {
+          "label": "Fayette County IAGenWeb — St. Peter’s Cemetery, Eldorado",
+          "url": "https://iagenweb.org/fayette/"
+        }
+      ]
+    },
+    {
+      "id": "max-grafenberg",
+      "name": "Max Fredwig Grafenberg",
+      "shortName": "Max Grafenberg",
+      "monogram": "MG",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Grafenberg (Germany → IA)",
+      "relationship": "Stephanie’s Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1871–1958",
+      "birthYear": 1871,
+      "deathYear": 1958,
+      "marriageYear": 1893,
+      "birth": "11 Sep 1871, Germany",
+      "death": "1958, Fayette County, IA (age ~86)",
+      "marriage": "2 Sep 1893 to Mary Anna Trapp, Fayette County, IA",
+      "places": "Germany; Eldorado & West Union, Fayette County, IA",
+      "parents": "William Grafenberg & Hulda Schatz",
+      "spouseId": "mary-trapp",
+      "childId": "verna-grafenberg",
+      "fatherId": "william-grafenberg",
+      "motherId": "hulda-schatz",
+      "placeIds": [
+        "eldorado",
+        "west-union"
+      ],
+      "bio": "German-born dairy farmer near Eldorado and West Union, renowned locally as a breeder of registered Holstein cattle and active in the Dairy Herd Improvement Association. Father of Verna, Elmer John (1895–1997), Olga Margaret, Amanda Anna, and Felix John Grafenberg.",
+      "matchNote": "Confirmed father of Verna E. Grafenberg and son of William Grafenberg & Hulda Schatz on FamilySearch and Fayette County IAGenWeb.",
+      "sources": [
+        {
+          "label": "FamilySearch: Max Fredwig Grafenberg (1871–1958)",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Max+Fredwig&q.surname=Grafenberg"
+        }
+      ]
+    },
+    {
+      "id": "mary-trapp",
+      "name": "Mary Anna \"Marie\" (Trapp) Grafenberg",
+      "shortName": "Mary Trapp",
+      "monogram": "MT",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Trapp (Eldorado, IA)",
+      "relationship": "Stephanie’s Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1872–1951",
+      "birthYear": 1872,
+      "deathYear": 1951,
+      "birth": "~1872",
+      "death": "1951 (age ~79)",
+      "marriage": "2 Sep 1893 to Max Fredwig Grafenberg, Fayette County, IA",
+      "places": "Eldorado & West Union, Fayette County, IA",
+      "spouseId": "max-grafenberg",
+      "childId": "verna-grafenberg",
+      "placeIds": [
+        "eldorado"
+      ],
+      "matchNote": "Confirmed mother of Verna E. Grafenberg and wife of Max Fredwig Grafenberg across FamilySearch and Fayette County IAGenWeb.",
+      "sources": [
+        {
+          "label": "FamilySearch: Mary Anna Trapp Grafenberg (1872–1951)",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Mary+Anna&q.surname=Trapp"
+        }
+      ]
+    },
+    {
+      "id": "johann-koster",
+      "name": "Johann \"John\" Köster (Koester)",
+      "shortName": "Johann Köster",
+      "monogram": "JK",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Köster (Hanover, Germany)",
+      "relationship": "Stephanie’s Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1851–1925",
+      "birthYear": 1851,
+      "deathYear": 1925,
+      "marriageYear": 1870,
+      "birth": "9 Mar 1851, Westersode, Neuhaus an der Oste, Hanover, Prussia (now Hemmoor, Germany)",
+      "death": "29 Dec 1925, Eldorado, Fayette County, IA (age 74)",
+      "burial": "Eldorado, Fayette County, IA",
+      "marriage": "10 Jul 1870 to Anna Maria Trapp, Fort Atkinson, Winneshiek County, IA",
+      "places": "Westersode, Hanover, Germany; Fort Atkinson, Auburn Twp & Eldorado, IA",
+      "parents": "Johann Lambert Heinrich Köster & Anna Margaretha Ahrens",
+      "spouseId": "anna-maria-trapp",
+      "childId": "philip-koester",
+      "fatherId": "johann-lambert-koster",
+      "motherId": "anna-ahrens",
+      "placeIds": [
+        "westersode",
+        "eldorado"
+      ],
+      "bio": "Immigrated from Westersode in the Kingdom of Hanover (Lower Saxony) to northeast Iowa alongside his widowed mother Anna Margaretha Ahrens. Married Bavarian-born Anna Maria Trapp in Fort Atkinson in 1870 and farmed Auburn Township near Eldorado; father of Anna Margaretha (1872–1933), George Henry (1875–1955), Anna Marie (1877–1945), and Philip Henry (1879–1964).",
+      "matchNote": "Confirmed father of Philip Henry Koester and son of Johann Lambert Heinrich Köster & Anna Margaretha Ahrens on FamilySearch.",
+      "sources": [
+        {
+          "label": "FamilySearch: Johann Köster (1851–1925)",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Johann&q.surname=Koester"
+        }
+      ]
+    },
+    {
+      "id": "anna-maria-trapp",
+      "name": "Anna Maria (Trapp) Köster",
+      "shortName": "Anna Maria Trapp",
+      "monogram": "AT",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Trapp (Bavaria, Germany)",
+      "relationship": "Stephanie’s Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1851–1929",
+      "birthYear": 1851,
+      "deathYear": 1929,
+      "birth": "17 Feb 1851, Bad Windsheim, Bavaria, Germany",
+      "death": "20 Feb 1929, Eldorado, Fayette County, IA (age 78)",
+      "burial": "Eldorado, Fayette County, IA",
+      "marriage": "10 Jul 1870 to Johann \"John\" Köster, Fort Atkinson, Winneshiek County, IA",
+      "places": "Bad Windsheim, Bavaria, Germany; Fort Atkinson & Eldorado, IA",
+      "spouseId": "johann-koster",
+      "childId": "philip-koester",
+      "placeIds": [
+        "bad-windsheim",
+        "eldorado"
+      ],
+      "bio": "Born in the historic Franconian town of Bad Windsheim, Bavaria; immigrated to Iowa and married Johann Köster in Fort Atkinson in July 1870.",
+      "matchNote": "Confirmed mother of Philip Henry Koester and wife of Johann Köster on FamilySearch.",
+      "sources": [
+        {
+          "label": "FamilySearch: Anna Maria Trapp (1851–1929)",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Anna+Maria&q.surname=Trapp"
+        }
+      ]
+    },
+    {
+      "id": "william-grafenberg",
+      "name": "William Grafenberg",
+      "shortName": "William Grafenberg",
+      "monogram": "WG",
+      "gen": 6,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Grafenberg (Germany)",
+      "relationship": "Stephanie’s Paternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "b. ~1831",
+      "birthYear": 1831,
+      "deathYear": null,
+      "birthApprox": true,
+      "birth": "~1831, Germany",
+      "places": "Germany",
+      "spouseId": "hulda-schatz",
+      "childId": "max-grafenberg",
+      "placeIds": [
+        "westersode"
+      ],
+      "matchNote": "Named as father of Max Fredwig Grafenberg (b. 11 Sep 1871, Germany) on FamilySearch.",
+      "sources": [
+        {
+          "label": "FamilySearch: William Grafenberg & Hulda Schatz",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=William&q.surname=Grafenberg"
+        }
+      ]
+    },
+    {
+      "id": "hulda-schatz",
+      "name": "Hulda (Schatz) Grafenberg",
+      "shortName": "Hulda Schatz",
+      "monogram": "HS",
+      "gen": 6,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Schatz (Germany)",
+      "relationship": "Stephanie’s Paternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "b. ~1853",
+      "birthYear": 1853,
+      "deathYear": null,
+      "birthApprox": true,
+      "birth": "~1853, Germany",
+      "places": "Germany",
+      "spouseId": "william-grafenberg",
+      "childId": "max-grafenberg",
+      "placeIds": [
+        "westersode"
+      ],
+      "matchNote": "Named as mother of Max Fredwig Grafenberg (b. 11 Sep 1871, Germany) on FamilySearch.",
+      "sources": [
+        {
+          "label": "FamilySearch: Hulda Schatz Grafenberg",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Hulda&q.surname=Schatz"
+        }
+      ]
+    },
+    {
+      "id": "johann-lambert-koster",
+      "name": "Johann Lambert Heinrich Köster",
+      "shortName": "Johann L. H. Köster",
+      "monogram": "JK",
+      "gen": 6,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Köster (Hanover, Germany)",
+      "relationship": "Stephanie’s Paternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "~1812–1857",
+      "birthYear": 1812,
+      "deathYear": 1857,
+      "birthApprox": true,
+      "deathApprox": true,
+      "marriageYear": 1841,
+      "birth": "~1812, Westersode, Neuhaus an der Oste, Hanover",
+      "death": "~1857, Hanover, Germany (age ~45)",
+      "marriage": "18 Nov 1841 to Anna Margaretha Ahrens, Westersode, Neuhaus an der Oste, Hanover",
+      "places": "Westersode, Neuhaus an der Oste, Hanover (now Hemmoor, Lower Saxony, Germany)",
+      "spouseId": "anna-ahrens",
+      "childId": "johann-koster",
+      "placeIds": [
+        "westersode"
+      ],
+      "bio": "Father of ten children in Westersode, Hanover with Anna Margaretha Ahrens (Gesche, Gerd, Anna, Dietrich, Anna Marie Katharine, Johann, Johann Lambert, Joachim, Henry, and Katerine Adelheid).",
+      "matchNote": "Confirmed father of Johann Köster (1851–1925) across FamilySearch and WikiTree.",
+      "sources": [
+        {
+          "label": "FamilySearch: Johann Lambert Heinrich Köster",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Johann+Lambert+Heinrich&q.surname=Koster"
+        },
+        {
+          "label": "WikiTree: Westersode Köster family",
+          "url": "https://www.wikitree.com/search/Johann+Lambert+Heinrich+Koster"
+        }
+      ]
+    },
+    {
+      "id": "anna-ahrens",
+      "name": "Anna Margaretha (Ahrens) Köster",
+      "shortName": "Anna Ahrens",
+      "monogram": "AA",
+      "gen": 6,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Ahrens / Steffens (Hanover)",
+      "relationship": "Stephanie’s Paternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1819–1901",
+      "birthYear": 1819,
+      "deathYear": 1901,
+      "birth": "10 May 1819, Westersode, Neuhaus an der Oste, Hanover, Germany",
+      "death": "15 Feb 1901, Eldorado, Fayette County, IA (age 81)",
+      "burial": "Eldorado, Fayette County, IA",
+      "marriage": "18 Nov 1841 to Johann Lambert Heinrich Köster, Westersode, Hanover",
+      "places": "Westersode, Hanover, Germany; Eldorado, Fayette County, IA",
+      "parents": "Gerd Ahrens & Trine Adelheid Steffens",
+      "spouseId": "johann-lambert-koster",
+      "childId": "johann-koster",
+      "fatherId": "gerd-ahrens",
+      "motherId": "trine-steffens",
+      "placeIds": [
+        "westersode",
+        "eldorado"
+      ],
+      "bio": "After raising ten children in Westersode, Hanover and losing her husband around 1857, she crossed the Atlantic with her children and spent her final decades in Eldorado, Fayette County, Iowa, passing away at age 81 in 1901.",
+      "matchNote": "Confirmed mother of Johann Köster and daughter of Gerd Ahrens & Trine Adelheid Steffens on FamilySearch and WikiTree.",
+      "sources": [
+        {
+          "label": "FamilySearch: Anna Margaretha Ahrens (1819–1901)",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Anna+Margaretha&q.surname=Ahrens"
+        }
+      ]
+    },
+    {
+      "id": "gerd-ahrens",
+      "name": "Gerd Ahrens",
+      "shortName": "Gerd Ahrens",
+      "monogram": "GA",
+      "gen": 7,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Ahrens (Hanover, Germany)",
+      "relationship": "Stephanie’s Paternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "fl. 1819",
+      "birthYear": 1790,
+      "deathYear": null,
+      "birthApprox": true,
+      "birth": "Late 1700s, Hanover, Germany",
+      "places": "Westersode, Neuhaus an der Oste, Hanover (Lower Saxony), Germany",
+      "spouseId": "trine-steffens",
+      "childId": "anna-ahrens",
+      "placeIds": [
+        "westersode"
+      ],
+      "bio": "Deepest confirmed root on Stephanie’s side—father of Anna Margaretha Ahrens (b. 10 May 1819 in Westersode, Kingdom of Hanover).",
+      "matchNote": "Confirmed father of Anna Margaretha Ahrens on FamilySearch.",
+      "sources": [
+        {
+          "label": "FamilySearch: Gerd Ahrens & Trine Adelheid Steffens",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Gerd&q.surname=Ahrens"
+        }
+      ]
+    },
+    {
+      "id": "trine-steffens",
+      "name": "Trine Adelheid (Steffens) Ahrens",
+      "shortName": "Trine Steffens",
+      "monogram": "TS",
+      "gen": 7,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Steffens (Hanover, Germany)",
+      "relationship": "Stephanie’s Paternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "fl. 1819",
+      "birthYear": 1794,
+      "deathYear": null,
+      "birthApprox": true,
+      "birth": "Late 1700s, Hanover, Germany",
+      "places": "Westersode, Neuhaus an der Oste, Hanover (Lower Saxony), Germany",
+      "spouseId": "gerd-ahrens",
+      "childId": "anna-ahrens",
+      "placeIds": [
+        "westersode"
+      ],
+      "matchNote": "Confirmed mother of Anna Margaretha Ahrens on FamilySearch.",
+      "sources": [
+        {
+          "label": "FamilySearch: Trine Adelheid Steffens Ahrens",
+          "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Trine+Adelheid&q.surname=Steffens"
+        }
+      ]
     }
   ],
   "branches": {
@@ -2489,6 +3167,30 @@ window.FAMILY_DATA = {
       "label": "Clermont & Elgin, Fayette Co., IA",
       "detail": "Home of Ethan & Emma Guyer (~1864), Ole Christianson, and Aubrey & Mabel Guyer’s farm (15 children).",
       "category": "Drewes & Guyer"
+    },
+    {
+      "id": "westersode",
+      "lat": 53.694,
+      "lng": 9.136,
+      "label": "Westersode, Hanover (Hemmoor, Germany)",
+      "detail": "Homeland of Gerd Ahrens, Trine Steffens, Johann L. H. Köster & Anna Ahrens (1819); birthplace of Johann Köster (1851).",
+      "category": "Drewes & Guyer"
+    },
+    {
+      "id": "bad-windsheim",
+      "lat": 49.501,
+      "lng": 10.418,
+      "label": "Bad Windsheim, Bavaria, Germany",
+      "detail": "Birthplace of Anna Maria Trapp (17 Feb 1851), who married Johann Köster in Iowa in 1870.",
+      "category": "Drewes & Guyer"
+    },
+    {
+      "id": "eldorado",
+      "lat": 43.053,
+      "lng": -91.839,
+      "label": "Eldorado, Dover Twp, Fayette Co., IA",
+      "detail": "German-Lutheran settlement & St. Peter’s Churchyard: Drewes, Koester, Grafenberg, Trapp & Ney homesteads (1860s–1964).",
+      "category": "Drewes & Guyer"
     }
   ],
   "placeNotes": {
@@ -2581,6 +3283,21 @@ window.FAMILY_DATA = {
       "title": "Clermont, Elgin & Dover Township, Fayette County, Iowa",
       "era": "1864–2018",
       "summary": "Heart of Olivia’s Guyer and Christianson roots: Ethan Grant Guyer (b. ~1864) and Emma Josephine Nelson farmed Dover Township; Ole Christianson raised Mabel, Frances, Thelma, and Ethan nearby; Aubrey Clifford Guyer and Mabel Etta Christianson married in Clermont in 1927 and raised 15 children near Elgin."
+    },
+    "westersode": {
+      "title": "Westersode, Neuhaus an der Oste, Hanover (now Hemmoor, Germany)",
+      "era": "1790s–1860s",
+      "summary": "Lower Saxony parish near the Oste River where Gerd Ahrens & Trine Adelheid Steffens lived, Anna Margaretha Ahrens was born (1819) and married Johann Lambert Heinrich Köster (1841), and Johann Köster was born (1851) before emigrating to Eldorado, Iowa."
+    },
+    "bad-windsheim": {
+      "title": "Bad Windsheim, Bavaria, Germany",
+      "era": "1851",
+      "summary": "Historic Franconian town in northern Bavaria where Anna Maria Trapp was born on 17 February 1851 before emigrating to Iowa and marrying Johann Köster in Fort Atkinson in 1870."
+    },
+    "eldorado": {
+      "title": "Eldorado & Dover Township, Fayette County, Iowa",
+      "era": "1860s–1964",
+      "summary": "Tight-knit German-Lutheran settlement centered on St. Peter’s Churchyard (St. Petr Kirchof) where the Drewes, Koester, Grafenberg, Trapp, and Ney families settled, farmed, and united across three generations before Rodney & Gertrude Drewes raised their family in West Union."
     }
   },
   "migrationArcs": [
@@ -2682,6 +3399,33 @@ window.FAMILY_DATA = {
       "year": 1965,
       "label": "Guyer & Christianson roots in Elgin/Clermont unite with the Drewes family in West Union, IA",
       "era": "1927–1965"
+    },
+    {
+      "id": "arc-koster-atlantic",
+      "from": "westersode",
+      "to": "eldorado",
+      "branch": "drewes-guyer",
+      "year": 1868,
+      "label": "Anna Margaretha Ahrens Köster & son Johann Köster emigrate from Westersode, Hanover to Eldorado, IA",
+      "era": "1860s"
+    },
+    {
+      "id": "arc-trapp-atlantic",
+      "from": "bad-windsheim",
+      "to": "eldorado",
+      "branch": "drewes-guyer",
+      "year": 1870,
+      "label": "Anna Maria Trapp emigrates from Bad Windsheim, Bavaria to marry Johann Köster in Iowa",
+      "era": "1870"
+    },
+    {
+      "id": "arc-eldorado-westunion",
+      "from": "eldorado",
+      "to": "west-union",
+      "branch": "drewes-guyer",
+      "year": 1915,
+      "label": "John & Verna Drewes and Rodney & Gertrude Drewes establish the West Union branch",
+      "era": "1912–1940s"
     }
   ],
   "timelineEvents": [
@@ -2704,6 +3448,15 @@ window.FAMILY_DATA = {
       "branch": "grapes-bramow"
     },
     {
+      "year": 1819,
+      "endYear": 1857,
+      "lead": "1819–1857",
+      "title": "Westersode, Hanover & Bad Windsheim, Bavaria",
+      "detail": "Anna Margaretha Ahrens is born in Westersode (1819), marries Johann L. H. Köster (1841), and welcomes son Johann (1851)—the same year Anna Maria Trapp is born in Bavaria.",
+      "placeId": "westersode",
+      "branch": "drewes-guyer"
+    },
+    {
       "year": 1852,
       "endYear": 1879,
       "lead": "1852–1879",
@@ -2720,6 +3473,15 @@ window.FAMILY_DATA = {
       "detail": "Jørgen Hansen is born to Hans Christophersen and Karen Sophie Jørgensdatter.",
       "placeId": "tybjerg",
       "branch": "hansen-andersen"
+    },
+    {
+      "year": 1870,
+      "endYear": 1903,
+      "lead": "1870–1903",
+      "title": "Eldorado, Dover Township, Fayette County, Iowa",
+      "detail": "Johann Köster marries Anna Maria Trapp (1870); Henry Drewes & Adelaide Ney welcome John Diedrich (1889); Max Grafenberg marries Mary Trapp (1893); Philip Koester marries Clara Hanneman (1903).",
+      "placeId": "eldorado",
+      "branch": "drewes-guyer"
     },
     {
       "year": 1874,
@@ -2765,6 +3527,15 @@ window.FAMILY_DATA = {
       "detail": "Edward Eichmann marries Frances Horning (1911) and takes over the South Dakota homestead; Ludwig and Minnie retire to Sonoma County, CA.",
       "placeId": "santa-rosa",
       "branch": "eichmann-horning"
+    },
+    {
+      "year": 1912,
+      "endYear": 1966,
+      "lead": "1912–1966",
+      "title": "Eldorado → West Union, Fayette County, Iowa",
+      "detail": "John Diedrich Drewes marries Verna Grafenberg (1912); Rodney Drewes (1915–2004) marries Gertrude Koester (1915–2000) and farms near West Union.",
+      "placeId": "west-union",
+      "branch": "drewes-guyer"
     },
     {
       "year": 1920,
@@ -2902,6 +3673,19 @@ window.FAMILY_DATA = {
         "source": "South Dakota Gravestones #43385",
         "detail": "Gravestone transcription records 30 Aug 1894 – 18 Mar 1951 (Pleasant Hill Cemetery, Miner County, SD)."
       }
+    },
+    {
+      "personId": "verna-grafenberg",
+      "person": "Verna E. Grafenberg Drewes",
+      "summary": "Nine-year birth date discrepancy between county/FamilySearch records and a cemetery transcription.",
+      "claimA": {
+        "source": "FamilySearch & 1912 Fayette Co. Marriage Record",
+        "detail": "Born 1894, died 1973 — consistent with marrying John Diedrich Drewes on 30 Oct 1912 and welcoming son Rodney H. Drewes in Dec 1915."
+      },
+      "claimB": {
+        "source": "West Union Cemetery IAGenWeb Index",
+        "detail": "Lists 1 Apr 1903 – 17 Sep 1992 (impossible for a 1912 marriage; likely a transcription or conflated-record error)."
+      }
     }
   ],
   "collateralGroups": [
@@ -3032,6 +3816,18 @@ window.FAMILY_DATA = {
         "Thelma Christianson",
         "Ethan Christianson"
       ]
+    },
+    {
+      "line": "spouse",
+      "title": "Rodney, John & Philip’s Siblings (Eldorado & West Union, IA)",
+      "source": "FamilySearch & Fayette County IAGenWeb",
+      "items": [
+        "Irene Elizabeth (Drewes) Gross (1919–2011)",
+        "William Henry, Hulda Katherine, Alta Anna & Inez Drewes",
+        "Elmer John (1895–1997), Olga, Amanda & Felix Grafenberg",
+        "Ernest, Annetta, Anna, Henrietta, Arthur & Rueben Koester",
+        "Anna Margaretha, George Henry & Anna Marie Koester"
+      ]
     }
   ],
   "deadEnds": [
@@ -3140,19 +3936,6 @@ window.FAMILY_DATA = {
       ]
     },
     {
-      "id": "drewes",
-      "line": "spouse",
-      "branch": "drewes-guyer",
-      "surname": "Drewes",
-      "personId": "steve-drewes",
-      "title": "Steven \"Steve\" Drewes’s Parents (West Union, Fayette Co., IA)",
-      "detail": "Fayette County IAGenWeb documents two prominent West Union Drewes couples of the right generation: (1) Rodney H. Drewes (1915–2004) & Gertrude E. Koester (1915–2000) [descended from John Diedrich Drewes 1889–1966 & Verna Grafenberg, and Henry Drews & Adelaide Ney of Eldorado]; and (2) Raymond Fritz Drewes (1909–1993) & Helen M. Blockhus (1910–2001). Confirming Steve’s parents’ names will immediately unlock 3–4 additional generations back to 1825 Anna Drewes (St. Peter’s, Eldorado).",
-      "recordsNeeded": [
-        "Confirm Steve’s Parents’ Names",
-        "1950 U.S. Census (West Union, IA)"
-      ]
-    },
-    {
       "id": "guyer",
       "line": "spouse",
       "branch": "drewes-guyer",
@@ -3176,6 +3959,32 @@ window.FAMILY_DATA = {
       "recordsNeeded": [
         "1910/1920/1930 Fayette Co. Census",
         "West Clermont Lutheran Parish Records"
+      ]
+    },
+    {
+      "id": "drewes-eldorado",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "surname": "Drewes & Ney",
+      "personId": "henry-drewes",
+      "title": "Henry Drewes (b. ~1863) & Adelheid Ney (1867–1911)",
+      "detail": "Strong Eldorado lead: Claus Drewes (1857–1918, buried St. Peter’s, Eldorado) was son of German immigrants Dietrich Drews & Anna Winter (1825–1898) and married Catherine Ney. Henry named his children John Diedrich & Alta Anna—checking the 1880/1885 Fayette County census will confirm if Henry is Claus’s younger brother and unlock Dietrich & Anna Winter.",
+      "recordsNeeded": [
+        "1880/1885 Dover Twp Census",
+        "St. Peter’s Eldorado Parish Register"
+      ]
+    },
+    {
+      "id": "hanneman",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "surname": "Hanneman",
+      "personId": "clara-hanneman",
+      "title": "Clara Annetta Hanneman (1877–1938)",
+      "detail": "Married Philip Henry Koester on 31 Dec 1903 in Howard County, IA. The 1903 Howard County marriage register image on FamilySearch will immediately name both of her parents.",
+      "recordsNeeded": [
+        "1903 Howard Co., IA Marriage Register",
+        "1880/1900 Howard Co. Census"
       ]
     }
   ],

@@ -23,10 +23,10 @@
   const DEAD_ENDS_BY_ID = new Map(DEAD_ENDS.map((d) => [d.id, d]));
   const MARKERS_BY_ID = new Map(MARKERS.map((m) => [m.id, m]));
 
-  const GEN_ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+  const GEN_ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
   const GEN_TITLES = [
-    "",
-    "Subject",
+    "Children",
+    "Subject & Sister",
     "Parents",
     "Grandparents",
     "Great-Grandparents",
@@ -110,8 +110,19 @@
   }
 
   function getLineageToRoot(personId) {
+    const start = PEOPLE_BY_ID.get(personId);
+    if (!start) return [];
+    // Children (Gen 0): trace [child, james-penning]
+    if (start.gen === 0) {
+      const james = PEOPLE_BY_ID.get("james-penning");
+      return james ? [start, james] : [start];
+    }
+    // Sister Maren (Gen 1 sibling): highlight Maren + parents Mark & Cathy
+    if (start.isSibling) {
+      return [start];
+    }
     const chain = [];
-    let cur = PEOPLE_BY_ID.get(personId);
+    let cur = start;
     const seen = new Set();
     while (cur && !seen.has(cur.id)) {
       seen.add(cur.id);
@@ -122,7 +133,15 @@
   }
 
   function getPathIdSet(personId) {
-    return new Set(getLineageToRoot(personId).map((p) => p.id));
+    const p = PEOPLE_BY_ID.get(personId);
+    if (!p) return new Set();
+    if (p.isSibling) {
+      const s = new Set([p.id]);
+      if (p.fatherId) s.add(p.fatherId);
+      if (p.motherId) s.add(p.motherId);
+      return s;
+    }
+    return new Set(getLineageToRoot(personId).map((x) => x.id));
   }
 
   function passesFilters(person) {
@@ -243,13 +262,13 @@
         cursor += 1;
       }
 
-      const depth = p.gen - 1;
+      const depth = p.gen; // Gen 0 = col 0 (children), Gen 1 = col 1 (James & Maren), Gen 9 = col 9
       let x, y;
       if (isHoriz) {
         x = PAD_X + depth * COL_STEP;
         y = PAD_Y + slot * ROW_STEP;
       } else {
-        // Bottom-to-top vertical tree: Gen 1 at bottom, Gen 9 at top
+        // Bottom-to-top vertical tree: Gen 0 at very bottom, Gen 9 at top
         x = PAD_X + slot * COL_STEP;
         y = PAD_Y + (9 - p.gen) * ROW_STEP;
       }
@@ -279,6 +298,28 @@
 
     assignSlot("james-penning", false);
 
+    // Place Sister Maren Penning cleanly right next to James in Gen 1
+    const jamesNode = nodes.get("james-penning");
+    const maren = PEOPLE_BY_ID.get("maren-penning");
+    if (jamesNode && maren) {
+      const mx = isHoriz ? jamesNode.x : jamesNode.x + COL_STEP;
+      const my = isHoriz ? jamesNode.y + ROW_STEP + 10 : jamesNode.y;
+      nodes.set(maren.id, { person: maren, x: mx, y: my, w: CARD_W, h: CARD_H, slot: jamesNode.slot + 1 });
+    }
+
+    // Place Gen 0 Children (Hazel, Leo, Logan, Sophie) cleanly in Column 0 / Bottom Row centered around James
+    const childIds = ["hazel-penning", "leo-penning", "logan-penning", "sophie-penning"];
+    if (jamesNode) {
+      childIds.forEach((cid, idx) => {
+        const cp = PEOPLE_BY_ID.get(cid);
+        if (!cp) return;
+        const offset = idx - (childIds.length - 1) / 2;
+        const cx = isHoriz ? PAD_X : jamesNode.x + offset * (CARD_W + 24);
+        const cy = isHoriz ? jamesNode.y + offset * 98 : jamesNode.y + ROW_STEP;
+        nodes.set(cp.id, { person: cp, x: cx, y: cy, w: CARD_W, h: CARD_H, slot: idx });
+      });
+    }
+
     // Build parent-child edges and marriage badges
     for (const [id, node] of nodes) {
       const p = node.person;
@@ -286,12 +327,12 @@
       const mNode = p.motherId ? nodes.get(p.motherId) : null;
 
       if (fNode) {
-        edges.push({ from: node, to: fNode, parentId: fNode.person.id, childId: p.id, branch: fNode.person.branch });
+        edges.push({ from: node, to: fNode, parentId: fNode.person.id, childId: p.id, branch: p.gen === 0 ? "root" : fNode.person.branch });
       }
       if (mNode) {
         edges.push({ from: node, to: mNode, parentId: mNode.person.id, childId: p.id, branch: mNode.person.branch });
       }
-      if (fNode && mNode && fNode.person.marriageYear) {
+      if (!p.isSibling && fNode && mNode && fNode.person.marriageYear) {
         const mx = isHoriz
           ? (node.x + node.w + fNode.x) / 2
           : (fNode.x + fNode.w / 2 + mNode.x + mNode.w / 2) / 2;
@@ -300,6 +341,20 @@
           : (node.y + fNode.y + fNode.h) / 2;
         marriages.push({ x: mx, y: my, year: fNode.person.marriageYear, childId: p.id, fatherId: fNode.person.id, motherId: mNode.person.id });
       }
+    }
+
+    // Normalize coordinates so no node ever has negative x/y
+    let minX = Infinity, minY = Infinity;
+    for (const n of nodes.values()) {
+      minX = Math.min(minX, n.x);
+      minY = Math.min(minY, n.y);
+    }
+    const shiftX = minX < PAD_X ? PAD_X - minX : 0;
+    const shiftY = minY < PAD_Y ? PAD_Y - minY : 0;
+    if (shiftX || shiftY) {
+      for (const n of nodes.values()) { n.x += shiftX; n.y += shiftY; }
+      for (const f of frontiers) { f.x += shiftX; f.y += shiftY; }
+      for (const m of marriages) { m.x += shiftX; m.y += shiftY; }
     }
 
     // Compute world bounds & gen anchor positions
@@ -392,9 +447,9 @@
     svgHtml += `<g id="treeFlowOverlay"></g>`;
     svg.innerHTML = svgHtml;
 
-    // 2. Render Generation Column Headers
+    // 2. Render Generation Column Headers (Gen 0 through Gen IX)
     let headersHtml = "";
-    for (let g = 1; g <= 9; g++) {
+    for (let g = 0; g <= 9; g++) {
       const gp = genPositions.get(g);
       if (!gp) continue;
       if (isHoriz) {
@@ -419,7 +474,7 @@
     for (const [id, n] of nodes) {
       const p = n.person;
       const col = branchColor(p.branch);
-      const isRoot = p.id === "james-penning";
+      const isRoot = p.branch === "root";
       const yearsDisplay = p.living
         ? `<span class="node-living-tag">LIVING</span>`
         : `<span class="node-years">${escapeHtml(p.years || "")}</span>`;
@@ -502,9 +557,15 @@
     const banner = document.getElementById("bloodlineBanner");
     const bannerText = document.getElementById("bloodlineText");
     const clearBtn = document.getElementById("bloodlineClear");
-    if (activeFocusId && activeFocusId !== "james-penning") {
-      const chain = getLineageToRoot(activeFocusId).reverse(); // James → ... → Ancestor
-      bannerText.innerHTML = `<strong>${chain.length - 1} gen path:</strong> ` + chain.map((c) => escapeHtml(c.shortName)).join(" &rarr; ");
+    if (activeFocusId && activeFocusId !== "james-penning" && focusPerson) {
+      if (focusPerson.gen === 0) {
+        bannerText.innerHTML = `<strong>Next Generation:</strong> ${escapeHtml(focusPerson.shortName)} &rarr; James Penning`;
+      } else if (focusPerson.isSibling) {
+        bannerText.innerHTML = `<strong>Sibling:</strong> Maren Penning &rarr; Mark Penning &amp; Cathy Eichmann`;
+      } else {
+        const chain = getLineageToRoot(activeFocusId).reverse(); // James → ... → Ancestor
+        bannerText.innerHTML = `<strong>${chain.length - 1} gen path:</strong> ` + chain.map((c) => escapeHtml(c.shortName)).join(" &rarr; ");
+      }
       banner.hidden = false;
       clearBtn.hidden = !state.pinnedTraceId;
     } else {
@@ -843,7 +904,7 @@
 
     function traverseAhnentafel() {
       for (const p of PEOPLE) {
-        if (p.gen === 1) continue;
+        if (p.gen <= 1 || !p.ahn) continue;
         const slotsInGen = Math.pow(2, p.gen - 1);
         const idx = p.ahn - slotsInGen;
         const step = TOTAL_SPAN / slotsInGen;
@@ -961,7 +1022,23 @@
     }
 
     svg += `</svg>`;
-    wrap.innerHTML = svg;
+    const familyBarHtml = `
+      <div class="fan-descendants-bar">
+        <span class="fan-desc-label">Children</span>
+        ${["hazel-penning", "leo-penning", "logan-penning", "sophie-penning"].map((cid) => {
+          const cp = PEOPLE_BY_ID.get(cid);
+          return cp ? `<button class="fan-desc-chip" data-open="${cp.id}">${escapeHtml(cp.shortName.split(" ")[0])}</button>` : "";
+        }).join("")}
+        <span class="fan-desc-sep"></span>
+        <span class="fan-desc-label">Sister</span>
+        <button class="fan-desc-chip" data-open="maren-penning">Maren Penning</button>
+      </div>
+    `;
+    wrap.innerHTML = svg + familyBarHtml;
+
+    wrap.querySelectorAll(".fan-desc-chip").forEach((btn) => {
+      btn.addEventListener("click", () => openDossier(btn.dataset.open));
+    });
 
     // Bind fan hover & click
     wrap.querySelectorAll(".fan-wedge").forEach((el) => {
@@ -1224,6 +1301,7 @@
   function categoryToBranch(cat) {
     if (cat === "Penning & Weber") return "penning-weber";
     if (cat === "Hansen & Andersen") return "hansen-andersen";
+    if (cat === "Grapes & Lamphiear") return "grapes-bramow";
     return "eichmann-horning";
   }
 
@@ -1314,13 +1392,24 @@
       kussin: [-14, 14],
       tybjerg: [14, -10],
       gerzlow: [14, 10],
-      baltimore: [14, 6],
+      baltimore: [14, 10],
       myrtle: [-14, 16],
-      glenville: [-14, -14],
-      austin: [14, -10],
-      manchester: [14, 14],
-      "salem-sf": [-14, -12],
-      "santa-rosa": [14, -8]
+      glenville: [-16, -18],
+      austin: [14, -14],
+      manchester: [-14, 18],
+      "salem-sf": [-16, -4],
+      "santa-rosa": [14, -8],
+      juniata: [14, -10],
+      bayham: [14, -10],
+      galena: [14, 14],
+      elkader: [14, 0]
+    };
+
+    const shortLabels = {
+      myrtle: "Myrtle",
+      glenville: "Glenville",
+      "salem-sf": "Salem / Sioux Falls",
+      juniata: "Juniata Co., PA"
     };
 
     MARKERS.forEach((m, idx) => {
@@ -1330,14 +1419,18 @@
       const isSelected = m.id === state.selectedPlaceId;
       const [ox, oy] = labelOffsets[m.id] || [14, 0];
       const anchor = ox < 0 ? "end" : "start";
-      const shortCity = m.label.split(",")[0];
+      const shortCity = shortLabels[m.id] || m.label.split(",")[0];
+      const showLabel = isSelected ||
+        (state.atlasRegion === "transatlantic" && ["zirkwitz", "tybjerg", "baltimore", "austin", "salem-sf", "santa-rosa"].includes(m.id)) ||
+        (state.atlasRegion === "europe") ||
+        (state.atlasRegion === "america" && !["myrtle", "glenville", "elkader"].includes(m.id));
 
       svg += `
         <g class="atlas-pin" data-place="${m.id}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
           ${isSelected ? `<circle class="atlas-pin-ring" r="20" fill="${col}" fill-opacity="0.22" stroke="${col}" stroke-width="1.2" />` : ""}
           <circle r="${isSelected ? 10 : 7.5}" fill="${col}" stroke="${isDark ? "#080a0f" : "#ffffff"}" stroke-width="2" />
           <text y="0.5" text-anchor="middle" dominant-baseline="central" fill="${isDark ? "#080a0f" : "#ffffff"}" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">${idx + 1}</text>
-          ${(state.atlasRegion !== "transatlantic" || isSelected || ["zirkwitz", "tybjerg", "baltimore", "austin", "salem-sf", "santa-rosa"].includes(m.id)) ? `
+          ${showLabel ? `
             <text x="${ox}" y="${oy}" text-anchor="${anchor}" fill="${isDark ? "#f4f5f8" : "#14161c"}"
               font-size="${isSelected ? 12 : 10.5}" font-weight="${isSelected ? 700 : 500}"
               stroke="${isDark ? "#090d16" : "#eef2f6"}" stroke-width="3.5" paint-order="stroke">
@@ -1485,10 +1578,10 @@
         <p>One generation later, their son ${inlineLink("erhart-penning", "Erhart Emil Penning")} married ${inlineLink("hazel-hansen", "Hazel Margaret Hansen")} in Myrtle, Minnesota, on Christmas Eve 1929—uniting the Pomeranian-German line with a Danish-American line from Tybjerg, Denmark (${inlineLink("jorgen-hansen", "Jørgen Hansen")}) and Riceland Township, Minnesota (${inlineLink("anna-andersen", "Anna Andersen")}). Erhart and Hazel farmed back and forth across the Minnesota–Iowa border near London, Northwood, Otranto, and Lyle. Their oldest son, ${inlineLink("elroy-penning", "Elroy “Rocky” Penning")} (1930–2009), married Austin native ${inlineLink("lois-gieser", "Lois Jean Gieser")} (1932–2024) in 1954. Lois’s mother, ${inlineLink("emma-flatten", "Emma Andrena Flatten")} (1891–1969), had lived an earlier chapter in northern Minnesota’s Hubbard County with first husband Anton Mythen before marrying ${inlineLink("arthur-gieser", "Arthur Gieser")} in Austin—which is why Lois grew up with older half-brother Elmer “Bud” Mytten and sister Evelyn Madison.</p>
       </article>
       <article class="story-card">
-        <span class="eyebrow" style="color:var(--branch-eichmann);">Maternal Line &middot; 5 Generations &middot; 1852–2026</span>
+        <span class="eyebrow" style="color:var(--branch-eichmann);">Maternal Line &middot; 7 Generations &middot; 1815–2026</span>
         <h3>Story of the Eichmann &amp; Grapes Line</h3>
-        <p>Your maternal grandfather’s line begins in the records in Gerzlow, Kreis Soldin, in the Neumark region of Brandenburg, Prussia (now Jarosławsko, Poland), where ${inlineLink("ludwig-eichman", "Ludwig John Eichman", true)} was born in 1852 and married ${inlineLink("ernestine-schultz", "Ernestine Wilhelmina “Minnie” Schultz", true)} in 1879. They immigrated through Baltimore in 1883 and staked a homestead on the South Dakota plains near Unityville and Salem. When Ludwig and Minnie later retired to Santa Rosa, California, their South Dakota-born son ${inlineLink("edward-eichmann", "Edward William Eichmann", true)} (1888–1974) took over the homestead. Edward and his wife ${inlineLink("frances-horning", "Frances Johana Horning", true)} (married in Canistota in 1911) raised ten children in Clarno Township—the youngest of whom was ${inlineLink("wilbert-eichmann", "Wilbert Franklin “Willie” Eichmann", true)}, born June 25, 1933.</p>
-        <p>Meanwhile, across the border in Delaware County, Iowa, ${inlineLink("chester-grapes", "Chester Burdette Grapes", true)} (1909–1952) and ${inlineLink("isadora-bramow", "Isadora Isabella Maria Bramow", true)} (1914–2009) welcomed daughter ${inlineLink("eleanor-grapes", "Eleanor Marie", true)} in the family home outside Manchester in 1936 and son Donald in 1941. The family later moved to Salem, South Dakota—bringing Eleanor into the same McCook County community where Willie grew up. Willie and Eleanor married in Salem on December 23, 1956, and spent 66 years together: Eleanor teaching 4th grade and leading church music, Willie serving as a military veteran and later a project manager with Laborers For Christ, traveling North America to build and remodel churches and schools.</p>
+        <p>Your maternal grandfather’s line begins in the records in Gerzlow, Kreis Soldin, in the Neumark region of Brandenburg, Prussia (now Jarosławsko, Poland), where ${inlineLink("ludwig-eichman", "Ludwig John Eichman", true)} was born in 1852 (brother to Frederich J. and August Eichman) and married ${inlineLink("ernestine-schultz", "Ernestine Wilhelmina “Minnie” Schultz", true)} (b. May 1857) in 1879. They immigrated through Baltimore in 1883 with eldest daughter Emelie Bertha (1880–1953) and staked a homestead in Clarno Township, Lake County, South Dakota—where daughters Ida Johanna Sophia Weerts (1884–1967) and son ${inlineLink("edward-eichmann", "Edward William Eichmann", true)} (1888–1974) grew up. After Ludwig and Minnie retired to Santa Rosa, California, Edward and ${inlineLink("frances-horning", "Frances Johana Horning", true)} (married in Canistota in 1911) raised ten children on the homestead—the youngest of whom was ${inlineLink("wilbert-eichmann", "Wilbert Franklin “Willie” Eichmann", true)}, born June 25, 1933.</p>
+        <p>On your maternal grandmother’s side, deeper WikiTree and Iowa records extend ${inlineLink("chester-grapes", "Chester Burdette Grapes", true)} (1909–1952) three additional generations (marked Probable pending 1910/1920 census confirmation) through ${inlineLink("james-grapes-sr", "James Edward Grapes Sr.", true)} (1877–1948, Delaware Co., IA &rarr; Salem, SD) and ${inlineLink("augusta-lamphiear", "Augusta Ellen Lamphiear", true)} (1881–1911) back to ${inlineLink("jeremiah-grapes", "Jeremiah B. Grapes", true)} &amp; ${inlineLink("samuel-grapes", "Samuel Grapes", true)} (~1815, Juniata Co., PA) and ${inlineLink("ambrose-lamphiear", "Ambrose Lamphiear", true)} (Galena, IL) &amp; Ontario-born ${inlineLink("edith-gray", "Edith L. Gray", true)} (Bayham, Canada). Chester and ${inlineLink("isadora-bramow", "Isadora Isabella Maria Bramow", true)} (1914–2009, who later married Ray Marquardt after Chester’s passing) moved from outside Manchester, Iowa to Salem, South Dakota—where ${inlineLink("eleanor-grapes", "Eleanor Marie", true)} married Willie Eichmann on December 23, 1956, beginning a 66-year partnership of teaching, church music, and Laborers For Christ.</p>
       </article>
     `;
     storiesEl.querySelectorAll(".inline-person-link").forEach((btn) => {
@@ -1605,13 +1698,25 @@
     const backdrop = document.getElementById("drawerBackdrop");
     const body = document.getElementById("dossierBody");
 
-    document.getElementById("dossierAhn").textContent = `AHN #${p.ahn} · GEN ${GEN_ROMAN[p.gen]}`;
+    document.getElementById("dossierAhn").textContent = p.ahn ? `AHN #${p.ahn} · GEN ${GEN_ROMAN[p.gen]}` : `GEN ${GEN_ROMAN[p.gen]} · ${p.gen === 0 ? "NEXT GEN" : "SIBLING"}`;
 
     const chain = getLineageToRoot(personId).reverse(); // James → ... → Person
     const father = p.fatherId ? PEOPLE_BY_ID.get(p.fatherId) : null;
     const mother = p.motherId ? PEOPLE_BY_ID.get(p.motherId) : null;
     const spouse = p.spouseId ? PEOPLE_BY_ID.get(p.spouseId) : null;
     const child = p.childId ? PEOPLE_BY_ID.get(p.childId) : null;
+    const extraChildren = (p.childrenIds || []).map((id) => PEOPLE_BY_ID.get(id)).filter(Boolean);
+    const siblings = [];
+    if (p.siblingIds) {
+      for (const sid of p.siblingIds) { const sp = PEOPLE_BY_ID.get(sid); if (sp) siblings.push(sp); }
+    } else if (p.isSibling) {
+      const jp = PEOPLE_BY_ID.get("james-penning");
+      if (jp) siblings.push(jp);
+    } else if (p.gen === 0) {
+      for (const cid of ["hazel-penning", "leo-penning", "logan-penning", "sophie-penning"]) {
+        if (cid !== p.id) { const sp = PEOPLE_BY_ID.get(cid); if (sp) siblings.push(sp); }
+      }
+    }
     const lead = p.brickWall ? DEAD_ENDS_BY_ID.get(p.brickWall) : null;
     const col = branchColor(p.branch);
     const branchLabel = (BRANCHES[p.branch] || BRANCHES.root).label;
@@ -1630,7 +1735,17 @@
     if (father) kinHtml.push(`<button class="kin-chip" data-open="${father.id}"><span class="kin-role">Father</span><span>${escapeHtml(father.shortName)}</span></button>`);
     if (mother) kinHtml.push(`<button class="kin-chip" data-open="${mother.id}"><span class="kin-role">Mother</span><span>${escapeHtml(mother.shortName)}</span></button>`);
     if (spouse) kinHtml.push(`<button class="kin-chip" data-open="${spouse.id}"><span class="kin-role">Spouse</span><span>${escapeHtml(spouse.shortName)}</span></button>`);
-    if (child) kinHtml.push(`<button class="kin-chip" data-open="${child.id}"><span class="kin-role">Child</span><span>${escapeHtml(child.shortName)}</span></button>`);
+    for (const sib of siblings) {
+      const role = sib.id === "maren-penning" ? "Sister" : (sib.id === "james-penning" ? "Brother" : "Sibling");
+      kinHtml.push(`<button class="kin-chip" data-open="${sib.id}"><span class="kin-role">${role}</span><span>${escapeHtml(sib.shortName)}</span></button>`);
+    }
+    if (extraChildren.length) {
+      for (const ch of extraChildren) {
+        kinHtml.push(`<button class="kin-chip" data-open="${ch.id}"><span class="kin-role">Child</span><span>${escapeHtml(ch.shortName)}</span></button>`);
+      }
+    } else if (child) {
+      kinHtml.push(`<button class="kin-chip" data-open="${child.id}"><span class="kin-role">Child</span><span>${escapeHtml(child.shortName)}</span></button>`);
+    }
 
     body.innerHTML = `
       <div class="dossier-hero">
@@ -1888,11 +2003,10 @@
 
   // ==================== BUILD STATIC CHROME & BIND EVENTS ====================
   function buildDockControls() {
-    // Generation Jump Pills (I..IX)
+    // Generation Jump Pills (0..IX)
     const genPills = document.getElementById("genJumpPills");
-    genPills.innerHTML = Array.from({ length: 9 }, (_, i) => {
-      const g = i + 1;
-      return `<button class="gen-pill" data-gen="${g}" title="Jump to Generation ${g} (${GEN_TITLES[g]})">${GEN_ROMAN[g]}</button>`;
+    genPills.innerHTML = Array.from({ length: 10 }, (_, g) => {
+      return `<button class="gen-pill" data-gen="${g}" title="Jump to Generation ${GEN_ROMAN[g]} (${GEN_TITLES[g]})">${GEN_ROMAN[g]}</button>`;
     }).join("");
     genPills.querySelectorAll(".gen-pill").forEach((btn) => {
       btn.addEventListener("click", () => focusGenerationInTree(Number(btn.dataset.gen)));
@@ -2148,12 +2262,13 @@
       const vp = document.getElementById("treeViewport");
       const vw = vp.clientWidth || window.innerWidth;
       const vh = vp.clientHeight || window.innerHeight - 60;
-      const rootNode = state.layout.nodes.get("james-penning");
-      if (rootNode && vw >= 900) {
-        const s = 0.64;
+      const rootNode = state.layout.nodes.get("hazel-penning") || state.layout.nodes.get("james-penning");
+      const jamesNode = state.layout.nodes.get("james-penning");
+      if (rootNode && jamesNode && vw >= 900) {
+        const s = 0.62;
         state.cam = {
-          x: 48 - rootNode.x * s,
-          y: vh / 2 - (rootNode.y + rootNode.h / 2) * s + 18,
+          x: 42 - rootNode.x * s,
+          y: vh / 2 - (jamesNode.y + jamesNode.h / 2) * s + 16,
           scale: s
         };
         applyCameraTransform();

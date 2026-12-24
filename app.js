@@ -1,0 +1,2176 @@
+/* ==========================================================================
+   Penning & Eichmann — Interactive Family Lineage Atlas Engine
+   Zero-dependency, offline-capable static application
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const DATA = window.FAMILY_DATA;
+  const PEOPLE = DATA.people;
+  const BRANCHES = DATA.branches;
+  const MARKERS = DATA.mapMarkers;
+  const PLACE_NOTES = DATA.placeNotes;
+  const ARCS = DATA.migrationArcs;
+  const TIMELINE_EVENTS = DATA.timelineEvents;
+  const HISTORICAL_ERAS = DATA.historicalEras;
+  const CONFLICTS = DATA.conflicts;
+  const COLLATERAL = DATA.collateralGroups;
+  const DEAD_ENDS = DATA.deadEnds;
+  const TOP_UNLOCKS = DATA.topUnlocks;
+
+  const PEOPLE_BY_ID = new Map(PEOPLE.map((p) => [p.id, p]));
+  const DEAD_ENDS_BY_ID = new Map(DEAD_ENDS.map((d) => [d.id, d]));
+  const MARKERS_BY_ID = new Map(MARKERS.map((m) => [m.id, m]));
+
+  const GEN_ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+  const GEN_TITLES = [
+    "",
+    "Subject",
+    "Parents",
+    "Grandparents",
+    "Great-Grandparents",
+    "2nd Great-Grandparents",
+    "3rd Great-Grandparents",
+    "4th Great-Grandparents",
+    "5th Great-Grandparents",
+    "6th Great-Grandparents"
+  ];
+
+  // ==================== APP STATE ====================
+  const state = {
+    view: "tree",
+    theme: localStorage.getItem("pe-tree-theme") || "dark",
+    lineFilter: "all",
+    confFilter: "all",
+    branchHighlight: null,
+    showFrontiers: true,
+    orientation: "horizontal", // "horizontal" | "vertical"
+    selectedId: null,
+    hoveredId: null,
+    pinnedTraceId: null,
+
+    // Tree camera
+    cam: { x: 80, y: 80, scale: 0.82 },
+    camAnim: null,
+    layout: { nodes: new Map(), frontiers: [], edges: [], marriages: [], bounds: { w: 2600, h: 1600 }, genPositions: new Map() },
+
+    // Fan chart
+    fanMode: "adaptive", // "adaptive" | "ahnentafel"
+    fanShowFrontiers: true,
+
+    // Living History Timeline
+    timelineSort: "birth", // "birth" | "gen" | "branch"
+    scrubYear: 1936,
+    timelineTimer: null,
+
+    // Migration Atlas
+    atlasRegion: "transatlantic", // "transatlantic" | "europe" | "america"
+    selectedPlaceId: "zirkwitz",
+    activeChapterIdx: 0,
+    atlasTimer: null,
+
+    // Command palette
+    cmdOpen: false,
+    cmdIndex: 0,
+    cmdItems: [],
+
+    // Research Frontier saved checkboxes
+    resolvedLeads: loadResolvedLeads()
+  };
+
+  function loadResolvedLeads() {
+    try {
+      const raw = localStorage.getItem("pe-resolved-leads");
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveResolvedLeads() {
+    try {
+      localStorage.setItem("pe-resolved-leads", JSON.stringify(state.resolvedLeads));
+    } catch {}
+  }
+
+  // ==================== HELPERS ====================
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function branchColor(branchKey) {
+    const b = BRANCHES[branchKey] || BRANCHES["penning-weber"];
+    return state.theme === "light" ? b.lightColor : b.color;
+  }
+
+  function getLineageToRoot(personId) {
+    const chain = [];
+    let cur = PEOPLE_BY_ID.get(personId);
+    const seen = new Set();
+    while (cur && !seen.has(cur.id)) {
+      seen.add(cur.id);
+      chain.push(cur);
+      cur = cur.childId ? PEOPLE_BY_ID.get(cur.childId) : null;
+    }
+    return chain; // [ancestor, ..., james-penning]
+  }
+
+  function getPathIdSet(personId) {
+    return new Set(getLineageToRoot(personId).map((p) => p.id));
+  }
+
+  function passesFilters(person) {
+    if (state.lineFilter === "paternal" && person.line !== "paternal" && person.line !== "root") return false;
+    if (state.lineFilter === "maternal" && person.line !== "maternal" && person.line !== "root") return false;
+    if (state.confFilter !== "all" && person.confidence !== state.confFilter) return false;
+    if (state.branchHighlight && person.branch !== state.branchHighlight && person.branch !== "root") return false;
+    return true;
+  }
+
+  function estimateDeathForTimeline(p) {
+    if (p.living) return 2026;
+    if (p.deathYear) return p.deathYear;
+    if (p.birthYear) return Math.min(2020, p.birthYear + 68);
+    return 1900;
+  }
+
+  function estimateBirthForTimeline(p) {
+    if (p.birthYear) return p.birthYear;
+    if (p.id === "james-penning") return 1988;
+    if (p.id === "mark-penning" || p.id === "cathy-eichmann") return 1959;
+    return 1900;
+  }
+
+  function isAliveInYear(p, year) {
+    if (p.living) {
+      // Respect living privacy: don't claim exact birth years for living relatives
+      return false;
+    }
+    const b = p.birthYear;
+    const d = p.deathYear || (p.birthYear ? p.birthYear + 65 : null);
+    if (!b || !d) return false;
+    return year >= b && year <= d;
+  }
+
+  // ==================== THEME & NAVIGATION ====================
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.documentElement.setAttribute("data-theme", theme);
+    try { localStorage.setItem("pe-tree-theme", theme); } catch {}
+    // Re-render current views that use JS colors
+    renderTree();
+    if (state.view === "fan") renderFanChart();
+    if (state.view === "timeline") renderTimeline();
+    if (state.view === "atlas") renderAtlas();
+  }
+
+  function switchView(viewName) {
+    if (!["tree", "fan", "timeline", "atlas", "chronicle"].includes(viewName)) return;
+    stopTimelinePlay();
+    stopAtlasPlay();
+    state.view = viewName;
+
+    document.querySelectorAll(".view-tab").forEach((btn) => {
+      const active = btn.dataset.view === viewName;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    document.querySelectorAll(".view-pane").forEach((pane) => {
+      pane.classList.toggle("active", pane.id === "view-" + viewName);
+    });
+
+    if (viewName === "tree") {
+      requestAnimationFrame(() => updateMinimap());
+    } else if (viewName === "fan") {
+      renderFanChart();
+    } else if (viewName === "timeline") {
+      renderTimeline();
+    } else if (viewName === "atlas") {
+      renderAtlas();
+    } else if (viewName === "chronicle") {
+      renderChronicle();
+    }
+  }
+
+  // ==================== VIEW 1: SPATIAL PEDIGREE TREE ====================
+  function computeTreeLayout() {
+    const isHoriz = state.orientation === "horizontal";
+    const CARD_W = 242;
+    const CARD_H = 86;
+    const FRONTIER_W = 196;
+    const FRONTIER_H = 62;
+
+    const COL_STEP = isHoriz ? 308 : 268;
+    const ROW_STEP = isHoriz ? 102 : 150;
+    const PAD_X = 76;
+    const PAD_Y = 146;
+
+    const nodes = new Map();
+    const frontiers = [];
+    const edges = [];
+    const marriages = [];
+
+    // Recursive slot assignment so no two cards ever collide
+    let cursor = 0;
+
+    function assignSlot(personId, isFirstHalfBreak) {
+      const p = PEOPLE_BY_ID.get(personId);
+      if (!p) return 0;
+
+      const hasParents = p.fatherId || p.motherId;
+      let slot;
+
+      if (hasParents) {
+        const fSlot = p.fatherId ? assignSlot(p.fatherId, false) : null;
+        if (personId === "james-penning") {
+          cursor += 0.55; // breathing room between Paternal & Maternal halves
+        }
+        const mSlot = p.motherId ? assignSlot(p.motherId, false) : null;
+        if (fSlot !== null && mSlot !== null) {
+          slot = (fSlot + mSlot) / 2;
+        } else {
+          slot = fSlot !== null ? fSlot : mSlot;
+        }
+      } else {
+        slot = cursor;
+        cursor += 1;
+      }
+
+      const depth = p.gen - 1;
+      let x, y;
+      if (isHoriz) {
+        x = PAD_X + depth * COL_STEP;
+        y = PAD_Y + slot * ROW_STEP;
+      } else {
+        // Bottom-to-top vertical tree: Gen 1 at bottom, Gen 9 at top
+        x = PAD_X + slot * COL_STEP;
+        y = PAD_Y + (9 - p.gen) * ROW_STEP;
+      }
+
+      nodes.set(p.id, { person: p, x, y, w: CARD_W, h: CARD_H, slot });
+
+      // Optional Research Frontier Ghost Node
+      if (state.showFrontiers && p.brickWall && !hasParents) {
+        const lead = DEAD_ENDS_BY_ID.get(p.brickWall);
+        if (lead) {
+          const fx = isHoriz ? x + COL_STEP : x + (CARD_W - FRONTIER_W) / 2;
+          const fy = isHoriz ? y + (CARD_H - FRONTIER_H) / 2 : y - ROW_STEP + (CARD_H - FRONTIER_H) / 2;
+          frontiers.push({
+            id: "frontier-" + p.id,
+            person: p,
+            lead,
+            x: fx,
+            y: fy,
+            w: FRONTIER_W,
+            h: FRONTIER_H
+          });
+        }
+      }
+
+      return slot;
+    }
+
+    assignSlot("james-penning", false);
+
+    // Build parent-child edges and marriage badges
+    for (const [id, node] of nodes) {
+      const p = node.person;
+      const fNode = p.fatherId ? nodes.get(p.fatherId) : null;
+      const mNode = p.motherId ? nodes.get(p.motherId) : null;
+
+      if (fNode) {
+        edges.push({ from: node, to: fNode, parentId: fNode.person.id, childId: p.id, branch: fNode.person.branch });
+      }
+      if (mNode) {
+        edges.push({ from: node, to: mNode, parentId: mNode.person.id, childId: p.id, branch: mNode.person.branch });
+      }
+      if (fNode && mNode && fNode.person.marriageYear) {
+        const mx = isHoriz
+          ? (node.x + node.w + fNode.x) / 2
+          : (fNode.x + fNode.w / 2 + mNode.x + mNode.w / 2) / 2;
+        const my = isHoriz
+          ? (fNode.y + fNode.h / 2 + mNode.y + mNode.h / 2) / 2
+          : (node.y + fNode.y + fNode.h) / 2;
+        marriages.push({ x: mx, y: my, year: fNode.person.marriageYear, childId: p.id, fatherId: fNode.person.id, motherId: mNode.person.id });
+      }
+    }
+
+    // Compute world bounds & gen anchor positions
+    let maxX = 0, maxY = 0;
+    const genPositions = new Map();
+    for (const n of nodes.values()) {
+      maxX = Math.max(maxX, n.x + n.w);
+      maxY = Math.max(maxY, n.y + n.h);
+      const g = n.person.gen;
+      if (!genPositions.has(g)) genPositions.set(g, { minX: n.x, maxX: n.x + n.w, minY: n.y, maxY: n.y + n.h });
+      else {
+        const gp = genPositions.get(g);
+        gp.minX = Math.min(gp.minX, n.x);
+        gp.maxX = Math.max(gp.maxX, n.x + n.w);
+        gp.minY = Math.min(gp.minY, n.y);
+        gp.maxY = Math.max(gp.maxY, n.y + n.h);
+      }
+    }
+    for (const f of frontiers) {
+      maxX = Math.max(maxX, f.x + f.w);
+      maxY = Math.max(maxY, f.y + f.h);
+    }
+
+    state.layout = {
+      nodes,
+      frontiers,
+      edges,
+      marriages,
+      bounds: { w: maxX + 160, h: maxY + 140 },
+      genPositions
+    };
+  }
+
+  function bezierEdgePath(from, to, isHoriz) {
+    if (isHoriz) {
+      const x1 = from.x + from.w;
+      const y1 = from.y + from.h / 2;
+      const x2 = to.x;
+      const y2 = to.y + to.h / 2;
+      const midX = x1 + (x2 - x1) * 0.52;
+      return `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+    } else {
+      const x1 = from.x + from.w / 2;
+      const y1 = from.y;
+      const x2 = to.x + to.w / 2;
+      const y2 = to.y + to.h;
+      const midY = y1 + (y2 - y1) * 0.52;
+      return `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+    }
+  }
+
+  function renderTree() {
+    computeTreeLayout();
+    const { nodes, frontiers, edges, marriages, bounds, genPositions } = state.layout;
+    const isHoriz = state.orientation === "horizontal";
+
+    const world = document.getElementById("treeWorld");
+    const svg = document.getElementById("treeSvg");
+    const headersEl = document.getElementById("treeGenHeaders");
+    const nodesEl = document.getElementById("treeNodes");
+
+    world.style.width = bounds.w + "px";
+    world.style.height = bounds.h + "px";
+    svg.setAttribute("width", bounds.w);
+    svg.setAttribute("height", bounds.h);
+
+    // 1. Render SVG Edges
+    let svgHtml = "";
+    for (const e of edges) {
+      const d = bezierEdgePath(e.from, e.to, isHoriz);
+      const col = branchColor(e.branch);
+      svgHtml += `<path class="tree-edge" data-child="${e.childId}" data-parent="${e.parentId}" data-color="${col}" d="${d}" />`;
+    }
+    // Frontier dotted edges
+    for (const f of frontiers) {
+      const parentNode = nodes.get(f.person.id);
+      if (!parentNode) continue;
+      const d = bezierEdgePath(parentNode, f, isHoriz);
+      svgHtml += `<path class="tree-edge frontier-edge" data-frontier-of="${f.person.id}" d="${d}" />`;
+    }
+    // Marriage pills
+    for (const m of marriages) {
+      svgHtml += `
+        <g class="marriage-group" data-child="${m.childId}" data-father="${m.fatherId}" data-mother="${m.motherId}">
+          <rect class="marriage-pill" x="${m.x - 26}" y="${m.y - 10}" width="52" height="20" rx="10" />
+          <text class="marriage-text" x="${m.x}" y="${m.y}">m.${m.year}</text>
+        </g>
+      `;
+    }
+    svgHtml += `<g id="treeFlowOverlay"></g>`;
+    svg.innerHTML = svgHtml;
+
+    // 2. Render Generation Column Headers
+    let headersHtml = "";
+    for (let g = 1; g <= 9; g++) {
+      const gp = genPositions.get(g);
+      if (!gp) continue;
+      if (isHoriz) {
+        headersHtml += `
+          <div class="gen-col-header" style="left:${gp.minX}px; top:84px; width:242px;">
+            <span class="gen-col-roman">GEN ${GEN_ROMAN[g]}</span>
+            <span class="gen-col-label">${GEN_TITLES[g]}</span>
+          </div>
+        `;
+      } else {
+        headersHtml += `
+          <div class="gen-col-header" style="left:16px; top:${gp.minY + 18}px; width:72px; border-bottom:0;">
+            <span class="gen-col-roman">GEN ${GEN_ROMAN[g]}</span>
+          </div>
+        `;
+      }
+    }
+    headersEl.innerHTML = headersHtml;
+
+    // 3. Render Person Nodes & Frontier Nodes
+    let nodesHtml = "";
+    for (const [id, n] of nodes) {
+      const p = n.person;
+      const col = branchColor(p.branch);
+      const isRoot = p.id === "james-penning";
+      const yearsDisplay = p.living
+        ? `<span class="node-living-tag">LIVING</span>`
+        : `<span class="node-years">${escapeHtml(p.years || "")}</span>`;
+
+      const conflictDot = p.conflict ? `<span class="node-dot conflict" title="Documented source conflict"></span>` : "";
+      const confClass = p.confidence === "Confirmed" ? "confirmed" : "probable";
+
+      nodesHtml += `
+        <div class="person-node ${isRoot ? "is-root" : ""}" data-id="${p.id}" style="left:${n.x}px; top:${n.y}px; --node-color:${col};" role="button" tabindex="0" aria-label="${escapeHtml(p.name)}, ${escapeHtml(p.relationship)}">
+          <div class="node-top">
+            <span class="node-name">${escapeHtml(p.shortName)}</span>
+            <span class="node-badges">
+              ${conflictDot}
+              <span class="node-dot ${confClass}" title="${escapeHtml(p.confidence)}"></span>
+            </span>
+          </div>
+          <div class="node-mid">${escapeHtml(p.relationship)}</div>
+          <div class="node-bottom">
+            <span class="node-subline">${escapeHtml(p.subline)}</span>
+            ${yearsDisplay}
+          </div>
+        </div>
+      `;
+    }
+
+    for (const f of frontiers) {
+      const resolved = !!state.resolvedLeads[f.lead.id];
+      nodesHtml += `
+        <div class="frontier-node" data-frontier-person="${f.person.id}" style="left:${f.x}px; top:${f.y}px;" role="button" tabindex="0">
+          <span class="frontier-kicker">${resolved ? "✓ Marked Unlocked" : "Research Frontier →"}</span>
+          <span class="frontier-title">${escapeHtml(f.lead.recordsNeeded[0])}</span>
+        </div>
+      `;
+    }
+
+    nodesEl.innerHTML = nodesHtml;
+
+    // Attach node events
+    nodesEl.querySelectorAll(".person-node").forEach((el) => {
+      const id = el.dataset.id;
+      el.addEventListener("mouseenter", () => {
+        state.hoveredId = id;
+        updateTreeVisualStates();
+      });
+      el.addEventListener("mouseleave", () => {
+        state.hoveredId = null;
+        updateTreeVisualStates();
+      });
+      el.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        openDossier(id);
+      });
+      el.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openDossier(id);
+        }
+      });
+    });
+
+    nodesEl.querySelectorAll(".frontier-node").forEach((el) => {
+      el.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        openDossier(el.dataset.frontierPerson, true);
+      });
+    });
+
+    applyCameraTransform();
+    updateTreeVisualStates();
+    updateMinimap();
+  }
+
+  function updateTreeVisualStates() {
+    const activeFocusId = state.hoveredId || state.pinnedTraceId;
+    const pathSet = activeFocusId ? getPathIdSet(activeFocusId) : null;
+    const focusPerson = activeFocusId ? PEOPLE_BY_ID.get(activeFocusId) : null;
+    const focusColor = focusPerson ? branchColor(focusPerson.branch) : branchColor("penning-weber");
+
+    // Bloodline banner
+    const banner = document.getElementById("bloodlineBanner");
+    const bannerText = document.getElementById("bloodlineText");
+    const clearBtn = document.getElementById("bloodlineClear");
+    if (activeFocusId && activeFocusId !== "james-penning") {
+      const chain = getLineageToRoot(activeFocusId).reverse(); // James → ... → Ancestor
+      bannerText.innerHTML = `<strong>${chain.length - 1} gen path:</strong> ` + chain.map((c) => escapeHtml(c.shortName)).join(" &rarr; ");
+      banner.hidden = false;
+      clearBtn.hidden = !state.pinnedTraceId;
+    } else {
+      banner.hidden = true;
+    }
+
+    // Update person nodes
+    document.querySelectorAll(".person-node").forEach((el) => {
+      const id = el.dataset.id;
+      const p = PEOPLE_BY_ID.get(id);
+      const visible = passesFilters(p);
+      el.classList.toggle("filtered-out", !visible);
+      el.classList.toggle("selected", id === state.selectedId);
+
+      if (pathSet) {
+        const onPath = pathSet.has(id);
+        el.classList.toggle("on-path", onPath);
+        el.classList.toggle("dimmed", !onPath);
+      } else {
+        el.classList.remove("on-path", "dimmed");
+      }
+    });
+
+    document.querySelectorAll(".frontier-node").forEach((el) => {
+      const pid = el.dataset.frontierPerson;
+      el.classList.toggle("dimmed", !!pathSet && !pathSet.has(pid));
+    });
+
+    // Update SVG edges + animated flow overlay
+    const flowOverlay = document.getElementById("treeFlowOverlay");
+    let flowHtml = "";
+
+    document.querySelectorAll(".tree-edge").forEach((edgeEl) => {
+      if (edgeEl.classList.contains("frontier-edge")) {
+        const fof = edgeEl.dataset.frontierOf;
+        edgeEl.classList.toggle("dimmed", !!pathSet && !pathSet.has(fof));
+        return;
+      }
+      const child = edgeEl.dataset.child;
+      const parent = edgeEl.dataset.parent;
+      const childP = PEOPLE_BY_ID.get(child);
+      const parentP = PEOPLE_BY_ID.get(parent);
+      const filtered = !passesFilters(childP) || !passesFilters(parentP);
+
+      if (pathSet) {
+        const onPath = pathSet.has(child) && pathSet.has(parent);
+        edgeEl.classList.toggle("highlighted", onPath);
+        edgeEl.classList.toggle("dimmed", !onPath);
+        edgeEl.style.stroke = onPath ? focusColor : "";
+        if (onPath) {
+          flowHtml += `<path class="tree-edge-flow" d="${edgeEl.getAttribute("d")}" stroke="${focusColor}" />`;
+        }
+      } else {
+        edgeEl.classList.remove("highlighted");
+        edgeEl.classList.toggle("dimmed", filtered);
+        edgeEl.style.stroke = state.branchHighlight && parentP.branch === state.branchHighlight ? branchColor(parentP.branch) : "";
+      }
+    });
+
+    if (flowOverlay) flowOverlay.innerHTML = flowHtml;
+  }
+
+  // ==================== TREE CAMERA PAN / ZOOM / MINIMAP ====================
+  function applyCameraTransform() {
+    const world = document.getElementById("treeWorld");
+    world.style.transform = `translate3d(${state.cam.x}px, ${state.cam.y}px, 0) scale(${state.cam.scale})`;
+    document.getElementById("zoomReadout").textContent = Math.round(state.cam.scale * 100) + "%";
+    updateMinimap();
+  }
+
+  function animateCamera(targetX, targetY, targetScale, duration = 420) {
+    if (state.camAnim) cancelAnimationFrame(state.camAnim);
+    const startX = state.cam.x;
+    const startY = state.cam.y;
+    const startS = state.cam.scale;
+    const t0 = performance.now();
+
+    function step(now) {
+      const t = Math.min(1, (now - t0) / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      state.cam.x = startX + (targetX - startX) * ease;
+      state.cam.y = startY + (targetY - startY) * ease;
+      state.cam.scale = startS + (targetScale - startS) * ease;
+      applyCameraTransform();
+      if (t < 1) {
+        state.camAnim = requestAnimationFrame(step);
+      } else {
+        state.camAnim = null;
+      }
+    }
+    state.camAnim = requestAnimationFrame(step);
+  }
+
+  function fitTreeToViewport(instant = false) {
+    const vp = document.getElementById("treeViewport");
+    const vw = vp.clientWidth || window.innerWidth;
+    const vh = vp.clientHeight || window.innerHeight - 60;
+    const { w, h } = state.layout.bounds;
+    const padX = 70;
+    const padTop = 76;
+    const padBottom = 86;
+    const availW = Math.max(320, vw - padX * 2);
+    const availH = Math.max(240, vh - padTop - padBottom);
+    const scale = Math.max(0.32, Math.min(0.95, Math.min(availW / w, availH / h)));
+    const tx = padX + (availW - w * scale) / 2;
+    const ty = padTop + (availH - h * scale) / 2;
+    if (instant) {
+      state.cam = { x: tx, y: ty, scale };
+      applyCameraTransform();
+    } else {
+      animateCamera(tx, ty, scale);
+    }
+  }
+
+  function focusNodeInTree(personId, targetScale = 0.92) {
+    const n = state.layout.nodes.get(personId);
+    if (!n) return;
+    const vp = document.getElementById("treeViewport");
+    const vw = vp.clientWidth || window.innerWidth;
+    const vh = vp.clientHeight || window.innerHeight - 60;
+    // Slight left offset so open right Dossier Drawer doesn't cover the card
+    const drawerOffset = state.selectedId && vw > 960 ? 190 : 0;
+    const cx = n.x + n.w / 2;
+    const cy = n.y + n.h / 2;
+    const tx = (vw - drawerOffset) / 2 - cx * targetScale;
+    const ty = vh / 2 - cy * targetScale;
+    animateCamera(tx, ty, targetScale);
+  }
+
+  function focusGenerationInTree(gen) {
+    const gp = state.layout.genPositions.get(gen);
+    if (!gp) return;
+    const vp = document.getElementById("treeViewport");
+    const vw = vp.clientWidth || window.innerWidth;
+    const vh = vp.clientHeight || window.innerHeight - 60;
+    const cx = (gp.minX + gp.maxX) / 2;
+    const cy = (gp.minY + gp.maxY) / 2;
+    const gh = gp.maxY - gp.minY + 180;
+    const gw = gp.maxX - gp.minX + 260;
+    const scale = Math.max(0.55, Math.min(0.95, Math.min((vw - 120) / gw, (vh - 180) / gh)));
+    animateCamera(vw / 2 - cx * scale, vh / 2 - cy * scale, scale);
+  }
+
+  function updateMinimap() {
+    const canvas = document.getElementById("minimapCanvas");
+    const vpBox = document.getElementById("minimapViewport");
+    const vp = document.getElementById("treeViewport");
+    if (!canvas || !vpBox || !vp) return;
+
+    const ctx = canvas.getContext("2d");
+    const cw = canvas.width;
+    const ch = canvas.height;
+    ctx.clearRect(0, 0, cw, ch);
+
+    const { nodes, bounds } = state.layout;
+    const sx = (cw - 12) / bounds.w;
+    const sy = (ch - 12) / bounds.h;
+    const s = Math.min(sx, sy);
+    const ox = (cw - bounds.w * s) / 2;
+    const oy = (ch - bounds.h * s) / 2;
+
+    for (const n of nodes.values()) {
+      ctx.fillStyle = branchColor(n.person.branch);
+      ctx.globalAlpha = n.person.id === state.selectedId ? 1 : 0.72;
+      ctx.fillRect(ox + n.x * s, oy + n.y * s, Math.max(4, n.w * s), Math.max(2.5, n.h * s));
+    }
+    ctx.globalAlpha = 1;
+
+    // Viewport rectangle
+    const vw = vp.clientWidth || 1;
+    const vh = vp.clientHeight || 1;
+    const worldLeft = -state.cam.x / state.cam.scale;
+    const worldTop = -state.cam.y / state.cam.scale;
+    const worldW = vw / state.cam.scale;
+    const worldH = vh / state.cam.scale;
+
+    vpBox.style.left = Math.max(0, ox + worldLeft * s) + "px";
+    vpBox.style.top = Math.max(0, oy + worldTop * s) + "px";
+    vpBox.style.width = Math.min(cw, worldW * s) + "px";
+    vpBox.style.height = Math.min(ch, worldH * s) + "px";
+  }
+
+  function initTreeInteraction() {
+    const vp = document.getElementById("treeViewport");
+    let dragging = false;
+    let lastX = 0, lastY = 0;
+
+    vp.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".person-node, .frontier-node")) return;
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      vp.classList.add("grabbing");
+      if (state.camAnim) { cancelAnimationFrame(state.camAnim); state.camAnim = null; }
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      state.cam.x += dx;
+      state.cam.y += dy;
+      applyCameraTransform();
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false;
+      vp.classList.remove("grabbing");
+    });
+
+    vp.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      if (state.camAnim) { cancelAnimationFrame(state.camAnim); state.camAnim = null; }
+      const rect = vp.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      // Support smooth trackpad panning vs pinch/ctrl zoom or standard wheel zoom
+      if (e.ctrlKey || Math.abs(e.deltaY) >= 20 && Math.abs(e.deltaX) === 0) {
+        const factor = Math.exp(-e.deltaY * 0.0022);
+        const newScale = Math.max(0.28, Math.min(1.85, state.cam.scale * factor));
+        const ratio = newScale / state.cam.scale;
+        state.cam.x = mx - (mx - state.cam.x) * ratio;
+        state.cam.y = my - (my - state.cam.y) * ratio;
+        state.cam.scale = newScale;
+      } else {
+        state.cam.x -= e.deltaX;
+        state.cam.y -= e.deltaY;
+      }
+      applyCameraTransform();
+    }, { passive: false });
+
+    // Minimap click-to-pan
+    const minimap = document.getElementById("minimap");
+    minimap.addEventListener("pointerdown", (e) => {
+      const rect = minimap.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const { bounds } = state.layout;
+      const s = Math.min((rect.width - 12) / bounds.w, (rect.height - 12) / bounds.h);
+      const ox = (rect.width - bounds.w * s) / 2;
+      const oy = (rect.height - bounds.h * s) / 2;
+      const worldX = (mx - ox) / s;
+      const worldY = (my - oy) / s;
+      const vw = vp.clientWidth;
+      const vh = vp.clientHeight;
+      animateCamera(vw / 2 - worldX * state.cam.scale, vh / 2 - worldY * state.cam.scale, state.cam.scale, 260);
+    });
+  }
+
+  // ==================== VIEW 2: RADIAL PEDIGREE FAN CHART ====================
+  function polarToCartesian(cx, cy, r, angleDeg) {
+    const rad = (angleDeg * Math.PI) / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+
+  function describeAnnularSector(cx, cy, rInner, rOuter, startDeg, endDeg) {
+    const p1 = polarToCartesian(cx, cy, rOuter, startDeg);
+    const p2 = polarToCartesian(cx, cy, rOuter, endDeg);
+    const p3 = polarToCartesian(cx, cy, rInner, endDeg);
+    const p4 = polarToCartesian(cx, cy, rInner, startDeg);
+    const largeArc = endDeg - startDeg > 180 ? 1 : 0;
+    return [
+      `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+      `A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+      `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+      `A ${rInner} ${rInner} 0 ${largeArc} 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+      "Z"
+    ].join(" ");
+  }
+
+  function renderFanChart() {
+    const wrap = document.getElementById("fanSvgWrap");
+    if (!wrap) return;
+
+    const W = 1020;
+    const H = 620;
+    const cx = 520;
+    const cy = 500;
+    const START_ANGLE = -188;
+    const END_ANGLE = 8;
+    const TOTAL_SPAN = END_ANGLE - START_ANGLE; // 196 deg
+
+    const RING_RADII = [0, 58, 108, 158, 208, 258, 308, 354, 398, 442];
+
+    // Compute adaptive weights
+    const weights = new Map();
+    function computeWeight(id) {
+      const p = PEOPLE_BY_ID.get(id);
+      if (!p) return 1;
+      if (!p.fatherId && !p.motherId) {
+        weights.set(id, 1);
+        return 1;
+      }
+      const fw = p.fatherId ? computeWeight(p.fatherId) : 0;
+      const mw = p.motherId ? computeWeight(p.motherId) : 0;
+      const total = Math.max(1, fw + mw);
+      weights.set(id, total);
+      return total;
+    }
+    computeWeight("james-penning");
+
+    const sectors = [];
+    const frontierCaps = [];
+
+    function traverseAdaptive(id, a0, a1) {
+      const p = PEOPLE_BY_ID.get(id);
+      if (!p) return;
+      if (p.gen > 1) {
+        sectors.push({ person: p, a0, a1, r0: RING_RADII[p.gen - 1], r1: RING_RADII[p.gen] });
+      }
+      if (p.fatherId || p.motherId) {
+        const fw = p.fatherId ? weights.get(p.fatherId) : 0;
+        const mw = p.motherId ? weights.get(p.motherId) : 0;
+        const sum = fw + mw;
+        const mid = a0 + ((a1 - a0) * fw) / sum;
+        if (p.fatherId) traverseAdaptive(p.fatherId, a0, mid);
+        if (p.motherId) traverseAdaptive(p.motherId, mid, a1);
+      } else if (state.fanShowFrontiers && p.brickWall) {
+        const lead = DEAD_ENDS_BY_ID.get(p.brickWall);
+        if (lead && p.gen < 9) {
+          frontierCaps.push({
+            person: p,
+            lead,
+            a0: a0 + 0.5,
+            a1: a1 - 0.5,
+            r0: RING_RADII[p.gen] + 4,
+            r1: RING_RADII[p.gen] + 18
+          });
+        }
+      }
+    }
+
+    function traverseAhnentafel() {
+      for (const p of PEOPLE) {
+        if (p.gen === 1) continue;
+        const slotsInGen = Math.pow(2, p.gen - 1);
+        const idx = p.ahn - slotsInGen;
+        const step = TOTAL_SPAN / slotsInGen;
+        const a0 = START_ANGLE + idx * step;
+        const a1 = a0 + step;
+        sectors.push({ person: p, a0, a1, r0: RING_RADII[p.gen - 1], r1: RING_RADII[p.gen] });
+        if (state.fanShowFrontiers && p.brickWall && !p.fatherId && !p.motherId && p.gen < 9) {
+          const lead = DEAD_ENDS_BY_ID.get(p.brickWall);
+          if (lead) {
+            frontierCaps.push({ person: p, lead, a0, a1, r0: RING_RADII[p.gen] + 4, r1: RING_RADII[p.gen] + 16 });
+          }
+        }
+      }
+    }
+
+    if (state.fanMode === "adaptive") {
+      traverseAdaptive("james-penning", START_ANGLE, END_ANGLE);
+    } else {
+      traverseAhnentafel();
+    }
+
+    const isDark = state.theme === "dark";
+    const strokeCol = isDark ? "#0b0e15" : "#faf8f3";
+    const textCol = isDark ? "#f4f5f8" : "#14161c";
+    const subCol = isDark ? "rgba(255,255,255,0.68)" : "rgba(20,22,28,0.72)";
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+
+    // Subtle concentric guide rings
+    for (let g = 2; g <= 9; g++) {
+      const r = RING_RADII[g];
+      const p1 = polarToCartesian(cx, cy, r, START_ANGLE);
+      const p2 = polarToCartesian(cx, cy, r, END_ANGLE);
+      svg += `<path d="M ${p1.x} ${p1.y} A ${r} ${r} 0 1 1 ${p2.x} ${p2.y}" fill="none" stroke="${isDark ? "rgba(255,255,255,0.05)" : "rgba(20,22,28,0.06)"}" stroke-dasharray="2 5" />`;
+    }
+
+    // Draw wedges
+    for (const s of sectors) {
+      const p = s.person;
+      const col = branchColor(p.branch);
+      const span = s.a1 - s.a0;
+      const pad = span > 6 ? 0.45 : 0.12;
+      const pathD = describeAnnularSector(cx, cy, s.r0 + 1.5, s.r1 - 1.5, s.a0 + pad, s.a1 - pad);
+      const fillOpacity = p.confidence === "Probable" ? (isDark ? 0.24 : 0.16) : (isDark ? 0.34 : 0.23);
+
+      const midA = (s.a0 + s.a1) / 2;
+      const midR = (s.r0 + s.r1) / 2;
+      const pos = polarToCartesian(cx, cy, midR, midA);
+
+      // Determine label orientation & truncation
+      let labelHtml = "";
+      if (span >= 7) {
+        const tangential = span > 26 || p.gen <= 3;
+        let rot = tangential ? midA + 90 : midA;
+        if (rot > 90) rot -= 180;
+        if (rot < -90) rot += 180;
+        const maxChars = tangential ? Math.floor(span * 0.45) : 13;
+        let nameStr = p.shortName.replace(/"[^"]*"\s*/g, "");
+        if (nameStr.length > maxChars) {
+          const parts = nameStr.split(" ");
+          nameStr = parts[0].length <= maxChars ? parts[0] : nameStr.slice(0, Math.max(4, maxChars - 1)) + "…";
+        }
+        const fSize = p.gen <= 3 ? 11.5 : p.gen <= 5 ? 10.2 : 9.2;
+        labelHtml = `
+          <text x="${pos.x.toFixed(1)}" y="${pos.y.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${pos.x.toFixed(1)} ${pos.y.toFixed(1)})"
+            text-anchor="middle" dominant-baseline="central" fill="${textCol}" font-size="${fSize}" font-weight="600" style="pointer-events:none;">
+            ${escapeHtml(nameStr)}
+          </text>
+        `;
+        if (tangential && p.years && p.gen <= 4) {
+          const yrPos = polarToCartesian(cx, cy, midR - 13, midA);
+          labelHtml += `
+            <text x="${yrPos.x.toFixed(1)}" y="${yrPos.y.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${yrPos.x.toFixed(1)} ${yrPos.y.toFixed(1)})"
+              text-anchor="middle" dominant-baseline="central" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8.5" style="pointer-events:none;">
+              ${escapeHtml(p.years)}
+            </text>
+          `;
+        }
+      }
+
+      svg += `
+        <g class="fan-wedge" data-id="${p.id}">
+          <path d="${pathD}" fill="${col}" fill-opacity="${fillOpacity}" stroke="${col}" stroke-opacity="0.72" stroke-width="1.2" />
+          ${labelHtml}
+        </g>
+      `;
+    }
+
+    // Frontier dashed caps
+    for (const fc of frontierCaps) {
+      if (fc.a1 - fc.a0 < 2) continue;
+      const d = describeAnnularSector(cx, cy, fc.r0, fc.r1, fc.a0, fc.a1);
+      svg += `
+        <path class="fan-frontier" data-person="${fc.person.id}" data-lead="${fc.lead.id}"
+          d="${d}" fill="rgba(245,158,11,0.12)" stroke="${branchColor("penning-weber")}" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.7" />
+      `;
+    }
+
+    // Core medallion: James Penning
+    const rootCol = branchColor("root");
+    svg += `
+      <g class="fan-wedge" data-id="james-penning">
+        <circle cx="${cx}" cy="${cy}" r="54" fill="${rootCol}" fill-opacity="${isDark ? 0.24 : 0.18}" stroke="${rootCol}" stroke-width="2" />
+        <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="19">James</text>
+        <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="17">Penning</text>
+        <text x="${cx}" y="${cy + 29}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8">GEN I · ROOT</text>
+      </g>
+    `;
+
+    // Generation ring ticks along right horizon
+    for (let g = 2; g <= 9; g++) {
+      const r = (RING_RADII[g - 1] + RING_RADII[g]) / 2;
+      const pt = polarToCartesian(cx, cy, r, END_ANGLE + 5);
+      svg += `<text x="${pt.x.toFixed(1)}" y="${pt.y.toFixed(1)}" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="start">G${g}</text>`;
+    }
+
+    svg += `</svg>`;
+    wrap.innerHTML = svg;
+
+    // Bind fan hover & click
+    wrap.querySelectorAll(".fan-wedge").forEach((el) => {
+      const id = el.dataset.id;
+      el.addEventListener("mouseenter", () => highlightFanPath(id));
+      el.addEventListener("mouseleave", () => clearFanPath());
+      el.addEventListener("click", () => openDossier(id));
+    });
+
+    wrap.querySelectorAll(".fan-frontier").forEach((el) => {
+      const pid = el.dataset.person;
+      const lid = el.dataset.lead;
+      el.addEventListener("mouseenter", () => showFanFrontierHud(pid, lid));
+      el.addEventListener("mouseleave", () => clearFanPath());
+      el.addEventListener("click", () => openDossier(pid, true));
+    });
+  }
+
+  function highlightFanPath(personId) {
+    const pathSet = getPathIdSet(personId);
+    document.querySelectorAll("#fanSvgWrap .fan-wedge").forEach((el) => {
+      const onPath = pathSet.has(el.dataset.id);
+      el.classList.toggle("on-path", onPath);
+      el.classList.toggle("dimmed", !onPath);
+    });
+
+    const p = PEOPLE_BY_ID.get(personId);
+    if (!p) return;
+    const chain = getLineageToRoot(personId).reverse();
+    const hudEmpty = document.getElementById("fanHudEmpty");
+    const hudActive = document.getElementById("fanHudActive");
+    hudEmpty.hidden = true;
+    hudActive.hidden = false;
+
+    hudActive.innerHTML = `
+      <span class="hud-kicker">GEN ${GEN_ROMAN[p.gen]} &middot; ${escapeHtml(p.subline)}</span>
+      <h3>${escapeHtml(p.name)}</h3>
+      <p>${escapeHtml(p.bio || p.matchNote || "")}</p>
+      <div class="hud-breadcrumb">
+        ${chain.map((c, i) => `<span>${i > 0 ? "→ " : ""}${escapeHtml(c.shortName)}</span>`).join("")}
+      </div>
+      <div class="hud-detail-row"><span>Relationship</span><span>${escapeHtml(p.relationship)}</span></div>
+      <div class="hud-detail-row"><span>Lifespan</span><span>${p.living ? "Living" : escapeHtml(p.years || "—")}</span></div>
+      <div class="hud-detail-row"><span>Confidence</span><span>${escapeHtml(p.confidence)}</span></div>
+      <div class="hud-detail-row"><span>Sources</span><span>${p.sources.length} primary links</span></div>
+    `;
+  }
+
+  function showFanFrontierHud(personId, leadId) {
+    const p = PEOPLE_BY_ID.get(personId);
+    const lead = DEAD_ENDS_BY_ID.get(leadId);
+    if (!p || !lead) return;
+    document.getElementById("fanHudEmpty").hidden = true;
+    const hudActive = document.getElementById("fanHudActive");
+    hudActive.hidden = false;
+    hudActive.innerHTML = `
+      <span class="hud-kicker">Research Frontier &middot; ${escapeHtml(lead.surname)} Line</span>
+      <h3>${escapeHtml(lead.title)}</h3>
+      <p>${escapeHtml(lead.detail)}</p>
+      <div class="hud-detail-row"><span>Records needed</span><span>${escapeHtml(lead.recordsNeeded.join(", "))}</span></div>
+    `;
+  }
+
+  function clearFanPath() {
+    document.querySelectorAll("#fanSvgWrap .fan-wedge").forEach((el) => {
+      el.classList.remove("on-path", "dimmed");
+    });
+    document.getElementById("fanHudEmpty").hidden = false;
+    document.getElementById("fanHudActive").hidden = true;
+  }
+
+  // ==================== VIEW 3: LIVING HISTORY TIMELINE ====================
+  const MILESTONES = [
+    { year: 1754, label: "1754 Maria Born", text: "Maria (Ziemer) Weber is born in Prussian Pomerania during the reign of Frederick the Great." },
+    { year: 1840, label: "1840 Pomerania", text: "Carl Weber & Bertha Jahnke are born in neighboring villages of Kreis Greifenberg, Pomerania." },
+    { year: 1862, label: "1862 Denmark", text: "Jørgen Hansen is born in Tybjerg, Vordingborg, Denmark." },
+    { year: 1883, label: "1883 Baltimore", text: "Ludwig & Ernestine Eichman arrive in Baltimore en route to their Dakota Territory homestead." },
+    { year: 1897, label: "1897 Myrtle", text: "Peter Stanley Penning marries Pomeranian-born Augusta Weber in Freeborn County, Minnesota." },
+    { year: 1929, label: "1929 Christmas Eve", text: "Erhart Penning marries Hazel Hansen in Myrtle, MN—uniting Pomeranian and Danish lines." },
+    { year: 1936, label: "1936 Peak Overlap", text: "Eleanor Grapes is born outside Manchester, IA—peak multi-generational overlap across the family tree!" },
+    { year: 1954, label: "1954 Austin", text: "Elroy “Rocky” Penning marries Lois Jean Gieser in Austin, Minnesota." },
+    { year: 1999, label: "1999 Century Bridge", text: "Erhart (95), Hazel (~92), Isadora (85), Rocky, Lois, Willie, and Eleanor bridge into the 21st century." }
+  ];
+
+  function renderTimeline() {
+    // Render milestone chips once
+    const chipsEl = document.getElementById("milestoneChips");
+    chipsEl.innerHTML = MILESTONES.map(
+      (m) => `<button class="milestone-chip ${state.scrubYear === m.year ? "active" : ""}" data-year="${m.year}">${m.label}</button>`
+    ).join("");
+    chipsEl.querySelectorAll(".milestone-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopTimelinePlay();
+        setScrubYear(Number(btn.dataset.year));
+      });
+    });
+
+    const container = document.getElementById("swimlaneContainer");
+    const historicalPeople = PEOPLE.filter((p) => !p.living);
+
+    // Sort
+    const sorted = [...historicalPeople].sort((a, b) => {
+      if (state.timelineSort === "birth") return (a.birthYear || 9999) - (b.birthYear || 9999);
+      if (state.timelineSort === "gen") return b.gen - a.gen || (a.birthYear || 0) - (b.birthYear || 0);
+      return a.branch.localeCompare(b.branch) || (a.birthYear || 0) - (b.birthYear || 0);
+    });
+
+    const MIN_Y = 1750;
+    const MAX_Y = 2028;
+    const LABEL_W = 224;
+    const CHART_W = 948;
+    const TOTAL_W = LABEL_W + CHART_W + 76;
+    const ROW_H = 26;
+    const TOP_PAD = 54;
+    const TOTAL_H = TOP_PAD + sorted.length * ROW_H + 20;
+
+    const xOf = (yr) => LABEL_W + ((yr - MIN_Y) / (MAX_Y - MIN_Y)) * CHART_W;
+    const isDark = state.theme === "dark";
+    const gridCol = isDark ? "rgba(255,255,255,0.06)" : "rgba(20,22,28,0.08)";
+    const textCol = isDark ? "#e5e8f0" : "#14161c";
+    const mutedCol = isDark ? "#768096" : "#6c7385";
+
+    let svg = `<svg viewBox="0 0 ${TOTAL_W} ${TOTAL_H}" width="${TOTAL_W}" height="${TOTAL_H}" xmlns="http://www.w3.org/2000/svg">`;
+
+    // Decade gridlines & axis labels
+    for (let yr = 1760; yr <= 2020; yr += 20) {
+      const x = xOf(yr);
+      svg += `<line x1="${x}" y1="${TOP_PAD - 8}" x2="${x}" y2="${TOTAL_H - 12}" stroke="${gridCol}" stroke-width="1" />`;
+      svg += `<text x="${x}" y="16" text-anchor="middle" fill="${mutedCol}" font-family="JetBrains Mono, monospace" font-size="10">${yr}</text>`;
+    }
+
+    // Historical Era vertical markers (staggered two tiers so labels never collide)
+    HISTORICAL_ERAS.forEach((era, eIdx) => {
+      const x = xOf(era.year);
+      const labelY = eIdx % 2 === 0 ? 31 : 43;
+      svg += `<line x1="${x}" y1="${labelY + 3}" x2="${x}" y2="${TOTAL_H - 12}" stroke="${isDark ? "rgba(245,158,11,0.16)" : "rgba(180,83,9,0.18)"}" stroke-dasharray="3 4" />`;
+      svg += `<text x="${x + 4}" y="${labelY}" fill="${mutedCol}" font-size="9" opacity="0.9">${escapeHtml(era.label)}</text>`;
+    });
+
+    // Rows
+    sorted.forEach((p, idx) => {
+      const y = TOP_PAD + idx * ROW_H;
+      const b = estimateBirthForTimeline(p);
+      const d = estimateDeathForTimeline(p);
+      const x1 = xOf(b);
+      const x2 = xOf(d);
+      const w = Math.max(8, x2 - x1);
+      const col = branchColor(p.branch);
+      const alive = isAliveInYear(p, state.scrubYear);
+      const age = state.scrubYear - b;
+      const unknownDeath = !p.deathYear;
+
+      svg += `
+        <g class="swimlane-row" data-id="${p.id}" opacity="${alive ? 1 : 0.44}">
+          <rect x="0" y="${y}" width="${TOTAL_W}" height="${ROW_H}" fill="${idx % 2 === 0 ? "transparent" : (isDark ? "rgba(255,255,255,0.016)" : "rgba(20,22,28,0.02)")}" />
+          <text x="${LABEL_W - 12}" y="${y + ROW_H / 2}" text-anchor="end" dominant-baseline="central"
+            fill="${alive ? textCol : mutedCol}" font-size="11.5" font-weight="${alive ? 600 : 400}">
+            ${escapeHtml(p.shortName)}
+          </text>
+          <rect class="swimlane-bar" x="${x1}" y="${y + 5}" width="${w}" height="15" rx="7.5"
+            fill="${col}" fill-opacity="${alive ? (isDark ? 0.88 : 0.84) : 0.3}"
+            stroke="${col}" stroke-width="${alive ? 1.5 : 0.7}"
+            ${unknownDeath ? 'stroke-dasharray="4 3"' : ""} />
+          <text x="${x2 + 8}" y="${y + ROW_H / 2}" dominant-baseline="central"
+            fill="${alive ? col : mutedCol}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="${alive ? 600 : 400}">
+            ${alive ? (age === 0 ? "born " + state.scrubYear : `age ${age}`) : escapeHtml(p.years || "")}
+          </text>
+        </g>
+      `;
+    });
+
+    // Scrubber vertical hairline
+    const sx = xOf(state.scrubYear);
+    svg += `
+      <line id="scrubberLine" x1="${sx}" y1="24" x2="${sx}" y2="${TOTAL_H - 10}" stroke="${branchColor("penning-weber")}" stroke-width="2" />
+      <circle cx="${sx}" cy="24" r="4.5" fill="${branchColor("penning-weber")}" />
+    `;
+
+    svg += `</svg>`;
+    container.innerHTML = svg;
+
+    container.querySelectorAll(".swimlane-row").forEach((row) => {
+      row.addEventListener("click", () => openDossier(row.dataset.id));
+    });
+
+    updateSpotlightBanner();
+  }
+
+  function setScrubYear(year) {
+    state.scrubYear = Math.max(1754, Math.min(2025, year));
+    document.getElementById("yearScrubber").value = state.scrubYear;
+    renderTimeline();
+  }
+
+  function updateSpotlightBanner() {
+    const yr = state.scrubYear;
+    document.getElementById("spotlightYear").textContent = yr;
+    const aliveList = PEOPLE.filter((p) => isAliveInYear(p, yr));
+    const gens = new Set(aliveList.map((p) => p.gen));
+
+    document.getElementById("spotlightCount").textContent =
+      `${aliveList.length} documented ${aliveList.length === 1 ? "ancestor" : "ancestors"} alive across ${gens.size} ${gens.size === 1 ? "generation" : "generations"}`;
+
+    // Find closest contextual note
+    const exactMilestone = MILESTONES.find((m) => m.year === yr);
+    let context = "";
+    if (exactMilestone) {
+      context = exactMilestone.text;
+    } else {
+      const bornThisYear = aliveList.filter((p) => p.birthYear === yr);
+      const diedThisYear = aliveList.filter((p) => p.deathYear === yr);
+      if (bornThisYear.length) {
+        context = `Birth year of ${bornThisYear.map((p) => p.shortName).join(" & ")}.`;
+      } else if (diedThisYear.length) {
+        context = `Passing of ${diedThisYear.map((p) => p.shortName).join(" & ")}.`;
+      } else if (aliveList.length) {
+        const oldest = aliveList.reduce((a, b) => (a.birthYear < b.birthYear ? a : b));
+        const youngest = aliveList.reduce((a, b) => (a.birthYear > b.birthYear ? a : b));
+        context = `Eldest: ${oldest.shortName} (age ${yr - oldest.birthYear}) · Youngest: ${youngest.shortName} (age ${yr - youngest.birthYear}).`;
+      } else {
+        context = "Explore the timeline scrubber to trace overlapping lives across three centuries.";
+      }
+    }
+    document.getElementById("spotlightContext").textContent = context;
+  }
+
+  function toggleTimelinePlay() {
+    const btn = document.getElementById("timelinePlayBtn");
+    if (state.timelineTimer) {
+      stopTimelinePlay();
+      return;
+    }
+    if (state.scrubYear >= 2024) state.scrubYear = 1754;
+    btn.innerHTML = `<svg viewBox="0 0 14 14" fill="currentColor"><rect x="3" y="2.5" width="3" height="9" rx="1"/><rect x="8" y="2.5" width="3" height="9" rx="1"/></svg><span>Pause</span>`;
+    state.timelineTimer = setInterval(() => {
+      if (state.scrubYear >= 2025) {
+        stopTimelinePlay();
+        return;
+      }
+      setScrubYear(state.scrubYear + 1);
+    }, 85);
+  }
+
+  function stopTimelinePlay() {
+    if (state.timelineTimer) {
+      clearInterval(state.timelineTimer);
+      state.timelineTimer = null;
+      const btn = document.getElementById("timelinePlayBtn");
+      if (btn) btn.innerHTML = `<svg viewBox="0 0 14 14" fill="currentColor"><path d="M3.5 2.4 11.5 7 3.5 11.6V2.4Z"/></svg><span>Play Centuries</span>`;
+    }
+  }
+
+  // ==================== VIEW 4: TRANSATLANTIC MIGRATION ATLAS ====================
+  const ATLAS_REGIONS = {
+    transatlantic: { minLng: -134, maxLng: 28, minLat: 20, maxLat: 65 },
+    europe: { minLng: 3, maxLng: 23, minLat: 48.5, maxLat: 59 },
+    america: { minLng: -129, maxLng: -69, minLat: 30, maxLat: 51 }
+  };
+
+  function categoryToBranch(cat) {
+    if (cat === "Penning & Weber") return "penning-weber";
+    if (cat === "Hansen & Andersen") return "hansen-andersen";
+    return "eichmann-horning";
+  }
+
+  function renderAtlas() {
+    const container = document.getElementById("atlasSvgContainer");
+    if (!container) return;
+
+    const W = 1000;
+    const H = 620;
+    const bounds = ATLAS_REGIONS[state.atlasRegion] || ATLAS_REGIONS.transatlantic;
+
+    // Mercator-like aspect projection for crisp proportions
+    function mercY(lat) {
+      const rad = (lat * Math.PI) / 180;
+      return Math.log(Math.tan(Math.PI / 4 + rad / 2));
+    }
+    const yTop = mercY(bounds.maxLat);
+    const yBot = mercY(bounds.minLat);
+
+    function project(lng, lat) {
+      const x = ((lng - bounds.minLng) / (bounds.maxLng - bounds.minLng)) * W;
+      const y = ((yTop - mercY(lat)) / (yTop - yBot)) * H;
+      return [x, y];
+    }
+
+    function ringsToPath(polys) {
+      let d = "";
+      for (const ring of polys) {
+        for (let i = 0; i < ring.length; i++) {
+          const [x, y] = project(ring[i][0], ring[i][1]);
+          d += (i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1);
+        }
+        d += "Z";
+      }
+      return d;
+    }
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">`;
+
+    // Graticule lines
+    for (let lng = -120; lng <= 30; lng += 15) {
+      const [x1, y1] = project(lng, bounds.minLat);
+      const [x2, y2] = project(lng, bounds.maxLat);
+      svg += `<line class="atlas-graticule" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" />`;
+    }
+    for (let lat = 30; lat <= 60; lat += 10) {
+      const [x1, y1] = project(bounds.minLng, lat);
+      const [x2, y2] = project(bounds.maxLng, lat);
+      svg += `<line class="atlas-graticule" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" />`;
+    }
+
+    // Countries
+    for (const c of (window.GEO_COUNTRIES || [])) {
+      svg += `<path class="atlas-country" d="${ringsToPath(c.p)}" />`;
+    }
+
+    // US States
+    for (const st of (window.GEO_US_STATES || [])) {
+      svg += `<path class="atlas-state" d="${ringsToPath(st.p)}" />`;
+    }
+
+    // Migration Arcs
+    for (const arc of ARCS) {
+      const mFrom = MARKERS_BY_ID.get(arc.from);
+      const mTo = MARKERS_BY_ID.get(arc.to);
+      if (!mFrom || !mTo) continue;
+      const [x1, y1] = project(mFrom.lng, mFrom.lat);
+      const [x2, y2] = project(mTo.lng, mTo.lat);
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const dist = Math.hypot(dx, dy);
+      const cx = (x1 + x2) / 2;
+      const cy = (y1 + y2) / 2 - Math.min(130, dist * 0.24);
+      const col = branchColor(arc.branch);
+      const isActiveArc = arc.from === state.selectedPlaceId || arc.to === state.selectedPlaceId;
+      const pathD = `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      svg += `<path class="atlas-arc" d="${pathD}" stroke="${col}" opacity="${isActiveArc ? 0.95 : 0.45}" stroke-width="${isActiveArc ? 2.8 : 1.8}" />`;
+      if (isActiveArc || state.atlasRegion === "transatlantic") {
+        svg += `<path class="atlas-arc-pulse" d="${pathD}" stroke="${col}" opacity="${isActiveArc ? 1 : 0.55}" />`;
+      }
+    }
+
+    // Numbered Pins
+    const isDark = state.theme === "dark";
+    const labelOffsets = {
+      zirkwitz: [14, -12],
+      sellin: [14, 14],
+      kussin: [-14, 14],
+      tybjerg: [14, -10],
+      gerzlow: [14, 10],
+      baltimore: [14, 6],
+      myrtle: [-14, 16],
+      glenville: [-14, -14],
+      austin: [14, -10],
+      manchester: [14, 14],
+      "salem-sf": [-14, -12],
+      "santa-rosa": [14, -8]
+    };
+
+    MARKERS.forEach((m, idx) => {
+      const [x, y] = project(m.lng, m.lat);
+      if (x < -40 || x > W + 40 || y < -40 || y > H + 40) return;
+      const col = branchColor(categoryToBranch(m.category));
+      const isSelected = m.id === state.selectedPlaceId;
+      const [ox, oy] = labelOffsets[m.id] || [14, 0];
+      const anchor = ox < 0 ? "end" : "start";
+      const shortCity = m.label.split(",")[0];
+
+      svg += `
+        <g class="atlas-pin" data-place="${m.id}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+          ${isSelected ? `<circle class="atlas-pin-ring" r="20" fill="${col}" fill-opacity="0.22" stroke="${col}" stroke-width="1.2" />` : ""}
+          <circle r="${isSelected ? 10 : 7.5}" fill="${col}" stroke="${isDark ? "#080a0f" : "#ffffff"}" stroke-width="2" />
+          <text y="0.5" text-anchor="middle" dominant-baseline="central" fill="${isDark ? "#080a0f" : "#ffffff"}" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">${idx + 1}</text>
+          ${(state.atlasRegion !== "transatlantic" || isSelected || ["zirkwitz", "tybjerg", "baltimore", "austin", "salem-sf", "santa-rosa"].includes(m.id)) ? `
+            <text x="${ox}" y="${oy}" text-anchor="${anchor}" fill="${isDark ? "#f4f5f8" : "#14161c"}"
+              font-size="${isSelected ? 12 : 10.5}" font-weight="${isSelected ? 700 : 500}"
+              stroke="${isDark ? "#090d16" : "#eef2f6"}" stroke-width="3.5" paint-order="stroke">
+              ${escapeHtml(shortCity)}
+            </text>
+          ` : ""}
+        </g>
+      `;
+    });
+
+    svg += `</svg>`;
+    container.innerHTML = svg;
+
+    container.querySelectorAll(".atlas-pin").forEach((pin) => {
+      pin.addEventListener("click", () => {
+        stopAtlasPlay();
+        selectPlace(pin.dataset.place);
+      });
+    });
+
+    renderAtlasSidebar();
+  }
+
+  function selectPlace(placeId) {
+    state.selectedPlaceId = placeId;
+    const chIdx = TIMELINE_EVENTS.findIndex((e) => e.placeId === placeId);
+    if (chIdx >= 0) state.activeChapterIdx = chIdx;
+    renderAtlas();
+  }
+
+  function selectChapter(idx, autoZoom = true) {
+    state.activeChapterIdx = idx;
+    const ch = TIMELINE_EVENTS[idx];
+    if (!ch) return;
+    state.selectedPlaceId = ch.placeId;
+    if (autoZoom) {
+      if (["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow"].includes(ch.placeId)) {
+        state.atlasRegion = "europe";
+      } else if (ch.placeId === "baltimore") {
+        state.atlasRegion = "transatlantic";
+      } else {
+        state.atlasRegion = "america";
+      }
+      document.querySelectorAll("#atlasRegionGroup .pill-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.region === state.atlasRegion);
+      });
+    }
+    renderAtlas();
+  }
+
+  function renderAtlasSidebar() {
+    const place = PLACE_NOTES[state.selectedPlaceId] || PLACE_NOTES.zirkwitz;
+    const marker = MARKERS_BY_ID.get(state.selectedPlaceId);
+    const residents = PEOPLE.filter((p) => (p.placeIds || []).includes(state.selectedPlaceId));
+
+    const placeCard = document.getElementById("atlasPlaceCard");
+    placeCard.innerHTML = `
+      <span class="eyebrow">${escapeHtml(place.era)} &middot; ${escapeHtml(marker?.category || "")}</span>
+      <h3>${escapeHtml(place.title)}</h3>
+      <p>${escapeHtml(place.summary)}</p>
+      <div class="dossier-section-title" style="margin-bottom:8px;">Connected Ancestors (${residents.length})</div>
+      <div class="place-residents">
+        ${residents.map((p) => `
+          <button class="resident-chip" data-person="${p.id}">
+            <span class="branch-swatch" style="background:${branchColor(p.branch)}"></span>
+            <span>${escapeHtml(p.shortName)}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+    placeCard.querySelectorAll(".resident-chip").forEach((btn) => {
+      btn.addEventListener("click", () => openDossier(btn.dataset.person));
+    });
+
+    // Story bar
+    const ch = TIMELINE_EVENTS[state.activeChapterIdx] || TIMELINE_EVENTS[0];
+    document.getElementById("atlasStepEra").textContent = ch.lead;
+    document.getElementById("atlasStepTitle").textContent = ch.title;
+
+    const dotsEl = document.getElementById("atlasStepDots");
+    dotsEl.innerHTML = TIMELINE_EVENTS.map(
+      (ev, i) => `<button class="step-dot ${i === state.activeChapterIdx ? "active" : ""}" data-ch="${i}" title="${escapeHtml(ev.lead + " — " + ev.title)}"></button>`
+    ).join("");
+    dotsEl.querySelectorAll(".step-dot").forEach((d) => {
+      d.addEventListener("click", () => {
+        stopAtlasPlay();
+        selectChapter(Number(d.dataset.ch), true);
+      });
+    });
+
+    // Chapters list
+    const listEl = document.getElementById("atlasChaptersList");
+    listEl.innerHTML = TIMELINE_EVENTS.map((ev, i) => `
+      <button class="chapter-item ${i === state.activeChapterIdx ? "active" : ""}" data-ch="${i}">
+        <div class="chapter-lead">${escapeHtml(ev.lead)}</div>
+        <div class="chapter-title">${escapeHtml(ev.title)}</div>
+        <div class="chapter-detail">${escapeHtml(ev.detail)}</div>
+      </button>
+    `).join("");
+    listEl.querySelectorAll(".chapter-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopAtlasPlay();
+        selectChapter(Number(btn.dataset.ch), true);
+      });
+    });
+  }
+
+  function toggleAtlasPlay() {
+    const btn = document.getElementById("atlasPlayBtn");
+    if (state.atlasTimer) {
+      stopAtlasPlay();
+      return;
+    }
+    btn.innerHTML = `<svg viewBox="0 0 14 14" fill="currentColor"><rect x="3" y="2.5" width="3" height="9" rx="1"/><rect x="8" y="2.5" width="3" height="9" rx="1"/></svg><span>Pause</span>`;
+    let idx = state.activeChapterIdx;
+    selectChapter(idx, true);
+    state.atlasTimer = setInterval(() => {
+      idx = (idx + 1) % TIMELINE_EVENTS.length;
+      selectChapter(idx, true);
+    }, 3200);
+  }
+
+  function stopAtlasPlay() {
+    if (state.atlasTimer) {
+      clearInterval(state.atlasTimer);
+      state.atlasTimer = null;
+      const btn = document.getElementById("atlasPlayBtn");
+      if (btn) btn.innerHTML = `<svg viewBox="0 0 14 14" fill="currentColor"><path d="M3.5 2.4 11.5 7 3.5 11.6V2.4Z"/></svg><span>Play Journey</span>`;
+    }
+  }
+
+  // ==================== VIEW 5: EDITORIAL CHRONICLE & RESEARCH VAULT ====================
+  function inlineLink(id, label, maternal = false) {
+    return `<button class="inline-person-link ${maternal ? "maternal" : ""}" data-person="${id}">${escapeHtml(label)}</button>`;
+  }
+
+  function renderChronicle() {
+    // Stories
+    const storiesEl = document.getElementById("storiesGrid");
+    storiesEl.innerHTML = `
+      <article class="story-card">
+        <span class="eyebrow">Paternal Line &middot; 9 Generations &middot; 1754–2026</span>
+        <h3>Story of the Penning &amp; Gieser Line</h3>
+        <p>The deepest verified root in the entire tree runs through your paternal great-great-grandmother, ${inlineLink("augusta-weber", "Auguste Wilhelmine Friederike Weber")}. Evangelical church-book indexes for Kreis Greifenberg in Prussian Pomerania (now northwestern Poland) trace her father’s family back four more generations in the village of Zirkwitz: from ${inlineLink("carl-weber", "Carl Gottlieb Ferdinand Weber")} (a day laborer in Tressin, Parpart, and Zirkwitz) to ${inlineLink("martin-weber", "Martin Wilhelm Weber")}, ${inlineLink("christian-weber", "Christian Friedrich Weber")} (a village cottager, or <em>Kossäth</em>), and ${inlineLink("joachim-weber", "Joachim Weber")} and ${inlineLink("maria-ziemer", "Maria Ziemer")}, born in 1754. After raising eleven children in Pomerania, Carl and ${inlineLink("bertha-jahnke", "Bertha (Jahnke) Weber")} brought their family to southern Minnesota, where Augusta married ${inlineLink("peter-penning", "Peter Stanley Penning")} in Freeborn County in 1897.</p>
+        <p>One generation later, their son ${inlineLink("erhart-penning", "Erhart Emil Penning")} married ${inlineLink("hazel-hansen", "Hazel Margaret Hansen")} in Myrtle, Minnesota, on Christmas Eve 1929—uniting the Pomeranian-German line with a Danish-American line from Tybjerg, Denmark (${inlineLink("jorgen-hansen", "Jørgen Hansen")}) and Riceland Township, Minnesota (${inlineLink("anna-andersen", "Anna Andersen")}). Erhart and Hazel farmed back and forth across the Minnesota–Iowa border near London, Northwood, Otranto, and Lyle. Their oldest son, ${inlineLink("elroy-penning", "Elroy “Rocky” Penning")} (1930–2009), married Austin native ${inlineLink("lois-gieser", "Lois Jean Gieser")} (1932–2024) in 1954. Lois’s mother, ${inlineLink("emma-flatten", "Emma Andrena Flatten")} (1891–1969), had lived an earlier chapter in northern Minnesota’s Hubbard County with first husband Anton Mythen before marrying ${inlineLink("arthur-gieser", "Arthur Gieser")} in Austin—which is why Lois grew up with older half-brother Elmer “Bud” Mytten and sister Evelyn Madison.</p>
+      </article>
+      <article class="story-card">
+        <span class="eyebrow" style="color:var(--branch-eichmann);">Maternal Line &middot; 5 Generations &middot; 1852–2026</span>
+        <h3>Story of the Eichmann &amp; Grapes Line</h3>
+        <p>Your maternal grandfather’s line begins in the records in Gerzlow, Kreis Soldin, in the Neumark region of Brandenburg, Prussia (now Jarosławsko, Poland), where ${inlineLink("ludwig-eichman", "Ludwig John Eichman", true)} was born in 1852 and married ${inlineLink("ernestine-schultz", "Ernestine Wilhelmina “Minnie” Schultz", true)} in 1879. They immigrated through Baltimore in 1883 and staked a homestead on the South Dakota plains near Unityville and Salem. When Ludwig and Minnie later retired to Santa Rosa, California, their South Dakota-born son ${inlineLink("edward-eichmann", "Edward William Eichmann", true)} (1888–1974) took over the homestead. Edward and his wife ${inlineLink("frances-horning", "Frances Johana Horning", true)} (married in Canistota in 1911) raised ten children in Clarno Township—the youngest of whom was ${inlineLink("wilbert-eichmann", "Wilbert Franklin “Willie” Eichmann", true)}, born June 25, 1933.</p>
+        <p>Meanwhile, across the border in Delaware County, Iowa, ${inlineLink("chester-grapes", "Chester Burdette Grapes", true)} (1909–1952) and ${inlineLink("isadora-bramow", "Isadora Isabella Maria Bramow", true)} (1914–2009) welcomed daughter ${inlineLink("eleanor-grapes", "Eleanor Marie", true)} in the family home outside Manchester in 1936 and son Donald in 1941. The family later moved to Salem, South Dakota—bringing Eleanor into the same McCook County community where Willie grew up. Willie and Eleanor married in Salem on December 23, 1956, and spent 66 years together: Eleanor teaching 4th grade and leading church music, Willie serving as a military veteran and later a project manager with Laborers For Christ, traveling North America to build and remodel churches and schools.</p>
+      </article>
+    `;
+    storiesEl.querySelectorAll(".inline-person-link").forEach((btn) => {
+      btn.addEventListener("click", () => openDossier(btn.dataset.person));
+    });
+
+    // Conflicts
+    const conflictsEl = document.getElementById("conflictsGrid");
+    conflictsEl.innerHTML = CONFLICTS.map((c) => `
+      <div class="conflict-card">
+        <div class="conflict-head">
+          <h3>${escapeHtml(c.person)}</h3>
+          <span class="conflict-badge">Conflict</span>
+        </div>
+        <div class="conflict-box">
+          <strong>${escapeHtml(c.claimA.source)}</strong>
+          <p>${escapeHtml(c.claimA.detail)}</p>
+        </div>
+        <div class="conflict-box">
+          <strong>${escapeHtml(c.claimB.source)}</strong>
+          <p>${escapeHtml(c.claimB.detail)}</p>
+        </div>
+        <button class="mini-link-btn" data-person="${c.personId}">Inspect full dossier &rarr;</button>
+      </div>
+    `).join("");
+    conflictsEl.querySelectorAll("[data-person]").forEach((btn) => {
+      btn.addEventListener("click", () => openDossier(btn.dataset.person));
+    });
+
+    // Collateral relatives
+    const colEl = document.getElementById("collateralGrid");
+    colEl.innerHTML = COLLATERAL.map((g) => `
+      <div class="collateral-card">
+        <span class="eyebrow" style="color:${g.line === "maternal" ? "var(--branch-eichmann)" : "var(--branch-penning)"};">${g.line} line</span>
+        <h3>${escapeHtml(g.title)}</h3>
+        <div class="collateral-source">${escapeHtml(g.source)}</div>
+        <div class="collateral-chips">
+          ${g.items.map((it) => `<span class="collateral-chip">${escapeHtml(it)}</span>`).join("")}
+        </div>
+      </div>
+    `).join("");
+
+    // Top 3 Unlocks
+    document.getElementById("topUnlocksGrid").innerHTML = TOP_UNLOCKS.map((u) => `
+      <div class="unlock-card">
+        <span class="unlock-num">PRIORITY ${u.num}</span>
+        <h3>${escapeHtml(u.title)}</h3>
+        <p>${escapeHtml(u.detail)}</p>
+      </div>
+    `).join("");
+
+    renderDeadEnds();
+  }
+
+  function renderDeadEnds() {
+    const resolvedCount = DEAD_ENDS.filter((d) => state.resolvedLeads[d.id]).length;
+    const pct = Math.round((resolvedCount / DEAD_ENDS.length) * 100);
+    document.getElementById("frontierProgress").innerHTML = `
+      <span>${resolvedCount} / ${DEAD_ENDS.length} unlocked</span>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    `;
+
+    const grid = document.getElementById("deadEndsGrid");
+    grid.innerHTML = DEAD_ENDS.map((d) => {
+      const checked = !!state.resolvedLeads[d.id];
+      return `
+        <div class="deadend-card ${checked ? "resolved" : ""}">
+          <div class="deadend-top">
+            <label class="deadend-check-label">
+              <input type="checkbox" data-lead="${d.id}" ${checked ? "checked" : ""} />
+              <span class="deadend-surname" style="border-left:3px solid ${branchColor(d.branch)};">${escapeHtml(d.surname)}</span>
+            </label>
+            <button class="mini-link-btn" data-locate="${d.personId}">Locate in Tree &rarr;</button>
+          </div>
+          <h4>${escapeHtml(d.title)}</h4>
+          <p>${escapeHtml(d.detail)}</p>
+          <div class="deadend-footer">
+            <div class="record-tags">
+              ${d.recordsNeeded.map((r) => `<span class="record-tag">${escapeHtml(r)}</span>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        state.resolvedLeads[cb.dataset.lead] = cb.checked;
+        saveResolvedLeads();
+        renderDeadEnds();
+        renderTree();
+      });
+    });
+
+    grid.querySelectorAll("[data-locate]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = btn.dataset.locate;
+        switchView("tree");
+        state.pinnedTraceId = pid;
+        updateTreeVisualStates();
+        focusNodeInTree(pid, 0.94);
+        openDossier(pid, true);
+      });
+    });
+  }
+
+  // ==================== ANCESTOR DOSSIER DRAWER ====================
+  function openDossier(personId, scrollToFrontier = false) {
+    const p = PEOPLE_BY_ID.get(personId);
+    if (!p) return;
+    state.selectedId = personId;
+
+    const drawer = document.getElementById("dossierDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const body = document.getElementById("dossierBody");
+
+    document.getElementById("dossierAhn").textContent = `AHN #${p.ahn} · GEN ${GEN_ROMAN[p.gen]}`;
+
+    const chain = getLineageToRoot(personId).reverse(); // James → ... → Person
+    const father = p.fatherId ? PEOPLE_BY_ID.get(p.fatherId) : null;
+    const mother = p.motherId ? PEOPLE_BY_ID.get(p.motherId) : null;
+    const spouse = p.spouseId ? PEOPLE_BY_ID.get(p.spouseId) : null;
+    const child = p.childId ? PEOPLE_BY_ID.get(p.childId) : null;
+    const lead = p.brickWall ? DEAD_ENDS_BY_ID.get(p.brickWall) : null;
+    const col = branchColor(p.branch);
+    const branchLabel = (BRANCHES[p.branch] || BRANCHES.root).label;
+
+    const vitals = [];
+    if (p.parents) vitals.push(["Parents", p.parents]);
+    if (!p.living && p.birth) vitals.push(["Born", p.birth]);
+    if (!p.living && p.marriage) vitals.push(["Marriage", p.marriage]);
+    if (p.living && p.marriage) vitals.push(["Spouse", p.marriage]);
+    if (!p.living && p.death) vitals.push(["Died", p.death]);
+    if (!p.living && p.burial) vitals.push(["Burial", p.burial]);
+    if (!p.living && p.places) vitals.push(["Places lived", p.places]);
+    if (p.matchNote) vitals.push(["Record match", p.matchNote]);
+
+    const kinHtml = [];
+    if (father) kinHtml.push(`<button class="kin-chip" data-open="${father.id}"><span class="kin-role">Father</span><span>${escapeHtml(father.shortName)}</span></button>`);
+    if (mother) kinHtml.push(`<button class="kin-chip" data-open="${mother.id}"><span class="kin-role">Mother</span><span>${escapeHtml(mother.shortName)}</span></button>`);
+    if (spouse) kinHtml.push(`<button class="kin-chip" data-open="${spouse.id}"><span class="kin-role">Spouse</span><span>${escapeHtml(spouse.shortName)}</span></button>`);
+    if (child) kinHtml.push(`<button class="kin-chip" data-open="${child.id}"><span class="kin-role">Child</span><span>${escapeHtml(child.shortName)}</span></button>`);
+
+    body.innerHTML = `
+      <div class="dossier-hero">
+        <div class="dossier-badges">
+          <span class="status-badge ${p.confidence === "Confirmed" ? "confirmed" : "probable"}">● ${escapeHtml(p.confidence)}</span>
+          <span class="status-badge branch"><span class="branch-swatch" style="background:${col};"></span>${escapeHtml(branchLabel)}</span>
+          ${p.living ? `<span class="status-badge confirmed">Living · Privacy Protected</span>` : ""}
+        </div>
+        <h2 class="dossier-name">${escapeHtml(p.name)}</h2>
+        <div class="dossier-rel">${escapeHtml(p.relationship)}${p.years ? " &middot; " + escapeHtml(p.years) : ""}</div>
+      </div>
+
+      <div class="dossier-actions">
+        <button class="dossier-btn primary" id="traceInTreeBtn">✦ Trace Bloodline in Tree</button>
+        ${(p.placeIds && p.placeIds.length) ? `<button class="dossier-btn" id="showOnAtlasBtn">◎ View on Atlas</button>` : ""}
+      </div>
+
+      ${chain.length > 1 ? `
+        <div>
+          <h3 class="dossier-section-title">Direct Lineage Path (${chain.length - 1} steps from James)</h3>
+          <div class="lineage-trail">
+            ${chain.map((c, idx) => `
+              ${idx > 0 ? `<span class="trail-arrow">→</span>` : ""}
+              <button class="trail-chip ${c.id === p.id ? "current" : ""}" data-open="${c.id}">${escapeHtml(c.shortName)}</button>
+            `).join("")}
+          </div>
+        </div>
+      ` : ""}
+
+      ${p.bio ? `
+        <div>
+          <h3 class="dossier-section-title">Biographical Note</h3>
+          <p class="dossier-bio">${escapeHtml(p.bio)}</p>
+        </div>
+      ` : ""}
+
+      ${kinHtml.length ? `
+        <div>
+          <h3 class="dossier-section-title">Immediate Tree Connections</h3>
+          <div class="kin-chips">${kinHtml.join("")}</div>
+        </div>
+      ` : ""}
+
+      <div>
+        <h3 class="dossier-section-title">Archival Vitals &amp; Verification</h3>
+        <div class="vitals-list">
+          ${vitals.map(([k, v]) => `
+            <div class="vital-row">
+              <span class="vital-label">${escapeHtml(k)}</span>
+              <span class="vital-value">${escapeHtml(v)}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      ${p.conflict ? `
+        <div class="conflict-callout">
+          <strong>Documented Source Conflict</strong>
+          ${escapeHtml(p.conflict)}
+        </div>
+      ` : ""}
+
+      ${lead ? `
+        <div class="frontier-callout" id="dossierFrontierBlock">
+          <strong>Research Frontier · Next Unlock</strong>
+          ${escapeHtml(lead.detail)}
+        </div>
+      ` : ""}
+
+      <div>
+        <h3 class="dossier-section-title">Primary Sources (${p.sources.length})</h3>
+        <div class="sources-list">
+          ${p.sources.map((s) => `
+            <a class="source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">
+              <span>${escapeHtml(s.label)}</span>
+              <span class="source-ext">↗</span>
+            </a>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    body.querySelectorAll("[data-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextId = btn.dataset.open;
+        openDossier(nextId);
+        if (state.view === "tree") focusNodeInTree(nextId, state.cam.scale);
+      });
+    });
+
+    const traceBtn = document.getElementById("traceInTreeBtn");
+    if (traceBtn) {
+      traceBtn.addEventListener("click", () => {
+        state.pinnedTraceId = p.id;
+        switchView("tree");
+        updateTreeVisualStates();
+        focusNodeInTree(p.id, 0.9);
+      });
+    }
+
+    const atlasBtn = document.getElementById("showOnAtlasBtn");
+    if (atlasBtn && p.placeIds && p.placeIds.length) {
+      atlasBtn.addEventListener("click", () => {
+        closeDossier();
+        state.selectedPlaceId = p.placeIds[0];
+        if (["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow"].includes(state.selectedPlaceId)) {
+          state.atlasRegion = "europe";
+        } else {
+          state.atlasRegion = "america";
+        }
+        document.querySelectorAll("#atlasRegionGroup .pill-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.region === state.atlasRegion);
+        });
+        switchView("atlas");
+      });
+    }
+
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    backdrop.hidden = false;
+    updateTreeVisualStates();
+
+    if (scrollToFrontier) {
+      const fb = document.getElementById("dossierFrontierBlock");
+      if (fb) setTimeout(() => fb.scrollIntoView({ behavior: "smooth", block: "center" }), 180);
+    } else {
+      body.scrollTop = 0;
+    }
+  }
+
+  function closeDossier() {
+    state.selectedId = null;
+    document.getElementById("dossierDrawer").classList.remove("open");
+    document.getElementById("dossierDrawer").setAttribute("aria-hidden", "true");
+    document.getElementById("drawerBackdrop").hidden = true;
+    updateTreeVisualStates();
+  }
+
+  function stepDossier(delta) {
+    if (!state.selectedId) return;
+    const idx = PEOPLE.findIndex((p) => p.id === state.selectedId);
+    if (idx < 0) return;
+    const next = PEOPLE[(idx + delta + PEOPLE.length) % PEOPLE.length];
+    openDossier(next.id);
+    if (state.view === "tree") focusNodeInTree(next.id, state.cam.scale);
+  }
+
+  // ==================== COMMAND PALETTE (⌘K) ====================
+  function openCmd() {
+    state.cmdOpen = true;
+    const overlay = document.getElementById("cmdOverlay");
+    const input = document.getElementById("cmdInput");
+    overlay.hidden = false;
+    input.value = "";
+    state.cmdIndex = 0;
+    renderCmdResults("");
+    setTimeout(() => input.focus(), 20);
+  }
+
+  function closeCmd() {
+    state.cmdOpen = false;
+    document.getElementById("cmdOverlay").hidden = true;
+  }
+
+  function renderCmdResults(query) {
+    const q = query.trim().toLowerCase();
+    const results = [];
+
+    // People matches
+    const peopleMatches = PEOPLE.filter((p) => {
+      if (!q) return p.gen <= 4 || p.id === "carl-weber" || p.id === "maria-ziemer" || p.id === "ludwig-eichman";
+      const hay = [p.name, p.shortName, p.relationship, p.subline, p.places || "", p.birth || "", p.death || "", p.burial || "", p.years || "", p.bio || "", p.conflict ? "conflict" : ""].join(" ").toLowerCase();
+      return hay.includes(q);
+    }).slice(0, 12);
+
+    for (const p of peopleMatches) {
+      results.push({
+        group: "Ancestors",
+        title: p.name,
+        sub: `${p.relationship} · ${p.subline}`,
+        meta: p.living ? "Living" : (p.years || `Gen ${p.gen}`),
+        color: branchColor(p.branch),
+        action: () => {
+          closeCmd();
+          openDossier(p.id);
+          if (state.view === "tree") {
+            state.pinnedTraceId = p.id;
+            updateTreeVisualStates();
+            focusNodeInTree(p.id, 0.94);
+          }
+        }
+      });
+    }
+
+    // Place matches
+    const placeMatches = MARKERS.filter((m) => {
+      if (!q) return false;
+      return (m.label + " " + m.detail + " " + m.category).toLowerCase().includes(q);
+    });
+
+    for (const m of placeMatches) {
+      results.push({
+        group: "Historic Places",
+        title: m.label,
+        sub: m.detail,
+        meta: "Atlas",
+        color: branchColor(categoryToBranch(m.category)),
+        action: () => {
+          closeCmd();
+          state.selectedPlaceId = m.id;
+          state.atlasRegion = ["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow"].includes(m.id) ? "europe" : "america";
+          switchView("atlas");
+        }
+      });
+    }
+
+    state.cmdItems = results;
+    state.cmdIndex = Math.min(state.cmdIndex, Math.max(0, results.length - 1));
+
+    const container = document.getElementById("cmdResults");
+    if (!results.length) {
+      container.innerHTML = `<div style="padding:28px; text-align:center; color:var(--text-tertiary);">No matching ancestors or places for “${escapeHtml(query)}”</div>`;
+      return;
+    }
+
+    let html = "";
+    let lastGroup = "";
+    results.forEach((item, idx) => {
+      if (item.group !== lastGroup) {
+        lastGroup = item.group;
+        html += `<div class="cmd-group-title">${escapeHtml(item.group)}</div>`;
+      }
+      html += `
+        <button class="cmd-item ${idx === state.cmdIndex ? "active" : ""}" data-idx="${idx}">
+          <div class="cmd-item-main">
+            <span class="branch-swatch" style="background:${item.color}"></span>
+            <div style="min-width:0;">
+              <div class="cmd-item-title">${escapeHtml(item.title)}</div>
+              <div class="cmd-item-sub">${escapeHtml(item.sub)}</div>
+            </div>
+          </div>
+          <span class="cmd-item-meta">${escapeHtml(item.meta)}</span>
+        </button>
+      `;
+    });
+
+    container.innerHTML = html;
+    container.querySelectorAll(".cmd-item").forEach((el) => {
+      el.addEventListener("click", () => {
+        const item = state.cmdItems[Number(el.dataset.idx)];
+        if (item) item.action();
+      });
+    });
+  }
+
+  // ==================== BUILD STATIC CHROME & BIND EVENTS ====================
+  function buildDockControls() {
+    // Generation Jump Pills (I..IX)
+    const genPills = document.getElementById("genJumpPills");
+    genPills.innerHTML = Array.from({ length: 9 }, (_, i) => {
+      const g = i + 1;
+      return `<button class="gen-pill" data-gen="${g}" title="Jump to Generation ${g} (${GEN_TITLES[g]})">${GEN_ROMAN[g]}</button>`;
+    }).join("");
+    genPills.querySelectorAll(".gen-pill").forEach((btn) => {
+      btn.addEventListener("click", () => focusGenerationInTree(Number(btn.dataset.gen)));
+    });
+
+    // Branch Legend Chips
+    const legendEl = document.getElementById("branchLegend");
+    const keys = ["penning-weber", "hansen-andersen", "gieser-flatten", "eichmann-horning", "grapes-bramow"];
+    legendEl.innerHTML = keys.map((k) => {
+      const b = BRANCHES[k];
+      return `
+        <button class="branch-chip" data-branch="${k}" title="Highlight ${escapeHtml(b.label)} (${escapeHtml(b.short)})">
+          <span class="branch-swatch" style="background:${branchColor(k)}"></span>
+          <span>${escapeHtml(b.label)}</span>
+        </button>
+      `;
+    }).join("");
+    legendEl.querySelectorAll(".branch-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.branch;
+        state.branchHighlight = state.branchHighlight === k ? null : k;
+        legendEl.querySelectorAll(".branch-chip").forEach((c) => c.classList.toggle("active", c.dataset.branch === state.branchHighlight));
+        updateTreeVisualStates();
+      });
+    });
+  }
+
+  function exportDatasetJson() {
+    const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "penning-eichmann-family-tree.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function initEvents() {
+    // View tabs
+    document.querySelectorAll(".view-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    // Brand Home reset
+    document.getElementById("brandHomeBtn").addEventListener("click", () => {
+      state.pinnedTraceId = null;
+      state.branchHighlight = null;
+      document.querySelectorAll(".branch-chip").forEach((c) => c.classList.remove("active"));
+      switchView("tree");
+      updateTreeVisualStates();
+      fitTreeToViewport(false);
+    });
+
+    // Theme Toggle
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+      buildDockControls();
+    });
+
+    // Export JSON
+    document.getElementById("exportBtn").addEventListener("click", exportDatasetJson);
+
+    // Tree filters
+    document.querySelectorAll("[data-line]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lineFilter = btn.dataset.line;
+        document.querySelectorAll("[data-line]").forEach((b) => b.classList.toggle("active", b.dataset.line === state.lineFilter));
+        updateTreeVisualStates();
+      });
+    });
+
+    document.querySelectorAll("[data-conf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.confFilter = btn.dataset.conf;
+        document.querySelectorAll("[data-conf]").forEach((b) => b.classList.toggle("active", b.dataset.conf === state.confFilter));
+        updateTreeVisualStates();
+      });
+    });
+
+    document.getElementById("toggleFrontiers").addEventListener("click", (e) => {
+      state.showFrontiers = !state.showFrontiers;
+      e.currentTarget.classList.toggle("active", state.showFrontiers);
+      renderTree();
+    });
+
+    document.getElementById("toggleOrientation").addEventListener("click", (e) => {
+      state.orientation = state.orientation === "horizontal" ? "vertical" : "horizontal";
+      document.getElementById("orientationLabel").textContent = state.orientation === "horizontal" ? "Horizontal" : "Vertical";
+      e.currentTarget.classList.toggle("active", state.orientation === "vertical");
+      renderTree();
+      fitTreeToViewport(false);
+    });
+
+    document.getElementById("bloodlineClear").addEventListener("click", () => {
+      state.pinnedTraceId = null;
+      updateTreeVisualStates();
+    });
+
+    // Zoom buttons
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      const vp = document.getElementById("treeViewport");
+      const newS = Math.min(1.85, state.cam.scale * 1.2);
+      const r = newS / state.cam.scale;
+      animateCamera(vp.clientWidth / 2 - (vp.clientWidth / 2 - state.cam.x) * r, vp.clientHeight / 2 - (vp.clientHeight / 2 - state.cam.y) * r, newS, 220);
+    });
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      const vp = document.getElementById("treeViewport");
+      const newS = Math.max(0.28, state.cam.scale / 1.2);
+      const r = newS / state.cam.scale;
+      animateCamera(vp.clientWidth / 2 - (vp.clientWidth / 2 - state.cam.x) * r, vp.clientHeight / 2 - (vp.clientHeight / 2 - state.cam.y) * r, newS, 220);
+    });
+    document.getElementById("fitTreeBtn").addEventListener("click", () => fitTreeToViewport(false));
+    document.getElementById("centerRootBtn").addEventListener("click", () => focusNodeInTree("james-penning", 0.96));
+
+    // Fan chart controls
+    document.querySelectorAll("[data-fan-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.fanMode = btn.dataset.fanMode;
+        document.querySelectorAll("[data-fan-mode]").forEach((b) => b.classList.toggle("active", b.dataset.fanMode === state.fanMode));
+        renderFanChart();
+      });
+    });
+    document.getElementById("fanShowFrontiers").addEventListener("click", (e) => {
+      state.fanShowFrontiers = !state.fanShowFrontiers;
+      e.currentTarget.classList.toggle("active", state.fanShowFrontiers);
+      renderFanChart();
+    });
+
+    // Timeline controls
+    document.querySelectorAll("[data-tsort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.timelineSort = btn.dataset.tsort;
+        document.querySelectorAll("[data-tsort]").forEach((b) => b.classList.toggle("active", b.dataset.tsort === state.timelineSort));
+        renderTimeline();
+      });
+    });
+    document.getElementById("yearScrubber").addEventListener("input", (e) => {
+      stopTimelinePlay();
+      setScrubYear(Number(e.target.value));
+    });
+    document.getElementById("timelinePlayBtn").addEventListener("click", toggleTimelinePlay);
+
+    // Atlas controls
+    document.querySelectorAll("#atlasRegionGroup .pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopAtlasPlay();
+        state.atlasRegion = btn.dataset.region;
+        document.querySelectorAll("#atlasRegionGroup .pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.region === state.atlasRegion));
+        renderAtlas();
+      });
+    });
+    document.getElementById("atlasPlayBtn").addEventListener("click", toggleAtlasPlay);
+
+    // Dossier controls
+    document.getElementById("dossierCloseBtn").addEventListener("click", closeDossier);
+    document.getElementById("drawerBackdrop").addEventListener("click", closeDossier);
+    document.getElementById("dossierPrevBtn").addEventListener("click", () => stepDossier(-1));
+    document.getElementById("dossierNextBtn").addEventListener("click", () => stepDossier(1));
+
+    // Command palette
+    document.getElementById("cmdTrigger").addEventListener("click", openCmd);
+    document.getElementById("cmdOverlay").addEventListener("click", (e) => {
+      if (e.target.id === "cmdOverlay") closeCmd();
+    });
+    document.getElementById("cmdInput").addEventListener("input", (e) => {
+      state.cmdIndex = 0;
+      renderCmdResults(e.target.value);
+    });
+
+    // Global Keyboard Shortcuts
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        state.cmdOpen ? closeCmd() : openCmd();
+        return;
+      }
+
+      if (state.cmdOpen) {
+        if (e.key === "Escape") { closeCmd(); return; }
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          state.cmdIndex = Math.min(state.cmdItems.length - 1, state.cmdIndex + 1);
+          renderCmdResults(document.getElementById("cmdInput").value);
+          return;
+        }
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          state.cmdIndex = Math.max(0, state.cmdIndex - 1);
+          renderCmdResults(document.getElementById("cmdInput").value);
+          return;
+        }
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const item = state.cmdItems[state.cmdIndex];
+          if (item) item.action();
+          return;
+        }
+        return;
+      }
+
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "Escape") {
+        if (state.selectedId) closeDossier();
+        else if (state.pinnedTraceId) { state.pinnedTraceId = null; updateTreeVisualStates(); }
+      } else if (e.key === "/") {
+        e.preventDefault();
+        openCmd();
+      } else if (e.key === "ArrowLeft" && state.selectedId) {
+        stepDossier(-1);
+      } else if (e.key === "ArrowRight" && state.selectedId) {
+        stepDossier(1);
+      } else if (e.key === "1") switchView("tree");
+      else if (e.key === "2") switchView("fan");
+      else if (e.key === "3") switchView("timeline");
+      else if (e.key === "4") switchView("atlas");
+      else if (e.key === "5") switchView("chronicle");
+      else if (state.view === "tree" && e.key === "0") fitTreeToViewport(false);
+    });
+
+    window.addEventListener("resize", () => {
+      if (state.view === "tree") updateMinimap();
+    });
+  }
+
+  // ==================== BOOTSTRAP ====================
+  function boot() {
+    const params = new URLSearchParams(window.location.search);
+    const urlTheme = params.get("theme");
+    if (urlTheme === "light" || urlTheme === "dark") {
+      state.theme = urlTheme;
+    }
+    const urlView = params.get("view") || window.location.hash.replace("#", "");
+    const urlPerson = params.get("person");
+    const urlRegion = params.get("region");
+    if (urlRegion && ATLAS_REGIONS[urlRegion]) {
+      state.atlasRegion = urlRegion;
+      document.querySelectorAll("#atlasRegionGroup .pill-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.region === state.atlasRegion);
+      });
+    }
+
+    document.documentElement.setAttribute("data-theme", state.theme);
+    buildDockControls();
+    initTreeInteraction();
+    initEvents();
+    renderTree();
+
+    requestAnimationFrame(() => {
+      // Crisp, readable hero framing showing James through Generations IV–V cleanly with minimap overview
+      const vp = document.getElementById("treeViewport");
+      const vw = vp.clientWidth || window.innerWidth;
+      const vh = vp.clientHeight || window.innerHeight - 60;
+      const rootNode = state.layout.nodes.get("james-penning");
+      if (rootNode && vw >= 900) {
+        const s = 0.64;
+        state.cam = {
+          x: 48 - rootNode.x * s,
+          y: vh / 2 - (rootNode.y + rootNode.h / 2) * s + 18,
+          scale: s
+        };
+        applyCameraTransform();
+      } else {
+        fitTreeToViewport(true);
+      }
+
+      if (["tree", "fan", "timeline", "atlas", "chronicle"].includes(urlView)) {
+        switchView(urlView);
+      }
+      if (urlPerson && PEOPLE_BY_ID.has(urlPerson)) {
+        state.pinnedTraceId = urlPerson;
+        updateTreeVisualStates();
+        openDossier(urlPerson);
+      }
+    });
+  }
+
+  boot();
+})();

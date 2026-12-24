@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penning &amp; Eichmann — Interactive Family Lineage Atlas (1754–2026)</title>
+  <meta name="description" content="Nine generations, 35 verified direct-line ancestors, and 272 years of documented history across Prussian Pomerania, Brandenburg, Denmark, and the American Midwest." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient grain & atmosphere -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Top Floating Navigation Shell -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button class="brand-btn" id="brandHomeBtn" title="Reset view &amp; center on James Penning">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+            <path d="M14 21V11.5M14 11.5C14 8.5 11.2 7 8.5 7M14 11.5C14 8.5 16.8 7 19.5 7M14 15.5C14 13.5 11.6 12.4 9.5 12.4M14 15.5C14 13.5 16.4 12.4 18.5 12.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="14" cy="21" r="2" fill="currentColor"/>
+            <circle cx="8.5" cy="7" r="1.5" fill="var(--branch-penning)"/>
+            <circle cx="19.5" cy="7" r="1.5" fill="var(--branch-eichmann)"/>
+            <circle cx="9.5" cy="12.4" r="1.35" fill="var(--branch-hansen)"/>
+            <circle cx="18.5" cy="12.4" r="1.35" fill="var(--branch-grapes)"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">Penning &amp; Eichmann</span>
+          <span class="brand-meta">1754–2026 &middot; 9 GEN &middot; 35 ANCESTORS</span>
+        </span>
+      </button>
+    </div>
+
+    <nav class="view-switcher" role="tablist" aria-label="Visualization modes">
+      <button class="view-tab active" role="tab" aria-selected="true" data-view="tree">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="9" r="2"/><circle cx="14" cy="4.5" r="2"/><circle cx="14" cy="13.5" r="2"/><path d="M6 9h2.5c1.5 0 1.5-4.5 3.5-4.5M8.5 9c1.5 0 1.5 4.5 3.5 4.5"/></svg>
+        <span>Pedigree</span>
+      </button>
+      <button class="view-tab" role="tab" aria-selected="false" data-view="fan">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 13.5a6.5 6.5 0 0 1 13 0"/><path d="M5.2 13.5a3.8 3.8 0 0 1 7.6 0"/><path d="M9 13.5V7M9 13.5 4.4 8.9M9 13.5l4.6-4.6"/></svg>
+        <span>Fan Chart</span>
+      </button>
+      <button class="view-tab" role="tab" aria-selected="false" data-view="timeline">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h6M6 9h8M4 13h7M11 2.5v13"/></svg>
+        <span>Living History</span>
+      </button>
+      <button class="view-tab" role="tab" aria-selected="false" data-view="atlas">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.75"/><path d="M2.6 9h12.8M9 2.25c1.9 1.9 2.9 4.2 2.9 6.75s-1 4.85-2.9 6.75c-1.9-1.9-2.9-4.2-2.9-6.75S7.1 4.15 9 2.25Z"/></svg>
+        <span>Migration Atlas</span>
+      </button>
+      <button class="view-tab" role="tab" aria-selected="false" data-view="chronicle">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5h7.5A2.5 2.5 0 0 1 14 6v8.5H6a2 2 0 0 0-2 2V3.5Z"/><path d="M4 14.5a2 2 0 0 1 2-2h8"/><path d="M7 6.5h4M7 9.5h4"/></svg>
+        <span>Chronicle</span>
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="cmd-trigger" id="cmdTrigger" aria-label="Search family tree (Command K)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7.2" cy="7.2" r="4.6"/><path d="m13.5 13.5-3.1-3.1"/></svg>
+        <span class="cmd-placeholder">Search ancestors, towns…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="exportBtn" title="Download verified JSON dataset" aria-label="Download JSON dataset">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v8.5m0 0L5.8 8.3M9 11.5l3.2-3.2M3.5 14.25h11"/></svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" title="Switch color theme" aria-label="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 2v1.6M9 14.4V16M2 9h1.6M14.4 9H16M4.05 4.05l1.13 1.13M12.82 12.82l1.13 1.13M4.05 13.95l1.13-1.13M12.82 5.18l1.13-1.13"/></svg>
+        <svg class="icon-moon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 10.7A6.1 6.1 0 0 1 7.3 3.2a6.1 6.1 0 1 0 7.5 7.5Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace Stage -->
+  <main class="stage" id="stage">
+
+    <!-- ==================== VIEW 1: SPATIAL PEDIGREE TREE ==================== -->
+    <section class="view-pane active" id="view-tree" aria-label="Interactive Pedigree Tree">
+      <!-- Floating Filter Toolbar -->
+      <div class="floating-panel tree-filters">
+        <div class="pill-group" role="group" aria-label="Lineage filter">
+          <button class="pill-btn active" data-line="all">All <span class="pill-count">35</span></button>
+          <button class="pill-btn" data-line="paternal">Penning &amp; Gieser <span class="pill-count">24</span></button>
+          <button class="pill-btn" data-line="maternal">Eichmann &amp; Grapes <span class="pill-count">10</span></button>
+        </div>
+        <div class="toolbar-divider"></div>
+        <div class="pill-group" role="group" aria-label="Confidence filter">
+          <button class="pill-btn active" data-conf="all">Any</button>
+          <button class="pill-btn" data-conf="Confirmed"><span class="dot-confirmed"></span>Confirmed</button>
+          <button class="pill-btn" data-conf="Probable"><span class="dot-probable"></span>Probable</button>
+        </div>
+        <div class="toolbar-divider"></div>
+        <button class="toggle-chip active" id="toggleFrontiers" title="Show uncharted brick-wall research leads">
+          <span class="chip-indicator"></span>
+          <span>Research Frontiers</span>
+        </button>
+        <button class="toggle-chip" id="toggleOrientation" title="Switch between Horizontal and Vertical Pedigree">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10"/></svg>
+          <span id="orientationLabel">Horizontal</span>
+        </button>
+      </div>
+
+      <!-- Hover Bloodline Status Toast -->
+      <div class="bloodline-banner" id="bloodlineBanner" hidden>
+        <span class="bloodline-pulse"></span>
+        <span class="bloodline-text" id="bloodlineText"></span>
+        <button class="bloodline-clear" id="bloodlineClear" title="Clear pinned trace">Clear</button>
+      </div>
+
+      <!-- Interactive SVG/DOM Spatial Canvas -->
+      <div class="tree-viewport" id="treeViewport" tabindex="0" aria-label="Drag to pan, scroll to zoom, click any ancestor card to inspect">
+        <div class="tree-world" id="treeWorld">
+          <svg class="tree-svg" id="treeSvg"></svg>
+          <div class="tree-gen-headers" id="treeGenHeaders"></div>
+          <div class="tree-nodes" id="treeNodes"></div>
+        </div>
+      </div>
+
+      <!-- Floating Bottom Dock -->
+      <div class="bottom-dock">
+        <div class="dock-card gen-jump" aria-label="Jump to generation">
+          <span class="dock-label">GEN</span>
+          <div class="gen-pills" id="genJumpPills"></div>
+        </div>
+
+        <div class="dock-card branch-legend" id="branchLegend" aria-label="Highlight family branch"></div>
+
+        <div class="dock-card zoom-controls">
+          <button class="dock-icon" id="zoomOutBtn" title="Zoom out (-)" aria-label="Zoom out">−</button>
+          <span class="zoom-readout" id="zoomReadout">100%</span>
+          <button class="dock-icon" id="zoomInBtn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+          <div class="dock-sep"></div>
+          <button class="dock-text-btn" id="fitTreeBtn" title="Fit entire tree (0)">Fit</button>
+          <button class="dock-text-btn" id="centerRootBtn" title="Center on James Penning">James</button>
+        </div>
+      </div>
+
+      <!-- Interactive Minimap -->
+      <div class="minimap" id="minimap" aria-hidden="true">
+        <canvas id="minimapCanvas" width="184" height="110"></canvas>
+        <div class="minimap-viewport" id="minimapViewport"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: RADIAL FAN CHART ==================== -->
+    <section class="view-pane" id="view-fan" aria-label="Radial Pedigree Fan Chart">
+      <div class="fan-header-bar">
+        <div class="fan-title-block">
+          <span class="eyebrow">9-Generation Radial Pedigree</span>
+          <h2>Ancestral Canopy</h2>
+          <p class="subtitle">Radiating outward from James Penning at the core to Prussian Pomerania (1754). Dashed arcs mark uncharted public-record frontiers.</p>
+        </div>
+        <div class="fan-controls">
+          <div class="pill-group" role="group" aria-label="Fan chart scaling mode">
+            <button class="pill-btn active" data-fan-mode="adaptive">Adaptive Fit</button>
+            <button class="pill-btn" data-fan-mode="ahnentafel">True Binary Scale</button>
+          </div>
+          <button class="toggle-chip active" id="fanShowFrontiers">
+            <span class="chip-indicator"></span>
+            <span>Frontier Caps</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="fan-stage">
+        <div class="fan-svg-wrap" id="fanSvgWrap"></div>
+        <aside class="fan-hud" id="fanHud">
+          <div class="fan-hud-empty" id="fanHudEmpty">
+            <span class="hud-kicker">Interactive Fan Chart</span>
+            <h3>Hover any wedge to illuminate a bloodline</h3>
+            <p>Each concentric ring represents one generation back in time. Click any ancestor to open their full archival dossier, or click a dashed frontier cap to inspect the missing records.</p>
+            <div class="fan-stats-mini">
+              <div><strong>9</strong><span>Generations</span></div>
+              <div><strong>30 / 35</strong><span>Confirmed</span></div>
+              <div><strong>272 yrs</strong><span>1754–2026</span></div>
+            </div>
+          </div>
+          <div class="fan-hud-active" id="fanHudActive" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: LIVING HISTORY TIMELINE ==================== -->
+    <section class="view-pane" id="view-timeline" aria-label="Living History Lifespan Timeline">
+      <div class="timeline-shell">
+        <div class="timeline-top">
+          <div>
+            <span class="eyebrow">272 Years of Overlapping Lives · 1754–2026</span>
+            <h2>Living History Swimlanes</h2>
+          </div>
+          <div class="timeline-controls-bar">
+            <div class="pill-group" id="timelineSortGroup">
+              <button class="pill-btn active" data-tsort="birth">Chronological</button>
+              <button class="pill-btn" data-tsort="gen">By Generation</button>
+              <button class="pill-btn" data-tsort="branch">By Branch</button>
+            </div>
+            <button class="action-pill" id="timelinePlayBtn">
+              <svg viewBox="0 0 14 14" fill="currentColor"><path d="M3.5 2.4 11.5 7 3.5 11.6V2.4Z"/></svg>
+              <span>Play Centuries</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live "Who Was Alive?" Scrubber Banner -->
+        <div class="year-spotlight">
+          <div class="year-spotlight-left">
+            <div class="year-big" id="spotlightYear">1936</div>
+            <div class="year-summary">
+              <div class="year-alive-count" id="spotlightCount">12 direct ancestors alive</div>
+              <div class="year-context" id="spotlightContext">Eleanor Marie Grapes is born outside Manchester, Iowa.</div>
+            </div>
+          </div>
+          <div class="year-slider-wrap">
+            <input type="range" id="yearScrubber" min="1754" max="2025" value="1936" step="1" aria-label="Scrub year from 1754 to 2025" />
+            <div class="milestone-chips" id="milestoneChips"></div>
+          </div>
+        </div>
+
+        <!-- Swimlane Chart -->
+        <div class="swimlane-card">
+          <div class="swimlane-scroll" id="swimlaneContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: TRANSATLANTIC MIGRATION ATLAS ==================== -->
+    <section class="view-pane" id="view-atlas" aria-label="Transatlantic Migration Atlas">
+      <div class="atlas-layout">
+        <div class="atlas-map-panel">
+          <!-- Map Floating Controls -->
+          <div class="atlas-top-controls">
+            <div class="pill-group" id="atlasRegionGroup">
+              <button class="pill-btn active" data-region="transatlantic">Transatlantic</button>
+              <button class="pill-btn" data-region="europe">Prussia &amp; Denmark</button>
+              <button class="pill-btn" data-region="america">Midwest &amp; West</button>
+            </div>
+            <button class="action-pill" id="atlasPlayBtn">
+              <svg viewBox="0 0 14 14" fill="currentColor"><path d="M3.5 2.4 11.5 7 3.5 11.6V2.4Z"/></svg>
+              <span>Play Journey</span>
+            </button>
+          </div>
+
+          <div class="atlas-svg-container" id="atlasSvgContainer"></div>
+
+          <!-- Atlas Story Playback Bar -->
+          <div class="atlas-story-bar">
+            <div class="atlas-step-meta">
+              <span class="atlas-step-era" id="atlasStepEra">1754–1882</span>
+              <span class="atlas-step-title" id="atlasStepTitle">Kreis Greifenberg, Pomerania (now Poland)</span>
+            </div>
+            <div class="atlas-step-dots" id="atlasStepDots"></div>
+          </div>
+        </div>
+
+        <!-- Synchronized Place & Migration Sidebar -->
+        <aside class="atlas-sidebar">
+          <div class="atlas-place-card" id="atlasPlaceCard"></div>
+          <div class="atlas-chapters-header">
+            <span class="eyebrow">Documented Movements</span>
+            <span class="chapter-count">11 Chapters</span>
+          </div>
+          <div class="atlas-chapters-list" id="atlasChaptersList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: EDITORIAL CHRONICLE & RESEARCH VAULT ==================== -->
+    <section class="view-pane" id="view-chronicle" aria-label="Editorial Chronicle and Research Vault">
+      <div class="chronicle-container">
+        <header class="chronicle-hero">
+          <span class="eyebrow">Verified Archival Dossier &middot; Built Strictly From Public Records</span>
+          <h1>From Prussian Pomerania to the American Heartland</h1>
+          <p class="chronicle-lead">Built from obituaries, Find a Grave memorials, the 1940 U.S. Federal Census, FamilySearch public profiles, and German church-book indexes (GEDBAS), this archive traces James Penning’s paternal line nine generations back to 1754 and his maternal line five generations back to 1852. Living relatives show names and relationships only.</p>
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <span class="metric-num">9</span>
+              <span class="metric-label">Generations</span>
+              <span class="metric-sub">Paternal: 9 &middot; Maternal: 5</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-num">35</span>
+              <span class="metric-label">Direct-Line People</span>
+              <span class="metric-sub">30 confirmed &middot; 5 probable</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-num">1775</span>
+              <span class="metric-label">Earliest Confirmed</span>
+              <span class="metric-sub">Christian F. Weber</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-num">1754</span>
+              <span class="metric-label">Earliest Probable</span>
+              <span class="metric-sub">Maria Ziemer Weber</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Narrative Essays -->
+        <section class="chronicle-section">
+          <div class="section-head">
+            <span class="eyebrow">Lineage Narratives</span>
+            <h2>Two Families, Three Old-World Homelands</h2>
+            <p class="section-hint">Click any highlighted ancestor in the story to inspect their full dossier.</p>
+          </div>
+          <div class="stories-grid" id="storiesGrid"></div>
+        </section>
+
+        <!-- Source Conflicts -->
+        <section class="chronicle-section">
+          <div class="section-head">
+            <span class="eyebrow">Archival Integrity</span>
+            <h2>Documented Source Conflicts</h2>
+            <p class="section-hint">Where church books, gravestones, and federal censuses disagree—preserved transparently.</p>
+          </div>
+          <div class="conflicts-grid" id="conflictsGrid"></div>
+        </section>
+
+        <!-- Extended & Collateral Relatives -->
+        <section class="chronicle-section">
+          <div class="section-head">
+            <span class="eyebrow">Extended Kin</span>
+            <h2>Collateral Relatives in Public Obituaries</h2>
+            <p class="section-hint">Names and relationships only for living relatives; James’s children omitted for privacy.</p>
+          </div>
+          <div class="collateral-grid" id="collateralGrid"></div>
+        </section>
+
+        <!-- Research Frontier -->
+        <section class="chronicle-section" id="researchFrontierSection">
+          <div class="section-head-row">
+            <div>
+              <span class="eyebrow">Next Unlocks</span>
+              <h2>Research Frontier &amp; Brick Walls</h2>
+              <p class="section-hint">Eight lines stopped at a public-record paywall or login. Check off leads as you unlock them (saved locally in your browser).</p>
+            </div>
+            <div class="frontier-progress" id="frontierProgress"></div>
+          </div>
+
+          <div class="top-unlocks-grid" id="topUnlocksGrid"></div>
+          <div class="deadends-grid" id="deadEndsGrid"></div>
+        </section>
+
+        <footer class="chronicle-footer">
+          <span>Penning &amp; Eichmann Interactive Family Archive</span>
+          <span>Data verified from public records &middot; Originally compiled Dec 23, 2026</span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SLIDE-OVER ANCESTOR DOSSIER DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="dossier-drawer" id="dossierDrawer" aria-label="Ancestor Dossier" aria-hidden="true">
+    <div class="dossier-topbar">
+      <div class="dossier-nav-group">
+        <button class="icon-btn-sm" id="dossierPrevBtn" title="Previous ancestor (←)" aria-label="Previous ancestor">←</button>
+        <button class="icon-btn-sm" id="dossierNextBtn" title="Next ancestor (→)" aria-label="Next ancestor">→</button>
+        <span class="dossier-ahn" id="dossierAhn">AHN #1</span>
+      </div>
+      <button class="icon-btn-sm" id="dossierCloseBtn" title="Close dossier (Esc)" aria-label="Close dossier">✕</button>
+    </div>
+    <div class="dossier-body" id="dossierBody"></div>
+  </aside>
+
+  <!-- ==================== COMMAND PALETTE (⌘K) ==================== -->
+  <div class="cmd-overlay" id="cmdOverlay" hidden>
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Search family tree">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.2"/><path d="m15 15-3.4-3.4"/></svg>
+        <input type="text" id="cmdInput" placeholder="Search 35 ancestors, 12 places, surnames, years, conflicts…" autocomplete="off" spellcheck="false" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Open</span>
+        <span><kbd>1</kbd>–<kbd>5</kbd> Switch View</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (Classic script tags so index.html works seamlessly via file:// OR any static web host) -->
+  <script src="geo-data.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

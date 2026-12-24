@@ -1,0 +1,2026 @@
+// Complete Verified Penning & Eichmann Family Tree Dataset (1754–2026)
+window.FAMILY_DATA = {
+  people: [
+  {
+    "id": "james-penning",
+    "name": "James Penning",
+    "gen": 1,
+    "line": "root",
+    "subline": "Penning–Eichmann",
+    "relationship": "Subject (Living)",
+    "confidence": "Confirmed",
+    "living": true,
+    "parents": "Mark Penning & Catherine \"Cathy\" (Eichmann) Penning",
+    "matchNote": "Starting person; named as grandson in both Elroy \"Rocky\" Penning (2009) and Lois J. Penning (2024) obituaries.",
+    "sources": [
+      {
+        "label": "Lois J. Penning obituary (Austin Daily Herald, 2024)",
+        "url": "https://www.austindailyherald.com/obituaries/lois-j-penning-91-849437"
+      },
+      {
+        "label": "Elroy Penning obituary (Austin Daily Herald, 2009)",
+        "url": "https://www.austindailyherald.com/obituaries/elroy-penning-18255"
+      }
+    ],
+    "ahn": 1,
+    "branch": "root",
+    "shortName": "James Penning",
+    "fatherId": "mark-penning",
+    "motherId": "cathy-eichmann",
+    "placeIds": [],
+    "monogram": "JP"
+  },
+  {
+    "id": "mark-penning",
+    "name": "Mark Penning",
+    "gen": 2,
+    "line": "paternal",
+    "subline": "Penning",
+    "relationship": "Father (Living)",
+    "confidence": "Confirmed",
+    "living": true,
+    "parents": "Elroy Arlie \"Rocky\" Penning & Lois Jean (Gieser) Penning",
+    "marriage": "Married Catherine \"Cathy\" Eichmann",
+    "matchNote": "Named as son Mark (Cathy) Penning in both Rocky (2009) and Lois (2024) obituaries, and as husband of Catherine Penning in Eleanor Eichmann's 2025 obituary.",
+    "sources": [
+      {
+        "label": "Lois J. Penning obituary (2024)",
+        "url": "https://www.austindailyherald.com/obituaries/lois-j-penning-91-849437"
+      },
+      {
+        "label": "Eleanor Marie Eichmann obituary (Miller FH, 2025)",
+        "url": "https://www.millerfh.com/obituaries/eleanor-eichmann"
+      }
+    ],
+    "ahn": 2,
+    "branch": "penning-weber",
+    "shortName": "Mark Penning",
+    "spouseId": "cathy-eichmann",
+    "childId": "james-penning",
+    "fatherId": "elroy-penning",
+    "motherId": "lois-gieser",
+    "marriageYear": null,
+    "placeIds": [],
+    "monogram": "MP"
+  },
+  {
+    "id": "cathy-eichmann",
+    "name": "Catherine \"Cathy\" (Eichmann) Penning",
+    "gen": 2,
+    "line": "maternal",
+    "subline": "Eichmann",
+    "relationship": "Mother (Living)",
+    "confidence": "Confirmed",
+    "living": true,
+    "parents": "Wilbert Franklin \"Willie\" Eichmann & Eleanor Marie (Grapes) Eichmann",
+    "marriage": "Married Mark Penning",
+    "matchNote": "Confirmed maiden name Eichmann: named as surviving daughter \"Catherine Penning and husband, Mark\" in Eleanor Marie Eichmann's 2025 obituary.",
+    "sources": [
+      {
+        "label": "Eleanor Marie Eichmann obituary (Miller FH, 2025)",
+        "url": "https://www.millerfh.com/obituaries/eleanor-eichmann"
+      },
+      {
+        "label": "Lois J. Penning obituary (2024)",
+        "url": "https://www.austindailyherald.com/obituaries/lois-j-penning-91-849437"
+      }
+    ],
+    "ahn": 3,
+    "branch": "eichmann-horning",
+    "shortName": "Cathy Eichmann",
+    "spouseId": "mark-penning",
+    "childId": "james-penning",
+    "fatherId": "wilbert-eichmann",
+    "motherId": "eleanor-grapes",
+    "placeIds": [],
+    "monogram": "CE"
+  },
+  {
+    "id": "elroy-penning",
+    "name": "Elroy Arlie \"Rocky\" Penning",
+    "gen": 3,
+    "line": "paternal",
+    "subline": "Penning",
+    "relationship": "Paternal Grandfather",
+    "confidence": "Confirmed",
+    "years": "1930–2009",
+    "birth": "23 Sep 1930, farm in London Township, Freeborn County, MN",
+    "death": "5 May 2009, St. Marys Hospital (age 78)",
+    "burial": "Grandview Cemetery, Austin, Mower County, MN (military honors, American Legion Post #91)",
+    "marriage": "8 May 1954 to Lois Jean Gieser, Christ Episcopal Church, Austin, MN",
+    "places": "London Twp, MN; Northwood & Otranto, IA; Lyle & Austin, MN",
+    "parents": "Erhart Emil Penning & Hazel Margaret Hansen",
+    "bio": "Worked for the City of Austin and Austin Medical Center; sang in the Senior Choir at Our Savior's Lutheran Church and the Northwestern Singers; active in American Legion Post #91 and an area woodworkers club.",
+    "matchNote": "Nickname \"Rocky\" confirmed directly in his 2009 obituary (Elroy A. \"Rocky\" Penning) and Lois's 2024 obituary.",
+    "sources": [
+      {
+        "label": "Elroy Penning obituary (Austin Daily Herald, 2009)",
+        "url": "https://www.austindailyherald.com/obituaries/elroy-penning-18255"
+      },
+      {
+        "label": "FamilySearch profile LY4P-DDN",
+        "url": "https://ancestors.familysearch.org/en/LY4P-DDN/elroy-arlie-penning-1930-2009"
+      },
+      {
+        "label": "Brother Maynard \"Barney\" Penning obituary (2026)",
+        "url": "https://www.rowefuneralhomeandcrematory.com/obituaries/maynard-penning"
+      }
+    ],
+    "ahn": 4,
+    "branch": "penning-weber",
+    "shortName": "Elroy \"Rocky\" Penning",
+    "spouseId": "lois-gieser",
+    "childId": "mark-penning",
+    "fatherId": "erhart-penning",
+    "motherId": "hazel-hansen",
+    "birthYear": 1930,
+    "deathYear": 2009,
+    "marriageYear": 1954,
+    "placeIds": [
+      "myrtle",
+      "austin"
+    ],
+    "monogram": "EP"
+  },
+  {
+    "id": "lois-gieser",
+    "name": "Lois Jean (Gieser) Penning",
+    "gen": 3,
+    "line": "paternal",
+    "subline": "Gieser / Flatten",
+    "relationship": "Paternal Grandmother",
+    "confidence": "Confirmed",
+    "years": "1932–2024",
+    "birth": "20 Sep 1932, Austin, Mower County, MN",
+    "death": "1 May 2024, Highland Path Assisted Living, St. Paul, MN (age 91)",
+    "burial": "Grandview Cemetery, Austin, Mower County, MN",
+    "marriage": "8 May 1954 to Elroy Arlie \"Rocky\" Penning, Austin, MN",
+    "places": "Austin & St. Paul, MN",
+    "parents": "Arthur Gieser & Emma Andrena Flatten",
+    "bio": "Graduated Austin High School (1950); managed the candy counter at Kresge's Dime Store and worked at Hormel until 1955; homemaker, owned a cleaning business, active in Our Savior's Lutheran Church (WELCA, Sunday School), known for Scandinavian baking.",
+    "matchNote": "Maiden name Gieser and parents Arthur and Emma (Flatten) Gieser stated explicitly in her 2024 Austin Daily Herald obituary.",
+    "sources": [
+      {
+        "label": "Lois J. Penning obituary (Austin Daily Herald, 2024)",
+        "url": "https://www.austindailyherald.com/obituaries/lois-j-penning-91-849437"
+      },
+      {
+        "label": "Worlein Funeral Home / Echovita notice (2024)",
+        "url": "https://www.echovita.com/us/obituaries/mn/austin/lois-jean-penning-18002267"
+      }
+    ],
+    "ahn": 5,
+    "branch": "gieser-flatten",
+    "shortName": "Lois Gieser",
+    "spouseId": "elroy-penning",
+    "childId": "mark-penning",
+    "fatherId": "arthur-gieser",
+    "motherId": "emma-flatten",
+    "birthYear": 1932,
+    "deathYear": 2024,
+    "placeIds": [
+      "austin"
+    ],
+    "monogram": "LG"
+  },
+  {
+    "id": "wilbert-eichmann",
+    "name": "Wilbert Franklin \"Willie\" Eichmann",
+    "gen": 3,
+    "line": "maternal",
+    "subline": "Eichmann",
+    "relationship": "Maternal Grandfather",
+    "confidence": "Confirmed",
+    "years": "1933–2023",
+    "birth": "25 Jun 1933, South Dakota (Clarno Township area, Lake County, SD)",
+    "death": "6 Aug 2023 (age 90)",
+    "burial": "South Dakota Veterans Cemetery, Sioux Falls, Minnehaha County, SD (Section 3, Site 28)",
+    "marriage": "23 Dec 1956 to Eleanor Marie Grapes, Salem, McCook County, SD (66 years)",
+    "places": "Clarno Twp, Salem & Sioux Falls, SD",
+    "parents": "Edward William Eichmann & Frances Johana Horning",
+    "bio": "U.S. military veteran; in retirement served as a Project Manager for Laborers For Christ (LCMS), leading volunteers building and remodeling churches and schools across North America.",
+    "matchNote": "Full name Wilbert Franklin Eichmann (Willie) from Eleanor's 2025 obituary; exact birth/death dates from South Dakota Veterans Cemetery record; parents confirmed by the 1940 U.S. Census of Clarno, SD.",
+    "sources": [
+      {
+        "label": "Eleanor Marie Eichmann obituary (Miller FH, 2025)",
+        "url": "https://www.millerfh.com/obituaries/eleanor-eichmann"
+      },
+      {
+        "label": "1940 U.S. Census, Clarno, SD (Ed & Frances Eichman household)",
+        "url": "https://ldsgenealogy.com/SD/1940-Census-Clarno-SD.htm"
+      },
+      {
+        "label": "Find a Grave search: Wilbert Franklin Eichmann (1933–2023)",
+        "url": "https://www.findagrave.com/memorial/search?firstname=Wilbert&lastname=Eichmann"
+      },
+      {
+        "label": "LCMSNews feature on LFC Project Manager Willie Eichmann (2006)",
+        "url": "https://archive.wfn.org/2006/04/msg00071.html"
+      }
+    ],
+    "ahn": 6,
+    "branch": "eichmann-horning",
+    "shortName": "Wilbert \"Willie\" Eichmann",
+    "spouseId": "eleanor-grapes",
+    "childId": "cathy-eichmann",
+    "fatherId": "edward-eichmann",
+    "motherId": "frances-horning",
+    "birthYear": 1933,
+    "deathYear": 2023,
+    "marriageYear": 1956,
+    "placeIds": [
+      "salem-sf"
+    ],
+    "monogram": "WE"
+  },
+  {
+    "id": "eleanor-grapes",
+    "name": "Eleanor Marie (Grapes) Eichmann",
+    "gen": 3,
+    "line": "maternal",
+    "subline": "Grapes / Bramow",
+    "relationship": "Maternal Grandmother",
+    "confidence": "Confirmed",
+    "years": "1936–2025",
+    "birth": "19 Sep 1936, family home outside Manchester, Delaware County, IA",
+    "death": "9 Feb 2025, Sanford Hospice Cottage, Sioux Falls, SD (age 88)",
+    "burial": "Funeral at Faith Lutheran Church, Sioux Falls, SD (14 Feb 2025)",
+    "marriage": "23 Dec 1956 to Wilbert Franklin Eichmann, Salem, McCook County, SD",
+    "places": "Outside Manchester, IA; Salem & Sioux Falls, SD",
+    "parents": "Chester Burdette Grapes & Isadora Isabella Maria Bramow",
+    "bio": "Earned a BA in Elementary Education (music minor) and taught a full career, especially 4th grade; directed Lutheran church choir, substitute organist, Stephen Minister, and organized devotions and camp logistics alongside Willie in Laborers For Christ.",
+    "matchNote": "Maiden name Grapes and parents Chester & Isadora confirmed in her 2025 obituary and her brother Donald Grapes's 2020 obituary.",
+    "sources": [
+      {
+        "label": "Eleanor Marie Eichmann obituary (Miller FH, 2025)",
+        "url": "https://www.millerfh.com/obituaries/eleanor-eichmann"
+      },
+      {
+        "label": "Brother Donald Grapes obituary (The Mountain-Ear, 2020)",
+        "url": "https://www.themtnear.com/stories/in-memory-of-donald-grapes,7048"
+      }
+    ],
+    "ahn": 7,
+    "branch": "grapes-bramow",
+    "shortName": "Eleanor Grapes",
+    "spouseId": "wilbert-eichmann",
+    "childId": "cathy-eichmann",
+    "fatherId": "chester-grapes",
+    "motherId": "isadora-bramow",
+    "birthYear": 1936,
+    "deathYear": 2025,
+    "placeIds": [
+      "manchester",
+      "salem-sf"
+    ],
+    "monogram": "EG"
+  },
+  {
+    "id": "erhart-penning",
+    "name": "Erhart Emil Penning",
+    "gen": 4,
+    "line": "paternal",
+    "subline": "Penning",
+    "relationship": "Paternal Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "1904–2001",
+    "birth": "5 Apr 1904, London Township, Freeborn County, MN",
+    "death": "16 Jan 2001, Austin, Mower County, MN (age 96)",
+    "marriage": "24 Dec 1929 to Hazel Margaret Hansen, Myrtle, Freeborn County, MN",
+    "places": "London Twp, MN; Northwood & Otranto, IA (1940); Nevada Twp / Lyle & Austin, MN (1950–2001)",
+    "parents": "Peter Stanley Penning & Auguste Wilhelmine Friederike Weber",
+    "bio": "Farmed across the Minnesota–Iowa border near London, Northwood, Otranto, and Lyle; father of three sons: Elroy \"Rocky\" (1930–2009), Maynard \"Barney\" (1932–2026), and David Eugene (1937–dec.). Also spelled Erhardt in Barney's obituary.",
+    "matchNote": "Confirmed as Rocky's father in Rocky's 2009 obituary, Barney's 2026 obituary, and FamilySearch LY4P-DDT.",
+    "sources": [
+      {
+        "label": "FamilySearch profile LY4P-DDT",
+        "url": "https://ancestors.familysearch.org/en/LY4P-DDT/erhart-emil-penning-1904-2001"
+      },
+      {
+        "label": "Augusta Weber Penning memorial #57293998 (Find a Grave)",
+        "url": "https://www.findagrave.com/memorial/57293998/augusta-penning"
+      },
+      {
+        "label": "Elroy Penning obituary (2009)",
+        "url": "https://www.austindailyherald.com/obituaries/elroy-penning-18255"
+      }
+    ],
+    "ahn": 8,
+    "branch": "penning-weber",
+    "shortName": "Erhart Penning",
+    "spouseId": "hazel-hansen",
+    "childId": "elroy-penning",
+    "fatherId": "peter-penning",
+    "motherId": "augusta-weber",
+    "birthYear": 1904,
+    "deathYear": 2001,
+    "marriageYear": 1929,
+    "placeIds": [
+      "myrtle",
+      "austin"
+    ],
+    "monogram": "EP"
+  },
+  {
+    "id": "hazel-hansen",
+    "name": "Hazel Margaret (Hansen) Penning",
+    "gen": 4,
+    "line": "paternal",
+    "subline": "Hansen / Andersen",
+    "relationship": "Paternal Great-Grandmother",
+    "confidence": "Confirmed",
+    "years": "1906–1999",
+    "birth": "15 Oct 1906, London Township, Freeborn County, MN",
+    "death": "1999 (age ~92)",
+    "marriage": "24 Dec 1929 to Erhart Emil Penning, Myrtle, Freeborn County, MN",
+    "places": "London Twp, MN; Northwood, IA; Lyle/Austin, MN",
+    "parents": "Jørgen Hansen & Anna Andersen",
+    "matchNote": "Confirmed as Rocky's mother Hazel (Hansen) Penning in his 2009 obituary and linked to Jørgen Hansen & Anna Andersen in FamilySearch LY4P-CT9.",
+    "sources": [
+      {
+        "label": "FamilySearch profile LY4P-CT9",
+        "url": "https://ancestors.familysearch.org/en/LY4P-CT9/hazel-margaret-hansen-1906-1999"
+      },
+      {
+        "label": "Elroy Penning obituary (2009)",
+        "url": "https://www.austindailyherald.com/obituaries/elroy-penning-18255"
+      }
+    ],
+    "ahn": 9,
+    "branch": "hansen-andersen",
+    "shortName": "Hazel Hansen",
+    "spouseId": "erhart-penning",
+    "childId": "elroy-penning",
+    "fatherId": "jorgen-hansen",
+    "motherId": "anna-andersen",
+    "birthYear": 1906,
+    "deathYear": 1999,
+    "placeIds": [
+      "myrtle",
+      "austin"
+    ],
+    "monogram": "HH"
+  },
+  {
+    "id": "arthur-gieser",
+    "name": "Arthur Gieser",
+    "gen": 4,
+    "line": "paternal",
+    "subline": "Gieser",
+    "relationship": "Paternal Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "1902–1972",
+    "birth": "1 Feb 1902",
+    "death": "8 Dec 1972 (age 70)",
+    "burial": "Grandview Cemetery, Austin, Mower County, MN",
+    "marriage": "Married Emma Andrena Flatten (her second marriage)",
+    "places": "Austin, Mower County, MN",
+    "matchNote": "Named as Lois Jean Gieser's father in her 2024 obituary; exact dates and Grandview Cemetery burial (same cemetery as Emma & Lois) confirmed on Find a Grave.",
+    "sources": [
+      {
+        "label": "Lois J. Penning obituary (2024)",
+        "url": "https://www.austindailyherald.com/obituaries/lois-j-penning-91-849437"
+      },
+      {
+        "label": "Find a Grave search: Arthur Gieser (1902–1972)",
+        "url": "https://www.findagrave.com/memorial/search?firstname=Arthur&lastname=Gieser"
+      }
+    ],
+    "ahn": 10,
+    "branch": "gieser-flatten",
+    "shortName": "Arthur Gieser",
+    "spouseId": "emma-flatten",
+    "childId": "lois-gieser",
+    "birthYear": 1902,
+    "deathYear": 1972,
+    "placeIds": [
+      "austin"
+    ],
+    "brickWall": "gieser",
+    "monogram": "AG"
+  },
+  {
+    "id": "emma-flatten",
+    "name": "Emma Andrena (Flatten) [Mythen] Gieser",
+    "gen": 4,
+    "line": "paternal",
+    "subline": "Flatten",
+    "relationship": "Paternal Great-Grandmother",
+    "confidence": "Confirmed",
+    "years": "1891–1969",
+    "birth": "28 Sep 1891",
+    "death": "30 Jan 1969 (age 77)",
+    "burial": "Grandview Cemetery, Austin, Mower County, MN",
+    "marriage": "(1) Anton Mythen/Mytten; (2) Arthur Gieser",
+    "places": "Mantrap Twp (near Nevis), Hubbard County, MN (1920); Austin, Mower County, MN",
+    "bio": "Mother of Elmer \"Bud\" Mytten (1920–2013, b. Mantrap Twp, Hubbard Co., MN) and Evelyn Madison from her first marriage to Anton Mythen, and Lois Jean Gieser (1932–2024) with Arthur Gieser.",
+    "matchNote": "Linked across Lois Penning's 2024 obituary (Arthur & Emma Flatten Gieser), Elmer \"Bud\" Mytten's 2013 obituary (Anton & Emma Flatten Mythen), and Find a Grave Grandview Cemetery record.",
+    "sources": [
+      {
+        "label": "Lois J. Penning obituary (2024)",
+        "url": "https://www.austindailyherald.com/obituaries/lois-j-penning-91-849437"
+      },
+      {
+        "label": "Son Elmer \"Bud\" Mytten obituary (Austin Daily Herald, 2013)",
+        "url": "https://www.austindailyherald.com/obituaries/elmer-a-bud-mytten-92-589683"
+      },
+      {
+        "label": "Find a Grave search: Emma Andrena Flatten Gieser (1891–1969)",
+        "url": "https://www.findagrave.com/memorial/search?firstname=Emma&lastname=Gieser&includeMaidenName=true"
+      }
+    ],
+    "ahn": 11,
+    "branch": "gieser-flatten",
+    "shortName": "Emma Flatten",
+    "spouseId": "arthur-gieser",
+    "childId": "lois-gieser",
+    "birthYear": 1891,
+    "deathYear": 1969,
+    "placeIds": [
+      "austin"
+    ],
+    "brickWall": "flatten",
+    "monogram": "EF"
+  },
+  {
+    "id": "edward-eichmann",
+    "name": "Edward William Eichmann",
+    "gen": 4,
+    "line": "maternal",
+    "subline": "Eichmann",
+    "relationship": "Maternal Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "1888–1974",
+    "birth": "26 Sep 1888, Unityville / Salem area, McCook County, SD",
+    "death": "26 Apr 1974, Sioux Falls, Minnehaha County, SD (age 85)",
+    "burial": "Pleasant Hill Cemetery, Miner County, SD",
+    "marriage": "20 Sep 1911 to Frances Johana Horning, Canistota, McCook County, SD",
+    "places": "Unityville/Salem, Clarno Twp (Lake Co.), Winfred & Sioux Falls, SD",
+    "parents": "Ludwig John Eichman & Ernestine Wilhelmina \"Minnie\" Schultz",
+    "bio": "Took over his father's South Dakota homestead at a young age and raised 10 children with Frances (Arthur, Gerhardt, Emilie, Agnes, Robert, Elsie, Gladys, Leonard, Myron, and Wilbert); retired to Sioux Falls to live with daughter Agnes.",
+    "matchNote": "Confirmed as Wilbert's father via the 1940 U.S. Census of Clarno, SD (Ed & Frances Eichman household with Wilbert, b. abt 1933) and Find a Grave #25958825.",
+    "sources": [
+      {
+        "label": "Find a Grave memorial #25958825",
+        "url": "https://www.findagrave.com/memorial/25958825/edward_william-eichmann"
+      },
+      {
+        "label": "FamilySearch profile KF5B-V26",
+        "url": "https://ancestors.familysearch.org/en/KF5B-V26/edward-william-eichmann-1888-1974"
+      },
+      {
+        "label": "1940 U.S. Census, Clarno, SD",
+        "url": "https://ldsgenealogy.com/SD/1940-Census-Clarno-SD.htm"
+      }
+    ],
+    "ahn": 12,
+    "branch": "eichmann-horning",
+    "shortName": "Edward Eichmann",
+    "spouseId": "frances-horning",
+    "childId": "wilbert-eichmann",
+    "fatherId": "ludwig-eichman",
+    "motherId": "ernestine-schultz",
+    "birthYear": 1888,
+    "deathYear": 1974,
+    "marriageYear": 1911,
+    "placeIds": [
+      "salem-sf"
+    ],
+    "monogram": "EE"
+  },
+  {
+    "id": "frances-horning",
+    "name": "Frances Johana (Horning) Eichmann",
+    "gen": 4,
+    "line": "maternal",
+    "subline": "Horning",
+    "relationship": "Maternal Great-Grandmother",
+    "confidence": "Confirmed",
+    "years": "1894–1951",
+    "birth": "30 Aug 1894",
+    "death": "18 Mar 1951 (age 56)",
+    "burial": "Pleasant Hill Cemetery, Miner County, SD",
+    "marriage": "20 Sep 1911 to Edward William Eichmann, Canistota, McCook County, SD",
+    "places": "Canistota, Clarno Twp & Winfred area, SD",
+    "matchNote": "Named as Edward's wife and mother of his 10 children on Find a Grave #25958825, FamilySearch KF5B-V26, and the 1940 Clarno, SD census.",
+    "conflict": "1940 Clarno census index lists \"born about 1905\" (likely a transcription error for 1894/1895); gravestone and Find a Grave confirm 30 Aug 1894 – 18 Mar 1951.",
+    "sources": [
+      {
+        "label": "Find a Grave search: Frances Horning Eichmann (1894–1951)",
+        "url": "https://www.findagrave.com/memorial/search?firstname=Frances&lastname=Eichmann&deathyear=1951"
+      },
+      {
+        "label": "South Dakota Gravestones #43385",
+        "url": "https://southdakotagravestones.org/view.php?id=43385"
+      },
+      {
+        "label": "Edward William Eichmann memorial #25958825",
+        "url": "https://www.findagrave.com/memorial/25958825/edward_william-eichmann"
+      }
+    ],
+    "ahn": 13,
+    "branch": "eichmann-horning",
+    "shortName": "Frances Horning",
+    "spouseId": "edward-eichmann",
+    "childId": "wilbert-eichmann",
+    "birthYear": 1894,
+    "deathYear": 1951,
+    "placeIds": [
+      "salem-sf"
+    ],
+    "brickWall": "horning",
+    "monogram": "FH"
+  },
+  {
+    "id": "chester-grapes",
+    "name": "Chester Burdette Grapes",
+    "gen": 4,
+    "line": "maternal",
+    "subline": "Grapes",
+    "relationship": "Maternal Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "1909–1952",
+    "birth": "1 Sep 1909",
+    "death": "20 Mar 1952 (age 42)",
+    "burial": "Salem, McCook County, SD",
+    "marriage": "Married Isadora Isabella Maria Bramow",
+    "places": "Outside Manchester, Delaware County, IA (1936–1941); Salem, McCook County, SD",
+    "matchNote": "Named as Chester B. Grapes (father of Eleanor and Donald) in Donald Grapes's 2020 obituary; exact dates and Salem, SD burial confirmed on Find a Grave.",
+    "sources": [
+      {
+        "label": "Son Donald Grapes obituary (The Mountain-Ear, 2020)",
+        "url": "https://www.themtnear.com/stories/in-memory-of-donald-grapes,7048"
+      },
+      {
+        "label": "Daughter Eleanor Eichmann obituary (2025)",
+        "url": "https://www.millerfh.com/obituaries/eleanor-eichmann"
+      },
+      {
+        "label": "Find a Grave search: Chester Burdette Grapes (1909–1952)",
+        "url": "https://www.findagrave.com/memorial/search?firstname=Chester&lastname=Grapes"
+      }
+    ],
+    "ahn": 14,
+    "branch": "grapes-bramow",
+    "shortName": "Chester Grapes",
+    "spouseId": "isadora-bramow",
+    "childId": "eleanor-grapes",
+    "birthYear": 1909,
+    "deathYear": 1952,
+    "placeIds": [
+      "manchester",
+      "salem-sf"
+    ],
+    "brickWall": "grapes",
+    "monogram": "CG"
+  },
+  {
+    "id": "isadora-bramow",
+    "name": "Isadora Isabella Maria (Bramow) Grapes",
+    "gen": 4,
+    "line": "maternal",
+    "subline": "Bramow",
+    "relationship": "Maternal Great-Grandmother",
+    "confidence": "Confirmed",
+    "years": "1914–2009",
+    "birth": "18 Jul 1914",
+    "death": "12 Feb 2009 (age 94)",
+    "burial": "Wildwood Cemetery, Salem, McCook County, SD",
+    "marriage": "Married Chester Burdette Grapes",
+    "places": "Outside Manchester, Delaware County, IA; Salem, McCook County, SD",
+    "matchNote": "Maiden name Isadora Bramow confirmed in Donald Grapes's 2020 obituary; full name, exact dates, and Wildwood Cemetery (Salem, SD) burial confirmed on Find a Grave.",
+    "sources": [
+      {
+        "label": "Son Donald Grapes obituary (The Mountain-Ear, 2020)",
+        "url": "https://www.themtnear.com/stories/in-memory-of-donald-grapes,7048"
+      },
+      {
+        "label": "Find a Grave search: Isadora Isabella Maria Bramow Grapes (1914–2009)",
+        "url": "https://www.findagrave.com/memorial/search?firstname=Isadora&lastname=Bramow&includeMaidenName=true"
+      }
+    ],
+    "ahn": 15,
+    "branch": "grapes-bramow",
+    "shortName": "Isadora Bramow",
+    "spouseId": "chester-grapes",
+    "childId": "eleanor-grapes",
+    "birthYear": 1914,
+    "deathYear": 2009,
+    "placeIds": [
+      "manchester",
+      "salem-sf"
+    ],
+    "brickWall": "bramow",
+    "monogram": "IB"
+  },
+  {
+    "id": "peter-penning",
+    "name": "Peter Stanley Penning",
+    "gen": 5,
+    "line": "paternal",
+    "subline": "Penning",
+    "relationship": "Paternal 2nd Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "1868–1924",
+    "birth": "Nov 1868",
+    "death": "5 Jul 1924 (age 55)",
+    "burial": "Pilgrims Rest Cemetery, Myrtle, Freeborn County, MN (Plot S9)",
+    "marriage": "19 Nov 1897 to Auguste Wilhelmine Friederike Weber, Freeborn County, MN",
+    "places": "London Township / Myrtle, Freeborn County, MN",
+    "bio": "Father of at least four sons (Arnold Gustav, Erhart Emil, Bernhard Frederick, Ervin) and three daughters with Augusta Weber.",
+    "matchNote": "Confirmed as Erhart's father in FamilySearch LY4P-DDT, spouse on Augusta's Find a Grave #57293998, and Pilgrims Rest Cemetery burial record (Plot S9, adjacent to Augusta's S10).",
+    "sources": [
+      {
+        "label": "Augusta Weber Penning memorial #57293998 (Find a Grave)",
+        "url": "https://www.findagrave.com/memorial/57293998/augusta-penning"
+      },
+      {
+        "label": "Find a Grave search: Peter Stanley Penning (1868–1924)",
+        "url": "https://www.findagrave.com/memorial/search?firstname=Peter&lastname=Penning&deathyear=1924"
+      },
+      {
+        "label": "Erhart Emil Penning profile LY4P-DDT (FamilySearch)",
+        "url": "https://ancestors.familysearch.org/en/LY4P-DDT/erhart-emil-penning-1904-2001"
+      }
+    ],
+    "ahn": 16,
+    "branch": "penning-weber",
+    "shortName": "Peter Penning",
+    "spouseId": "augusta-weber",
+    "childId": "erhart-penning",
+    "birthYear": 1868,
+    "deathYear": 1924,
+    "marriageYear": 1897,
+    "placeIds": [
+      "myrtle"
+    ],
+    "brickWall": "penning",
+    "monogram": "PP"
+  },
+  {
+    "id": "augusta-weber",
+    "name": "Auguste Wilhelmine Friederike \"Augusta\" (Weber) Penning",
+    "gen": 5,
+    "line": "paternal",
+    "subline": "Weber / Jahnke",
+    "relationship": "Paternal 2nd Great-Grandmother",
+    "confidence": "Confirmed",
+    "years": "1878–1967",
+    "birth": "9 Feb 1878, Zirkwitz / Kreis Greifenberg, Pomerania, Prussia, Germany",
+    "death": "9 Apr 1967, Rochester, Olmsted County, MN (age 89; MN Death Cert 1967 MN 9317)",
+    "burial": "Pilgrims Rest Cemetery, Myrtle, Freeborn County, MN (Plot S10)",
+    "marriage": "19 Nov 1897 to Peter Stanley Penning, Freeborn County, MN",
+    "places": "Kreis Greifenberg, Pomerania; London Township, Freeborn County, MN (1940 & 1950 censuses)",
+    "parents": "Carl Gottlieb Ferdinand Weber & Bertha Albertine Wilhelmine Jahnke",
+    "matchNote": "MN Death Certificate 1967 MN 9317 (cited on Find a Grave #57293998) confirms birth 9 Feb 1878 and mother's maiden name Jahnke, matching GEDBAS #1428876183 and FamilySearch L265-8MT.",
+    "sources": [
+      {
+        "label": "Find a Grave memorial #57293998",
+        "url": "https://www.findagrave.com/memorial/57293998/augusta-penning"
+      },
+      {
+        "label": "FamilySearch profile L265-8MT",
+        "url": "https://ancestors.familysearch.org/zh-Hant/L265-8MT/auguste-wilhelmine-friederike-weber-1878-1967"
+      },
+      {
+        "label": "GEDBAS #1428876183 (Carl Weber family)",
+        "url": "https://gedbas.genealogy.net/person/show/1428876183"
+      },
+      {
+        "label": "1940 U.S. Census, London Twp, MN",
+        "url": "https://ldsgenealogy.com/MN/1940-Census-London-MN.htm"
+      }
+    ],
+    "ahn": 17,
+    "branch": "penning-weber",
+    "shortName": "Augusta Weber",
+    "spouseId": "peter-penning",
+    "childId": "erhart-penning",
+    "fatherId": "carl-weber",
+    "motherId": "bertha-jahnke",
+    "birthYear": 1878,
+    "deathYear": 1967,
+    "placeIds": [
+      "zirkwitz",
+      "myrtle"
+    ],
+    "monogram": "AW"
+  },
+  {
+    "id": "jorgen-hansen",
+    "name": "Jørgen Hansen",
+    "gen": 5,
+    "line": "paternal",
+    "subline": "Hansen (Denmark)",
+    "relationship": "Paternal 2nd Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "1862–1936",
+    "birth": "19 Mar 1862, Tybjerg, Vordingborg, Denmark",
+    "death": "27 Nov 1936 (age 74)",
+    "burial": "Greenwood Cemetery, Glenville, Freeborn County, MN",
+    "marriage": "26 Mar 1892 to Anna Andersen, Shell Rock Township, Freeborn County, MN",
+    "places": "Tybjerg, Denmark; Shell Rock & London Townships, Freeborn County, MN",
+    "parents": "Hans Christophersen & Karen Sophie Jørgensdatter",
+    "matchNote": "Confirmed as Hazel Margaret Hansen's father in FamilySearch LY4P-CT9 and K85M-5ND, with exact birth/death dates matched to Greenwood Cemetery, Glenville, MN.",
+    "sources": [
+      {
+        "label": "FamilySearch profile K85M-5ND",
+        "url": "https://ancestors.familysearch.org/en/K85M-5ND/j%C3%B8rgen-hansen-1862-1936"
+      },
+      {
+        "label": "Find a Grave search: Jorgen Hansen (1862–1936)",
+        "url": "https://www.findagrave.com/memorial/search?firstname=Jorgen&lastname=Hansen&deathyear=1936&deathyearfilter=exact"
+      }
+    ],
+    "ahn": 18,
+    "branch": "hansen-andersen",
+    "shortName": "Jørgen Hansen",
+    "spouseId": "anna-andersen",
+    "childId": "hazel-hansen",
+    "fatherId": "hans-christophersen",
+    "motherId": "karen-jorgensdatter",
+    "birthYear": 1862,
+    "deathYear": 1936,
+    "marriageYear": 1892,
+    "placeIds": [
+      "tybjerg",
+      "myrtle",
+      "glenville"
+    ],
+    "monogram": "JH"
+  },
+  {
+    "id": "anna-andersen",
+    "name": "Anna (Andersen) Hansen",
+    "gen": 5,
+    "line": "paternal",
+    "subline": "Andersen (Denmark)",
+    "relationship": "Paternal 2nd Great-Grandmother",
+    "confidence": "Confirmed",
+    "years": "1874–1920",
+    "birth": "28 Mar 1874, Riceland Township, Freeborn County, MN",
+    "death": "1920 (age ~46)",
+    "marriage": "26 Mar 1892 to Jørgen Hansen, Shell Rock Township, Freeborn County, MN",
+    "places": "Riceland, Shell Rock & London Townships, Freeborn County, MN",
+    "parents": "Niels Andersen & Maren Sophie Sorensdatter",
+    "matchNote": "Confirmed as Hazel Margaret Hansen's mother and Jørgen Hansen's wife in FamilySearch LY4P-CT9 and K8YS-RJP.",
+    "sources": [
+      {
+        "label": "FamilySearch profile K8YS-RJP",
+        "url": "https://ancestors.familysearch.org/nl/K8YS-RJP/anna-andersen-1874-1920"
+      },
+      {
+        "label": "Hazel Margaret Hansen profile LY4P-CT9",
+        "url": "https://ancestors.familysearch.org/en/LY4P-CT9/hazel-margaret-hansen-1906-1999"
+      }
+    ],
+    "ahn": 19,
+    "branch": "hansen-andersen",
+    "shortName": "Anna Andersen",
+    "spouseId": "jorgen-hansen",
+    "childId": "hazel-hansen",
+    "fatherId": "niels-andersen",
+    "motherId": "maren-sorensdatter",
+    "birthYear": 1874,
+    "deathYear": 1920,
+    "placeIds": [
+      "glenville",
+      "myrtle"
+    ],
+    "monogram": "AA"
+  },
+  {
+    "id": "ludwig-eichman",
+    "name": "Ludwig John Eichman (Eichmann)",
+    "gen": 5,
+    "line": "maternal",
+    "subline": "Eichmann (Brandenburg)",
+    "relationship": "Maternal 2nd Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "1852–1924",
+    "birth": "23 Mar 1852, Gerzlow, Kreis Soldin, Provinz Brandenburg, Prussia (now Jarosławsko, Poland)",
+    "death": "22 Feb 1924, Cloverdale, Sonoma County, CA (age 71)",
+    "burial": "Santa Rosa Odd Fellows Cemetery, Santa Rosa, Sonoma County, CA (Section C)",
+    "marriage": "9 Nov 1879 to Ernestine Wilhelmina Schultz, Gerzlow, Kreis Soldin, Brandenburg, Prussia",
+    "places": "Gerzlow, Prussia; Baltimore, MD (1883 arrival); Unityville / Clarno Twp, SD; Santa Rosa & Cloverdale, CA (1920–1924)",
+    "bio": "Immigrated with his family to Baltimore, Maryland in 1883; established the South Dakota homestead near Unityville and Salem later run by his son Edward; retired to Sonoma County, California by 1920.",
+    "matchNote": "Confirmed as Edward William Eichmann's father on Find a Grave #25958825 and FamilySearch KCC2-ZDB, with exact Santa Rosa burial dates.",
+    "sources": [
+      {
+        "label": "FamilySearch profile KCC2-ZDB (EN)",
+        "url": "https://ancestors.familysearch.org/en/KCC2-ZDB/ludwig-john-eichman-1852-1924"
+      },
+      {
+        "label": "FamilySearch profile KCC2-ZDB (migration details, ZH)",
+        "url": "https://ancestors.familysearch.org/zh-Hant/KCC2-ZDB/ludwig-john-eichman-1852-1924"
+      },
+      {
+        "label": "Find a Grave search: Ludwig Eichman (1852–1924)",
+        "url": "https://www.findagrave.com/memorial/search?firstname=Ludwig&lastname=Eichman"
+      }
+    ],
+    "ahn": 24,
+    "branch": "eichmann-horning",
+    "shortName": "Ludwig Eichman",
+    "spouseId": "ernestine-schultz",
+    "childId": "edward-eichmann",
+    "birthYear": 1852,
+    "deathYear": 1924,
+    "marriageYear": 1879,
+    "placeIds": [
+      "gerzlow",
+      "baltimore",
+      "salem-sf",
+      "santa-rosa"
+    ],
+    "brickWall": "eichmann",
+    "monogram": "LE"
+  },
+  {
+    "id": "ernestine-schultz",
+    "name": "Ernestine Wilhelmina \"Minnie\" (Schultz) Eichman",
+    "gen": 5,
+    "line": "maternal",
+    "subline": "Schultz (Brandenburg)",
+    "relationship": "Maternal 2nd Great-Grandmother",
+    "confidence": "Confirmed",
+    "years": "1857–1932",
+    "birth": "~1857, Prussia / Germany",
+    "death": "1932 (age ~75)",
+    "burial": "Santa Rosa Odd Fellows Cemetery, Santa Rosa, Sonoma County, CA (Section C)",
+    "marriage": "9 Nov 1879 to Ludwig John Eichman, Gerzlow, Kreis Soldin, Brandenburg, Prussia",
+    "places": "Gerzlow, Prussia; Unityville / Clarno Twp, SD; Santa Rosa, CA",
+    "matchNote": "Confirmed as Edward William Eichmann's mother (\"Ernestine Wilhelmina (Minnie) Schultz\") on Find a Grave #25958825, FamilySearch KF5B-V26, and Santa Rosa Odd Fellows Cemetery record.",
+    "sources": [
+      {
+        "label": "Edward William Eichmann memorial #25958825",
+        "url": "https://www.findagrave.com/memorial/25958825/edward_william-eichmann"
+      },
+      {
+        "label": "Find a Grave search: Minnie Eichman (1857–1932)",
+        "url": "https://www.findagrave.com/memorial/search?firstname=Minnie&lastname=Eichman&deathyear=1932&deathyearfilter=exact"
+      }
+    ],
+    "ahn": 25,
+    "branch": "eichmann-horning",
+    "shortName": "Ernestine \"Minnie\" Schultz",
+    "spouseId": "ludwig-eichman",
+    "childId": "edward-eichmann",
+    "birthYear": 1857,
+    "deathYear": 1932,
+    "birthApprox": true,
+    "placeIds": [
+      "gerzlow",
+      "baltimore",
+      "salem-sf",
+      "santa-rosa"
+    ],
+    "brickWall": "eichmann",
+    "monogram": "ES"
+  },
+  {
+    "id": "carl-weber",
+    "name": "Carl Gottlieb Ferdinand Weber",
+    "gen": 6,
+    "line": "paternal",
+    "subline": "Weber (Pomerania)",
+    "relationship": "Paternal 3rd Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "1840–1926",
+    "birth": "23 Jul 1840 (Sellin church book) / 25 Jul 1840 (gravestone), Sellin, Kreis Greifenberg, Pomerania, Prussia",
+    "death": "14 Apr 1926, Milwaukee, Milwaukee County, WI (age 85)",
+    "burial": "Pilgrims Rest Cemetery, Myrtle, Freeborn County, MN (Plot P14)",
+    "marriage": "16 Oct 1863 to Bertha Albertine Wilhelmine Jahnke, Zirkwitz, Kreis Greifenberg, Pomerania (Zirkwitz Marriage Register 1863, Nr. 13)",
+    "places": "Sellin, Tressin, Parpart, Zirkwitz & Gützelfitz, Kreis Greifenberg, Pomerania; Freeborn County, MN; Milwaukee, WI",
+    "parents": "Martin Wilhelm Weber & Marie Louise Riebe",
+    "bio": "Recorded in Pomeranian church books as Tagelöhner (day laborer) in Tressin (1863, 1868–69) and Zirkwitz (1864–65, 1878–82), and Arbeitsmann (workman) in Parpart (1871–73). Father of 11 children with Bertha Jahnke before emigrating to the United States.",
+    "matchNote": "Corroborated across Find a Grave #73754733 and two independent GEDBAS Pomeranian church-book compilations (#1428876183 and #1440470993), listing identical 11 children including Augusta (b. 9 Feb 1878).",
+    "conflict": "Birth date is 23 Jul 1840 in Sellin evangelical church book duplicate (1840/10, via GEDBAS) vs. 25 Jul 1840 on Find a Grave #73754733. GEDBAS #1428876183 also mistakenly wrote \"Milwaukee, WI\" for Pilgrims Rest Cemetery; Find a Grave confirms Plot P14 at Pilgrims Rest Cemetery, Myrtle, MN.",
+    "sources": [
+      {
+        "label": "Find a Grave memorial #73754733",
+        "url": "https://www.findagrave.com/memorial/73754733/carl-weber"
+      },
+      {
+        "label": "GEDBAS #1428876183 (OFB Kreis Greifenberg)",
+        "url": "https://gedbas.genealogy.net/person/show/1428876183"
+      },
+      {
+        "label": "GEDBAS #1440470993 (Zirkwitz Marriage Register 1863 Nr. 13)",
+        "url": "https://gedbas.genealogy.net/person/show/1440470993"
+      }
+    ],
+    "ahn": 34,
+    "branch": "penning-weber",
+    "shortName": "Carl Weber",
+    "spouseId": "bertha-jahnke",
+    "childId": "augusta-weber",
+    "fatherId": "martin-weber",
+    "motherId": "marie-riebe",
+    "birthYear": 1840,
+    "deathYear": 1926,
+    "marriageYear": 1863,
+    "placeIds": [
+      "sellin",
+      "zirkwitz",
+      "myrtle"
+    ],
+    "monogram": "CW"
+  },
+  {
+    "id": "bertha-jahnke",
+    "name": "Bertha Albertine Wilhelmine (Jahnke) Weber",
+    "gen": 6,
+    "line": "paternal",
+    "subline": "Jahnke (Pomerania)",
+    "relationship": "Paternal 3rd Great-Grandmother",
+    "confidence": "Confirmed",
+    "years": "1840–1912",
+    "birth": "11 Mar 1840 (FamilySearch) / 15 Mar 1840 (Find a Grave), Küssin, Kreis Greifenberg, Pomerania, Prussia",
+    "death": "6 Feb 1912, London Township, Freeborn County, MN (age 71)",
+    "burial": "Pilgrims Rest Cemetery, Myrtle, Freeborn County, MN (Plot P22)",
+    "marriage": "16 Oct 1863 to Carl Gottlieb Ferdinand Weber, Zirkwitz, Kreis Greifenberg, Pomerania",
+    "places": "Küssin & Zirkwitz, Pomerania; London Township, Freeborn County, MN",
+    "matchNote": "Confirmed via FamilySearch KCN1-FT8, Find a Grave (Myrtle, MN), Augusta's 1967 MN death certificate (mother's maiden name Jahnke), and GEDBAS #1428876183.",
+    "conflict": "Birth date is 11 Mar 1840 on FamilySearch KCN1-FT8 vs. 15 Mar 1840 on Find a Grave. GEDBAS file #44713 indexes her under parents \"Wegner – Retzlaff\" despite the surname Jahnke; requires primary Küssin baptismal entry to verify adoption, stepfather, or non-marital birth.",
+    "sources": [
+      {
+        "label": "FamilySearch profile KCN1-FT8",
+        "url": "https://ancestors.familysearch.org/en/KCN1-FT8/bertha-albertine-wilhelmine-jahnke-1840-1912"
+      },
+      {
+        "label": "Find a Grave search: Bertha Jahnke Weber (1840–1912)",
+        "url": "https://www.findagrave.com/memorial/search?firstname=Bertha&lastname=Weber&deathyear=1912&deathyearfilter=exact&locationId=state_25"
+      },
+      {
+        "label": "GEDBAS search: Bertha Albertine Wilhelmine Jahnke (Küssin)",
+        "url": "https://gedbas.genealogy.net/search/simple?lastname=JAHNKE&firstname=Bertha&placename=Zirkwitz"
+      }
+    ],
+    "ahn": 35,
+    "branch": "penning-weber",
+    "shortName": "Bertha Jahnke",
+    "spouseId": "carl-weber",
+    "childId": "augusta-weber",
+    "birthYear": 1840,
+    "deathYear": 1912,
+    "placeIds": [
+      "kussin",
+      "zirkwitz",
+      "myrtle"
+    ],
+    "monogram": "BJ"
+  },
+  {
+    "id": "hans-christophersen",
+    "name": "Hans Christophersen",
+    "gen": 6,
+    "line": "paternal",
+    "subline": "Hansen (Denmark)",
+    "relationship": "Paternal 3rd Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "b. ~1825",
+    "birth": "~1825, Denmark (age 37 at Jørgen's birth in Mar 1862)",
+    "places": "Tybjerg, Vordingborg, Denmark",
+    "matchNote": "Named as father of Jørgen Hansen (b. 19 Mar 1862, Tybjerg, Vordingborg, Denmark) in FamilySearch K85M-5ND.",
+    "sources": [
+      {
+        "label": "Jørgen Hansen profile K85M-5ND (FamilySearch)",
+        "url": "https://ancestors.familysearch.org/en/K85M-5ND/j%C3%B8rgen-hansen-1862-1936"
+      }
+    ],
+    "ahn": 36,
+    "branch": "hansen-andersen",
+    "shortName": "Hans Christophersen",
+    "spouseId": "karen-jorgensdatter",
+    "childId": "jorgen-hansen",
+    "birthYear": 1825,
+    "deathYear": null,
+    "birthApprox": true,
+    "placeIds": [
+      "tybjerg"
+    ],
+    "brickWall": "denmark",
+    "monogram": "HC"
+  },
+  {
+    "id": "karen-jorgensdatter",
+    "name": "Karen Sophie Jørgensdatter",
+    "gen": 6,
+    "line": "paternal",
+    "subline": "Hansen (Denmark)",
+    "relationship": "Paternal 3rd Great-Grandmother",
+    "confidence": "Confirmed",
+    "years": "b. ~1835",
+    "birth": "~1835, Denmark (age 27 at Jørgen's birth in Mar 1862)",
+    "places": "Tybjerg, Vordingborg, Denmark",
+    "matchNote": "Named as mother of Jørgen Hansen (b. 19 Mar 1862, Tybjerg, Vordingborg, Denmark) in FamilySearch K85M-5ND.",
+    "sources": [
+      {
+        "label": "Jørgen Hansen profile K85M-5ND (FamilySearch)",
+        "url": "https://ancestors.familysearch.org/en/K85M-5ND/j%C3%B8rgen-hansen-1862-1936"
+      }
+    ],
+    "ahn": 37,
+    "branch": "hansen-andersen",
+    "shortName": "Karen Jørgensdatter",
+    "spouseId": "hans-christophersen",
+    "childId": "jorgen-hansen",
+    "birthYear": 1835,
+    "deathYear": null,
+    "birthApprox": true,
+    "placeIds": [
+      "tybjerg"
+    ],
+    "brickWall": "denmark",
+    "monogram": "KJ"
+  },
+  {
+    "id": "niels-andersen",
+    "name": "Niels Andersen",
+    "gen": 6,
+    "line": "paternal",
+    "subline": "Andersen (Denmark)",
+    "relationship": "Paternal 3rd Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "b. ~1838",
+    "birth": "~1838 (age 36 at Anna's birth in Mar 1874)",
+    "places": "Riceland Township, Freeborn County, MN",
+    "matchNote": "Named as father of Anna Andersen (b. 28 Mar 1874, Riceland Township, Freeborn County, MN) in FamilySearch K8YS-RJP.",
+    "sources": [
+      {
+        "label": "Anna Andersen profile K8YS-RJP (FamilySearch)",
+        "url": "https://ancestors.familysearch.org/nl/K8YS-RJP/anna-andersen-1874-1920"
+      }
+    ],
+    "ahn": 38,
+    "branch": "hansen-andersen",
+    "shortName": "Niels Andersen",
+    "spouseId": "maren-sorensdatter",
+    "childId": "anna-andersen",
+    "birthYear": 1838,
+    "deathYear": null,
+    "birthApprox": true,
+    "placeIds": [
+      "glenville"
+    ],
+    "brickWall": "denmark",
+    "monogram": "NA"
+  },
+  {
+    "id": "maren-sorensdatter",
+    "name": "Maren Sophie Sorensdatter",
+    "gen": 6,
+    "line": "paternal",
+    "subline": "Andersen (Denmark)",
+    "relationship": "Paternal 3rd Great-Grandmother",
+    "confidence": "Confirmed",
+    "years": "b. ~1848",
+    "birth": "~1848 (age 26 at Anna's birth in Mar 1874)",
+    "places": "Riceland Township, Freeborn County, MN",
+    "matchNote": "Named as mother of Anna Andersen (b. 28 Mar 1874, Riceland Township, Freeborn County, MN) in FamilySearch K8YS-RJP.",
+    "sources": [
+      {
+        "label": "Anna Andersen profile K8YS-RJP (FamilySearch)",
+        "url": "https://ancestors.familysearch.org/nl/K8YS-RJP/anna-andersen-1874-1920"
+      }
+    ],
+    "ahn": 39,
+    "branch": "hansen-andersen",
+    "shortName": "Maren Sorensdatter",
+    "spouseId": "niels-andersen",
+    "childId": "anna-andersen",
+    "birthYear": 1848,
+    "deathYear": null,
+    "birthApprox": true,
+    "placeIds": [
+      "glenville"
+    ],
+    "brickWall": "denmark",
+    "monogram": "MS"
+  },
+  {
+    "id": "martin-weber",
+    "name": "Martin Wilhelm Weber",
+    "gen": 7,
+    "line": "paternal",
+    "subline": "Weber (Pomerania)",
+    "relationship": "Paternal 4th Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "1811–1878",
+    "birth": "10 Nov 1811, Zirkwitz, Kreis Greifenberg, Pomerania, Prussia",
+    "death": "1 Jan 1878, Zirkwitz, Kreis Greifenberg, Pomerania, Prussia (age 66)",
+    "marriage": "27 Oct 1836 to Marie Louise Riebe, Karnitz, Kreis Greifenberg, Pomerania",
+    "places": "Zirkwitz & Karnitz, Kreis Greifenberg, Pomerania",
+    "parents": "Christian Friedrich Weber & Dorothea Maria Hübner",
+    "bio": "Evangelical Lutheran; listed in Zirkwitz parish records as Tagelöhner (day laborer, 1863–66) and Altsitzer (retired smallholder, 1878).",
+    "matchNote": "Named as Carl Gottlieb Ferdinand Weber's father in two independent GEDBAS Pomeranian church-book compilations (#1428876183/#1429535386 and #1440471001).",
+    "sources": [
+      {
+        "label": "GEDBAS #1428876183 ancestors (OFB Kreis Greifenberg)",
+        "url": "https://gedbas.genealogy.net/person/ancestors/1428876183"
+      },
+      {
+        "label": "GEDBAS #1429535386 (Martin Wilhelm Weber)",
+        "url": "https://gedbas.genealogy.net/person/show/1429535386"
+      },
+      {
+        "label": "GEDBAS #1440471001 (independent Zirkwitz database)",
+        "url": "https://gedbas.genealogy.net/person/show/1440471001"
+      }
+    ],
+    "ahn": 68,
+    "branch": "penning-weber",
+    "shortName": "Martin Weber",
+    "spouseId": "marie-riebe",
+    "childId": "carl-weber",
+    "fatherId": "christian-weber",
+    "motherId": "dorothea-hubner",
+    "birthYear": 1811,
+    "deathYear": 1878,
+    "marriageYear": 1836,
+    "placeIds": [
+      "zirkwitz"
+    ],
+    "monogram": "MW"
+  },
+  {
+    "id": "marie-riebe",
+    "name": "Marie Louise (Riebe) Weber",
+    "gen": 7,
+    "line": "paternal",
+    "subline": "Riebe (Pomerania)",
+    "relationship": "Paternal 4th Great-Grandmother",
+    "confidence": "Confirmed",
+    "years": "1812–1878",
+    "birth": "4 Dec 1812, Schruptow, Kreis Greifenberg, Pomerania, Prussia",
+    "death": "1878 (age ~65)",
+    "marriage": "27 Oct 1836 to Martin Wilhelm Weber, Karnitz, Kreis Greifenberg, Pomerania",
+    "places": "Schruptow, Karnitz & Zirkwitz, Kreis Greifenberg, Pomerania",
+    "parents": "Joachim Friedrich Riebe & Friederica Carolina Bärenwaldt",
+    "matchNote": "Named as Carl Gottlieb Ferdinand Weber's mother and Martin Wilhelm Weber's wife in GEDBAS #1428876183 and #1429535386.",
+    "sources": [
+      {
+        "label": "GEDBAS #1428876183 ancestors (OFB Kreis Greifenberg)",
+        "url": "https://gedbas.genealogy.net/person/ancestors/1428876183"
+      },
+      {
+        "label": "GEDBAS #1429535386",
+        "url": "https://gedbas.genealogy.net/person/show/1429535386"
+      }
+    ],
+    "ahn": 69,
+    "branch": "penning-weber",
+    "shortName": "Marie Riebe",
+    "spouseId": "martin-weber",
+    "childId": "carl-weber",
+    "fatherId": "joachim-riebe",
+    "motherId": "friederica-barenwaldt",
+    "birthYear": 1812,
+    "deathYear": 1878,
+    "placeIds": [
+      "zirkwitz"
+    ],
+    "monogram": "MR"
+  },
+  {
+    "id": "christian-weber",
+    "name": "Christian Friedrich Weber",
+    "gen": 8,
+    "line": "paternal",
+    "subline": "Weber (Pomerania)",
+    "relationship": "Paternal 5th Great-Grandfather",
+    "confidence": "Confirmed",
+    "years": "1775–1837",
+    "birth": "calc. 25 Dec 1775, Zirkwitz, Kreis Greifenberg, Pomerania, Prussia",
+    "death": "10 Feb 1837, Zirkwitz, Kreis Greifenberg, Pomerania, Prussia (age 61)",
+    "places": "Zirkwitz, Kreis Greifenberg, Pomerania",
+    "parents": "Joachim Weber & Maria Ziemer",
+    "bio": "Earliest confirmed ancestor (corroborated by two independent GEDBAS databases). Recorded as Kossäth (cottager / small tenant farmer, 1812–37) in Zirkwitz; Evangelical Lutheran.",
+    "matchNote": "Confirmed as Martin Wilhelm Weber's father in both OFB Kreis Greifenberg (#1428876183) and independent Zirkwitz compilation (#1440470994).",
+    "sources": [
+      {
+        "label": "GEDBAS #1428876183 ancestors (OFB Kreis Greifenberg)",
+        "url": "https://gedbas.genealogy.net/person/ancestors/1428876183"
+      },
+      {
+        "label": "GEDBAS #1440470994 (independent Zirkwitz database)",
+        "url": "https://gedbas.genealogy.net/person/ancestors/1440470994"
+      }
+    ],
+    "ahn": 136,
+    "branch": "penning-weber",
+    "shortName": "Christian Weber",
+    "spouseId": "dorothea-hubner",
+    "childId": "martin-weber",
+    "fatherId": "joachim-weber",
+    "motherId": "maria-ziemer",
+    "birthYear": 1775,
+    "deathYear": 1837,
+    "placeIds": [
+      "zirkwitz"
+    ],
+    "monogram": "CW"
+  },
+  {
+    "id": "dorothea-hubner",
+    "name": "Dorothea Maria (Hübner) Weber",
+    "gen": 8,
+    "line": "paternal",
+    "subline": "Hübner (Pomerania)",
+    "relationship": "Paternal 5th Great-Grandmother",
+    "confidence": "Probable",
+    "years": "1778–1851",
+    "birth": "calc. Mar 1778",
+    "death": "28 Mar 1851, Zirkwitz, Kreis Greifenberg, Pomerania, Prussia (age ~73)",
+    "places": "Zirkwitz, Kreis Greifenberg, Pomerania",
+    "matchNote": "Listed as wife of Christian Friedrich Weber and mother of Martin Wilhelm Weber in OFB Kreis Greifenberg (#1428876183); marked Probable pending direct church-book image verification.",
+    "sources": [
+      {
+        "label": "GEDBAS #1428876183 ancestors (OFB Kreis Greifenberg)",
+        "url": "https://gedbas.genealogy.net/person/ancestors/1428876183"
+      }
+    ],
+    "ahn": 137,
+    "branch": "penning-weber",
+    "shortName": "Dorothea Hübner",
+    "spouseId": "christian-weber",
+    "childId": "martin-weber",
+    "birthYear": 1778,
+    "deathYear": 1851,
+    "birthApprox": true,
+    "placeIds": [
+      "zirkwitz"
+    ],
+    "monogram": "DH"
+  },
+  {
+    "id": "joachim-riebe",
+    "name": "Joachim Friedrich Riebe",
+    "gen": 8,
+    "line": "paternal",
+    "subline": "Riebe (Pomerania)",
+    "relationship": "Paternal 5th Great-Grandfather",
+    "confidence": "Probable",
+    "years": "bef. 1792–bef. 1837",
+    "birth": "before 1792 (likely ~1760s; first marriage 29 Nov 1787 in Schruptow)",
+    "death": "before 1837",
+    "marriage": "(1) 29 Nov 1787 Anna Catherine Schnuchnel; (2) 19 May 1811 Friederica Carolina Bärenwaldt, Schruptow, Kreis Greifenberg",
+    "places": "Schruptow, Kreis Greifenberg, Pomerania",
+    "matchNote": "Listed as father of Marie Louise Riebe (b. 4 Dec 1812, Schruptow) in OFB Kreis Greifenberg (#1428876183) and GEDBAS #1458399941; marked Probable pending primary parish image review.",
+    "sources": [
+      {
+        "label": "GEDBAS #1428876183 ancestors (OFB Kreis Greifenberg)",
+        "url": "https://gedbas.genealogy.net/person/ancestors/1428876183"
+      },
+      {
+        "label": "GEDBAS #1458399941 (Joachim Friedrich Riebe)",
+        "url": "https://gedbas.genealogy.net/person/show/1458399941"
+      }
+    ],
+    "ahn": 138,
+    "branch": "penning-weber",
+    "shortName": "Joachim Riebe",
+    "spouseId": "friederica-barenwaldt",
+    "childId": "marie-riebe",
+    "birthYear": 1765,
+    "deathYear": 1836,
+    "birthApprox": true,
+    "deathApprox": true,
+    "marriageYear": 1811,
+    "placeIds": [
+      "zirkwitz"
+    ],
+    "monogram": "JR"
+  },
+  {
+    "id": "friederica-barenwaldt",
+    "name": "Friederica Carolina (Bärenwaldt) Riebe",
+    "gen": 8,
+    "line": "paternal",
+    "subline": "Bärenwaldt (Pomerania)",
+    "relationship": "Paternal 5th Great-Grandmother",
+    "confidence": "Probable",
+    "years": "1784–1837",
+    "birth": "calc. 7 Aug 1784",
+    "death": "15 Dec 1837, Neue Gedde, Kreis Greifenberg, Pomerania, Prussia (age 53)",
+    "marriage": "19 May 1811 to Joachim Friedrich Riebe, Schruptow, Kreis Greifenberg",
+    "places": "Schruptow & Neue Gedde, Kreis Greifenberg, Pomerania",
+    "matchNote": "Listed as mother of Marie Louise Riebe in OFB Kreis Greifenberg (#1428876183); marked Probable pending direct parish image review.",
+    "sources": [
+      {
+        "label": "GEDBAS #1428876183 ancestors (OFB Kreis Greifenberg)",
+        "url": "https://gedbas.genealogy.net/person/ancestors/1428876183"
+      }
+    ],
+    "ahn": 139,
+    "branch": "penning-weber",
+    "shortName": "Friederica Bärenwaldt",
+    "spouseId": "joachim-riebe",
+    "childId": "marie-riebe",
+    "birthYear": 1784,
+    "deathYear": 1837,
+    "birthApprox": true,
+    "placeIds": [
+      "zirkwitz"
+    ],
+    "monogram": "FB"
+  },
+  {
+    "id": "joachim-weber",
+    "name": "Joachim Weber",
+    "gen": 9,
+    "line": "paternal",
+    "subline": "Weber (Pomerania)",
+    "relationship": "Paternal 6th Great-Grandfather",
+    "confidence": "Probable",
+    "years": "bef. 1760–bef. 1810",
+    "birth": "before 1760, Zirkwitz, Kreis Greifenberg, Pomerania, Prussia",
+    "death": "before 1810, Zirkwitz, Kreis Greifenberg, Pomerania, Prussia",
+    "places": "Zirkwitz, Kreis Greifenberg, Pomerania",
+    "matchNote": "Listed as father of Christian Friedrich Weber (b. calc. 1775) in OFB Kreis Greifenberg (#1428876183), compiled from Landesarchiv Greifswald evangelical church book duplicates; marked Probable pending original parish scan.",
+    "sources": [
+      {
+        "label": "GEDBAS #1428876183 ancestors (OFB Kreis Greifenberg)",
+        "url": "https://gedbas.genealogy.net/person/ancestors/1428876183"
+      }
+    ],
+    "ahn": 272,
+    "branch": "penning-weber",
+    "shortName": "Joachim Weber",
+    "spouseId": "maria-ziemer",
+    "childId": "christian-weber",
+    "birthYear": 1752,
+    "deathYear": 1809,
+    "birthApprox": true,
+    "deathApprox": true,
+    "placeIds": [
+      "zirkwitz"
+    ],
+    "monogram": "JW"
+  },
+  {
+    "id": "maria-ziemer",
+    "name": "Maria (Ziemer) Weber",
+    "gen": 9,
+    "line": "paternal",
+    "subline": "Ziemer (Pomerania)",
+    "relationship": "Paternal 6th Great-Grandmother",
+    "confidence": "Probable",
+    "years": "1754–1819",
+    "birth": "calc. 2 May 1754",
+    "death": "5 Jan 1819, Zirkwitz, Kreis Greifenberg, Pomerania, Prussia (age 64)",
+    "places": "Zirkwitz, Kreis Greifenberg, Pomerania",
+    "bio": "Earliest ancestor reached on any line — born in Prussian Pomerania in 1754 during the reign of Frederick the Great.",
+    "matchNote": "Listed as wife of Joachim Weber and mother of Christian Friedrich Weber in OFB Kreis Greifenberg (#1428876183); marked Probable pending original Zirkwitz burial entry scan.",
+    "sources": [
+      {
+        "label": "GEDBAS #1428876183 ancestors (OFB Kreis Greifenberg)",
+        "url": "https://gedbas.genealogy.net/person/ancestors/1428876183"
+      }
+    ],
+    "ahn": 273,
+    "branch": "penning-weber",
+    "shortName": "Maria Ziemer",
+    "spouseId": "joachim-weber",
+    "childId": "christian-weber",
+    "birthYear": 1754,
+    "deathYear": 1819,
+    "birthApprox": true,
+    "placeIds": [
+      "zirkwitz"
+    ],
+    "monogram": "MZ"
+  }
+],
+  branches: {
+  "root": {
+    "label": "Penning–Eichmann",
+    "short": "Subject",
+    "color": "#F5D061",
+    "lightColor": "#B45309",
+    "line": "root"
+  },
+  "penning-weber": {
+    "label": "Penning & Weber",
+    "short": "Pomerania → MN",
+    "color": "#F59E0B",
+    "lightColor": "#C26D05",
+    "line": "paternal"
+  },
+  "hansen-andersen": {
+    "label": "Hansen & Andersen",
+    "short": "Denmark → MN",
+    "color": "#2DD4BF",
+    "lightColor": "#0D9488",
+    "line": "paternal"
+  },
+  "gieser-flatten": {
+    "label": "Gieser & Flatten",
+    "short": "Minnesota",
+    "color": "#F472B6",
+    "lightColor": "#BE185D",
+    "line": "paternal"
+  },
+  "eichmann-horning": {
+    "label": "Eichmann & Horning",
+    "short": "Brandenburg → SD → CA",
+    "color": "#60A5FA",
+    "lightColor": "#2563EB",
+    "line": "maternal"
+  },
+  "grapes-bramow": {
+    "label": "Grapes & Bramow",
+    "short": "Iowa → SD",
+    "color": "#A78BFA",
+    "lightColor": "#7C3AED",
+    "line": "maternal"
+  }
+},
+  mapMarkers: [
+  {
+    "id": "zirkwitz",
+    "lat": 54.054,
+    "lng": 15.134,
+    "label": "Zirkwitz, Pomerania (Cerkwica, Poland)",
+    "detail": "Weber & Riebe homeland (1754–1882); 1863 marriage of Carl Weber & Bertha Jahnke.",
+    "category": "Penning & Weber"
+  },
+  {
+    "id": "sellin",
+    "lat": 54.028,
+    "lng": 15.182,
+    "label": "Sellin, Pomerania (Zielin, Poland)",
+    "detail": "Birthplace of Carl Gottlieb Ferdinand Weber (23 Jul 1840).",
+    "category": "Penning & Weber"
+  },
+  {
+    "id": "kussin",
+    "lat": 54.041,
+    "lng": 15.059,
+    "label": "Küssin, Pomerania (Kusin, Poland)",
+    "detail": "Birthplace of Bertha Albertine Wilhelmine Jahnke (Mar 1840).",
+    "category": "Penning & Weber"
+  },
+  {
+    "id": "tybjerg",
+    "lat": 55.344,
+    "lng": 11.797,
+    "label": "Tybjerg, Vordingborg, Denmark",
+    "detail": "Birthplace of Jørgen Hansen (19 Mar 1862); parents Hans Christophersen & Karen Sophie Jørgensdatter.",
+    "category": "Hansen & Andersen"
+  },
+  {
+    "id": "gerzlow",
+    "lat": 52.931,
+    "lng": 15.063,
+    "label": "Gerzlow, Brandenburg (Jarosławsko, Poland)",
+    "detail": "Birthplace (1852) & 1879 marriage of Ludwig John Eichman & Ernestine Schultz.",
+    "category": "Eichmann & Grapes"
+  },
+  {
+    "id": "baltimore",
+    "lat": 39.29,
+    "lng": -76.612,
+    "label": "Baltimore, Maryland",
+    "detail": "1883 port of entry for Ludwig & Ernestine Eichman.",
+    "category": "Eichmann & Grapes"
+  },
+  {
+    "id": "myrtle",
+    "lat": 43.553,
+    "lng": -93.157,
+    "label": "London Twp & Myrtle, Freeborn Co., MN",
+    "detail": "Penning, Weber & Hansen farms; Pilgrims Rest Cemetery (Carl, Bertha, Peter, Augusta).",
+    "category": "Penning & Weber"
+  },
+  {
+    "id": "glenville",
+    "lat": 43.573,
+    "lng": -93.279,
+    "label": "Glenville & Riceland Twp, Freeborn Co., MN",
+    "detail": "Birthplace of Anna Andersen (1874); Greenwood Cemetery (Jørgen Hansen).",
+    "category": "Hansen & Andersen"
+  },
+  {
+    "id": "austin",
+    "lat": 43.666,
+    "lng": -92.975,
+    "label": "Austin, Mower Co., MN",
+    "detail": "Home of Rocky & Lois Penning and Arthur & Emma Gieser; Grandview Cemetery.",
+    "category": "Penning & Weber"
+  },
+  {
+    "id": "manchester",
+    "lat": 42.484,
+    "lng": -91.455,
+    "label": "Manchester, Delaware Co., IA",
+    "detail": "Birthplace of Eleanor Marie Grapes (1936) & brother Donald Grapes (1941).",
+    "category": "Eichmann & Grapes"
+  },
+  {
+    "id": "salem-sf",
+    "lat": 43.724,
+    "lng": -97.389,
+    "label": "Salem, Clarno & Sioux Falls, SD",
+    "detail": "Eichmann homestead (1888–1950s); Grapes move to Salem; Willie & Eleanor married 1956, buried in Sioux Falls.",
+    "category": "Eichmann & Grapes"
+  },
+  {
+    "id": "santa-rosa",
+    "lat": 38.44,
+    "lng": -122.714,
+    "label": "Santa Rosa, Sonoma Co., CA",
+    "detail": "Retirement & burial of Ludwig (d. 1924) & Ernestine \"Minnie\" (d. 1932) Eichman.",
+    "category": "Eichmann & Grapes"
+  }
+],
+  placeNotes: {
+  "zirkwitz": {
+    "title": "Zirkwitz, Kreis Greifenberg, Pomerania (now Cerkwica, Poland)",
+    "era": "1754–1882",
+    "summary": "Four generations of the Weber family (Joachim, Christian Friedrich, Martin Wilhelm, and Carl) lived here as cottagers (Kossäthen) and day laborers (Tagelöhner) before emigrating to Minnesota."
+  },
+  "sellin": {
+    "title": "Sellin, Kreis Greifenberg, Pomerania (now Zielin, Poland)",
+    "era": "1840",
+    "summary": "Neighboring parish village where Carl Gottlieb Ferdinand Weber was born on 23 July 1840 (Sellin ev. KB Duplikat 1840/10)."
+  },
+  "kussin": {
+    "title": "Küssin, Kreis Greifenberg, Pomerania (now Kusin, Poland)",
+    "era": "1840",
+    "summary": "Birth village of Bertha Albertine Wilhelmine Jahnke, who married Carl Weber in Zirkwitz on 16 October 1863."
+  },
+  "tybjerg": {
+    "title": "Tybjerg, Vordingborg, Denmark",
+    "era": "1825–1880s",
+    "summary": "Zealand parish where Jørgen Hansen was born on 19 March 1862 to Hans Christophersen and Karen Sophie Jørgensdatter before immigrating to Freeborn County, Minnesota."
+  },
+  "gerzlow": {
+    "title": "Gerzlow, Kreis Soldin, Brandenburg (now Jarosławsko, Poland)",
+    "era": "1852–1883",
+    "summary": "Neumark village where Ludwig John Eichman was born (1852) and married Ernestine Wilhelmina Schultz (1879) before emigrating to America in 1883."
+  },
+  "baltimore": {
+    "title": "Baltimore, Maryland",
+    "era": "1883",
+    "summary": "Port of entry where Ludwig and Ernestine Eichman landed in 1883 en route to Dakota Territory."
+  },
+  "myrtle": {
+    "title": "London Township & Myrtle, Freeborn County, Minnesota",
+    "era": "1890s–1967",
+    "summary": "Rural farming hub right on the Iowa border where the Pennings, Webers, and Hansens settled. Pilgrims Rest Cemetery holds Carl & Bertha Weber and Peter & Augusta Penning."
+  },
+  "glenville": {
+    "title": "Glenville & Riceland Township, Freeborn County, Minnesota",
+    "era": "1874–1936",
+    "summary": "Danish-American settlement where Niels Andersen & Maren Sophie Sorensdatter's daughter Anna was born in 1874; Jørgen Hansen is buried at Greenwood Cemetery."
+  },
+  "austin": {
+    "title": "Austin, Mower County, Minnesota",
+    "era": "1930s–2024",
+    "summary": "Hometown of Lois Jean Gieser and longtime home of Elroy \"Rocky\" and Lois Penning; Grandview Cemetery holds Arthur & Emma Gieser and Rocky & Lois Penning."
+  },
+  "manchester": {
+    "title": "Manchester, Delaware County, Iowa",
+    "era": "1936–1941",
+    "summary": "Eastern Iowa community where Chester Burdette Grapes and Isadora Bramow lived when Eleanor (1936) and Donald (1941) were born."
+  },
+  "salem-sf": {
+    "title": "Salem, Clarno Township & Sioux Falls, South Dakota",
+    "era": "1888–2025",
+    "summary": "Core of the maternal line: Ludwig Eichman's homestead near Unityville/Salem, Edward & Frances's farm in Clarno Township, Chester & Isadora Grapes's later home in Salem, and Willie & Eleanor's 66-year marriage."
+  },
+  "santa-rosa": {
+    "title": "Santa Rosa & Cloverdale, Sonoma County, California",
+    "era": "1920–1932",
+    "summary": "After passing the South Dakota homestead to son Edward, Ludwig and Ernestine \"Minnie\" Eichman retired to Sonoma County, where both are buried at Santa Rosa Odd Fellows Cemetery."
+  }
+},
+  migrationArcs: [
+  {
+    "id": "arc-weber-atlantic",
+    "from": "zirkwitz",
+    "to": "myrtle",
+    "branch": "penning-weber",
+    "year": 1885,
+    "label": "Carl & Bertha Weber emigrate from Pomerania to Freeborn Co., MN",
+    "era": "1880s"
+  },
+  {
+    "id": "arc-hansen-atlantic",
+    "from": "tybjerg",
+    "to": "glenville",
+    "branch": "hansen-andersen",
+    "year": 1885,
+    "label": "Jørgen Hansen emigrates from Tybjerg, Denmark to Freeborn Co., MN",
+    "era": "1880s"
+  },
+  {
+    "id": "arc-eichman-baltimore",
+    "from": "gerzlow",
+    "to": "baltimore",
+    "branch": "eichmann-horning",
+    "year": 1883,
+    "label": "Ludwig & Ernestine Eichman sail from Brandenburg to Baltimore",
+    "era": "1883"
+  },
+  {
+    "id": "arc-eichman-dakota",
+    "from": "baltimore",
+    "to": "salem-sf",
+    "branch": "eichmann-horning",
+    "year": 1884,
+    "label": "Eichman family journeys west from Baltimore to Dakota Territory homestead",
+    "era": "1883–1888"
+  },
+  {
+    "id": "arc-eichman-california",
+    "from": "salem-sf",
+    "to": "santa-rosa",
+    "branch": "eichmann-horning",
+    "year": 1920,
+    "label": "Ludwig & Minnie Eichman retire from South Dakota to Sonoma County, CA",
+    "era": "1920"
+  },
+  {
+    "id": "arc-penning-austin",
+    "from": "myrtle",
+    "to": "austin",
+    "branch": "penning-weber",
+    "year": 1954,
+    "label": "Erhart & Rocky Penning settle in Austin, Mower County, MN",
+    "era": "1950–1954"
+  },
+  {
+    "id": "arc-grapes-salem",
+    "from": "manchester",
+    "to": "salem-sf",
+    "branch": "grapes-bramow",
+    "year": 1945,
+    "label": "Chester & Isadora Grapes move from Manchester, IA to Salem, SD",
+    "era": "1940s"
+  }
+],
+  timelineEvents: [
+  {
+    "year": 1754,
+    "endYear": 1882,
+    "lead": "1754–1882",
+    "title": "Kreis Greifenberg, Pomerania (now Poland)",
+    "detail": "Four generations of Webers, Riebes, and Jahnkes live in Zirkwitz, Sellin, Schruptow, and Küssin.",
+    "placeId": "zirkwitz",
+    "branch": "penning-weber"
+  },
+  {
+    "year": 1852,
+    "endYear": 1879,
+    "lead": "1852–1879",
+    "title": "Gerzlow, Kreis Soldin, Brandenburg (now Poland)",
+    "detail": "Ludwig John Eichman is born (1852) and marries Ernestine Wilhelmina Schultz (1879).",
+    "placeId": "gerzlow",
+    "branch": "eichmann-horning"
+  },
+  {
+    "year": 1862,
+    "endYear": 1862,
+    "lead": "1862",
+    "title": "Tybjerg, Vordingborg, Denmark",
+    "detail": "Jørgen Hansen is born to Hans Christophersen and Karen Sophie Jørgensdatter.",
+    "placeId": "tybjerg",
+    "branch": "hansen-andersen"
+  },
+  {
+    "year": 1874,
+    "endYear": 1874,
+    "lead": "1874",
+    "title": "Riceland Township, Freeborn County, Minnesota",
+    "detail": "Anna Andersen is born to Danish immigrants Niels Andersen and Maren Sophie Sorensdatter.",
+    "placeId": "glenville",
+    "branch": "hansen-andersen"
+  },
+  {
+    "year": 1883,
+    "endYear": 1888,
+    "lead": "1883",
+    "title": "Baltimore, Maryland → Dakota Territory",
+    "detail": "Ludwig and Ernestine Eichman immigrate through Baltimore and homestead near Unityville/Salem, South Dakota.",
+    "placeId": "baltimore",
+    "branch": "eichmann-horning"
+  },
+  {
+    "year": 1892,
+    "endYear": 1897,
+    "lead": "1892–1897",
+    "title": "Freeborn County, Minnesota",
+    "detail": "Jørgen Hansen marries Anna Andersen (1892); Peter Stanley Penning marries Pomeranian-born Augusta Weber (1897).",
+    "placeId": "myrtle",
+    "branch": "penning-weber"
+  },
+  {
+    "year": 1911,
+    "endYear": 1924,
+    "lead": "1911–1924",
+    "title": "Clarno Township, SD → Santa Rosa, California",
+    "detail": "Edward Eichmann marries Frances Horning (1911) and takes over the South Dakota homestead; Ludwig and Minnie retire to Sonoma County, CA.",
+    "placeId": "santa-rosa",
+    "branch": "eichmann-horning"
+  },
+  {
+    "year": 1920,
+    "endYear": 1932,
+    "lead": "1920–1932",
+    "title": "Hubbard County → Austin, Mower County, Minnesota",
+    "detail": "Emma Flatten moves south from Mantrap Township (near Nevis) to Austin, marries Arthur Gieser, and welcomes daughter Lois (1932).",
+    "placeId": "austin",
+    "branch": "gieser-flatten"
+  },
+  {
+    "year": 1929,
+    "endYear": 1950,
+    "lead": "1929–1950",
+    "title": "Minnesota–Iowa border farms",
+    "detail": "Erhart Penning and Hazel Hansen marry in Myrtle, MN (1929) and farm near London, MN, Northwood & Otranto, IA, and Lyle, MN.",
+    "placeId": "myrtle",
+    "branch": "penning-weber"
+  },
+  {
+    "year": 1936,
+    "endYear": 1956,
+    "lead": "1936–1956",
+    "title": "Manchester, Iowa → Salem, South Dakota",
+    "detail": "Chester and Isadora Grapes raise Eleanor (b. 1936) and Donald (b. 1941) outside Manchester before moving to Salem, SD, where Eleanor marries Willie Eichmann in 1956.",
+    "placeId": "manchester",
+    "branch": "grapes-bramow"
+  },
+  {
+    "year": 1954,
+    "endYear": 2025,
+    "lead": "1954–2025",
+    "title": "Austin, Minnesota & Sioux Falls, South Dakota",
+    "detail": "Rocky and Lois Penning build their family in Austin, MN; Willie and Eleanor Eichmann spend 66 years together and retire to Sioux Falls, SD.",
+    "placeId": "salem-sf",
+    "branch": "eichmann-horning"
+  }
+],
+  historicalEras: [
+  {
+    "year": 1756,
+    "label": "Seven Years’ War"
+  },
+  {
+    "year": 1789,
+    "label": "U.S. Constitution"
+  },
+  {
+    "year": 1848,
+    "label": "European Revolutions"
+  },
+  {
+    "year": 1861,
+    "label": "U.S. Civil War"
+  },
+  {
+    "year": 1883,
+    "label": "Eichman Arrival"
+  },
+  {
+    "year": 1914,
+    "label": "World War I"
+  },
+  {
+    "year": 1929,
+    "label": "Great Depression"
+  },
+  {
+    "year": 1941,
+    "label": "World War II"
+  },
+  {
+    "year": 1969,
+    "label": "Apollo 11"
+  },
+  {
+    "year": 2000,
+    "label": "Millennium"
+  }
+],
+  conflicts: [
+  {
+    "personId": "carl-weber",
+    "person": "Carl G. F. Weber",
+    "summary": "Birth date differs by two days & burial place mislisted in GEDBAS.",
+    "claimA": {
+      "source": "Sellin Evangelical Church Book (GEDBAS #1428876183)",
+      "detail": "Born 23 Jul 1840; GEDBAS mistakenly records burial as Milwaukee, WI."
+    },
+    "claimB": {
+      "source": "Gravestone & Find a Grave #73754733",
+      "detail": "Born 25 Jul 1840; confirmed buried at Pilgrims Rest Cemetery, Myrtle, MN (Plot P14)."
+    }
+  },
+  {
+    "personId": "bertha-jahnke",
+    "person": "Bertha Jahnke Weber",
+    "summary": "Birth date differs by four days & parent surname discrepancy.",
+    "claimA": {
+      "source": "FamilySearch KCN1-FT8 & GEDBAS #44713",
+      "detail": "Born 11 Mar 1840; GEDBAS indexes her under parents \"Wegner – Retzlaff\" despite surname Jahnke."
+    },
+    "claimB": {
+      "source": "Find a Grave (Myrtle, MN)",
+      "detail": "Born 15 Mar 1840; requires primary Küssin baptismal scan to verify adoption, stepfather, or non-marital birth."
+    }
+  },
+  {
+    "personId": "frances-horning",
+    "person": "Frances Horning Eichmann",
+    "summary": "11-year transcription discrepancy in 1940 census index.",
+    "claimA": {
+      "source": "1940 U.S. Census Index (Clarno, SD)",
+      "detail": "Lists \"born about 1905\" — likely an enumerator or OCR transcription error for 1894/1895."
+    },
+    "claimB": {
+      "source": "South Dakota Gravestones #43385 & Find a Grave",
+      "detail": "Gravestone confirms 30 Aug 1894 – 18 Mar 1951 (Pleasant Hill Cemetery, Miner County, SD)."
+    }
+  }
+],
+  collateralGroups: [
+  {
+    "line": "paternal",
+    "title": "Paternal Uncles & Aunts",
+    "source": "Rocky (2009) & Lois (2024) obituaries",
+    "items": [
+      "Rick (Sandra) Penning",
+      "Matthew (Tamera) Penning"
+    ]
+  },
+  {
+    "line": "paternal",
+    "title": "Paternal Cousins / Siblings",
+    "source": "Named as Rocky & Lois’s grandchildren",
+    "items": [
+      "Andrew",
+      "Christopher",
+      "Maren",
+      "Margaret",
+      "Helen"
+    ]
+  },
+  {
+    "line": "paternal",
+    "title": "Paternal Great-Uncles & Great-Aunts",
+    "source": "Public obituaries & census records",
+    "items": [
+      "Maynard \"Barney\" Penning (1932–2026)",
+      "David Eugene Penning (1937–dec.)",
+      "Elmer \"Bud\" Mytten (1920–2013)",
+      "Evelyn Madison (dec.)"
+    ]
+  },
+  {
+    "line": "maternal",
+    "title": "Maternal Aunts & Uncles",
+    "source": "Eleanor Marie Eichmann obituary (2025)",
+    "items": [
+      "Calvin (Julie) Eichmann",
+      "Christine (Ed) Cleveland",
+      "Carla (Frank) Homan",
+      "Craig Eichmann (dec.)"
+    ]
+  },
+  {
+    "line": "maternal",
+    "title": "Maternal Great-Uncle & Great-Aunt",
+    "source": "Eleanor (2025) & Donald Grapes (2020) obituaries",
+    "items": [
+      "Donald Grapes (1941–2020)",
+      "Joy Grapes",
+      "Kenny Marquardt (half-brother)"
+    ]
+  }
+],
+  deadEnds: [
+  {
+    "id": "penning",
+    "line": "paternal",
+    "branch": "penning-weber",
+    "surname": "Penning",
+    "personId": "peter-penning",
+    "title": "Peter Stanley Penning (Nov 1868 – 5 Jul 1924)",
+    "detail": "Buried Myrtle, MN, but parents and birthplace (US vs. Germany/Netherlands) are not on his public Find a Grave stub. Needs 1900/1910/1920 Freeborn Co. census + 1897 MN marriage certificate.",
+    "recordsNeeded": [
+      "1900/1910/1920 Freeborn Co. Census",
+      "1897 MN Marriage Certificate"
+    ]
+  },
+  {
+    "id": "gieser",
+    "line": "paternal",
+    "branch": "gieser-flatten",
+    "surname": "Gieser",
+    "personId": "arthur-gieser",
+    "title": "Arthur Gieser (1 Feb 1902 – 8 Dec 1972)",
+    "detail": "Buried Grandview Cemetery, Austin, MN. Parents not indexed publicly. Needs 1910–1940 census + MN birth/death index.",
+    "recordsNeeded": [
+      "1910–1940 U.S. Census",
+      "MN Birth & Death Index"
+    ]
+  },
+  {
+    "id": "flatten",
+    "line": "paternal",
+    "branch": "gieser-flatten",
+    "surname": "Flatten",
+    "personId": "emma-flatten",
+    "title": "Emma Andrena Flatten (28 Sep 1891 – 30 Jan 1969)",
+    "detail": "Likely Norwegian-American Flatten/Flaten family in Mower/Freeborn Co., MN. Needs 1900/1910 census + marriage records to Anton Mythen and Arthur Gieser.",
+    "recordsNeeded": [
+      "1900/1910 MN Census",
+      "Mythen & Gieser Marriage Records"
+    ]
+  },
+  {
+    "id": "grapes",
+    "line": "maternal",
+    "branch": "grapes-bramow",
+    "surname": "Grapes",
+    "personId": "chester-grapes",
+    "title": "Chester Burdette Grapes (1 Sep 1909 – 20 Mar 1952)",
+    "detail": "Likely connected to the Delaware County, Iowa Grapes line (Jeremiah & Elizabeth Grapes cluster around Manchester/Delhi/Hopkinton), but direct parent link needs 1910/1920/1930 IA census.",
+    "recordsNeeded": [
+      "1910/1920/1930 Delaware Co., IA Census"
+    ]
+  },
+  {
+    "id": "bramow",
+    "line": "maternal",
+    "branch": "grapes-bramow",
+    "surname": "Bramow",
+    "personId": "isadora-bramow",
+    "title": "Isadora Isabella Maria Bramow (18 Jul 1914 – 12 Feb 2009)",
+    "detail": "Strong lead: Hazel Bernice Marie Bramow (b. 1912, Beadle Co., SD; lived near Howard/Winfred, SD) was daughter of August C. Bramow & Sophia Brose (WikiTree Bramow-12), whose family came from Mecklenburg, Germany. Needs 1920/1930 census to confirm if Isadora is a younger sister or cousin.",
+    "recordsNeeded": [
+      "1920/1930 SD Census",
+      "WikiTree Bramow-12 Verification"
+    ]
+  },
+  {
+    "id": "horning",
+    "line": "maternal",
+    "branch": "eichmann-horning",
+    "surname": "Horning",
+    "personId": "frances-horning",
+    "title": "Frances Johana Horning (30 Aug 1894 – 18 Mar 1951)",
+    "detail": "Married in Canistota, McCook Co., SD (1911). Likely sister of Wilhelmina Horning (1890–1934, Greenland Twp, McCook Co.). Needs 1900/1910 McCook Co. census + SD marriage record.",
+    "recordsNeeded": [
+      "1900/1910 McCook Co. Census",
+      "1911 SD Marriage Record"
+    ]
+  },
+  {
+    "id": "eichmann",
+    "line": "maternal",
+    "branch": "eichmann-horning",
+    "surname": "Eichmann",
+    "personId": "ludwig-eichman",
+    "title": "Ludwig John Eichman (1852) & Ernestine Schultz (1857)",
+    "detail": "Gerzlow, Kreis Soldin, Brandenburg church books (pre-1874) and 1883 Baltimore passenger list are behind FamilySearch/Ancestry/Archion logins.",
+    "recordsNeeded": [
+      "Gerzlow Pre-1874 Parish Books (Archion)",
+      "1883 Baltimore Passenger Manifest"
+    ]
+  },
+  {
+    "id": "denmark",
+    "line": "paternal",
+    "branch": "hansen-andersen",
+    "surname": "Denmark",
+    "personId": "hans-christophersen",
+    "title": "Hans Christophersen (~1825) & Niels Andersen (~1838)",
+    "detail": "Danish parish books (Tybjerg, Præstø/Vordingborg) and Danish censuses (1834–1880) on Arkivalieronline/FamilySearch will push both Danish lines into the 1700s.",
+    "recordsNeeded": [
+      "Arkivalieronline Tybjerg Parish Books",
+      "1834–1880 Danish Censuses"
+    ]
+  }
+],
+  topUnlocks: [
+  {
+    "num": "01",
+    "title": "Unlock Primary Census & Immigration Scans",
+    "detail": "A free FamilySearch or Ancestry login opens 1880–1930 U.S. census images, state birth/marriage certificates, and the 1883 Baltimore passenger list."
+  },
+  {
+    "num": "02",
+    "title": "Verify Peter Penning & Arthur Gieser Birthplaces",
+    "detail": "Any family Bible notes or birthplaces for Peter Stanley Penning (1868–1924) and Arthur Gieser (1902–1972) immediately unlock two Gen 4–5 walls."
+  },
+  {
+    "num": "03",
+    "title": "Test the Bramow Mecklenburg Connection",
+    "detail": "Confirming Isadora Bramow’s parents tests whether she connects directly to the August C. Bramow & Sophia Brose cluster in Benton Co., IA / Beadle Co., SD."
+  }
+]
+};

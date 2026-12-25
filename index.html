@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Penning, Eichmann &amp; Drewes — Interactive Family Lineage Atlas (1754–2026)</title>
-  <meta name="description" content="Nine generations, 35 verified direct-line ancestors, and 272 years of documented history across Prussian Pomerania, Brandenburg, Denmark, and the American Midwest." />
+  <title>Penning, Eichmann, Drewes, Pagel &amp; Creed — Interactive Family Lineage Atlas (1754–2026)</title>
+  <meta name="description" content="Ten generations, 112 documented family members, and 272 years of history across Prussia, Hanover, Bavaria, Denmark, Tennessee, Illinois, Indiana, and the American Midwest." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -31,7 +31,7 @@
         </span>
         <span class="brand-copy">
           <span class="brand-title">Penning &middot; Eichmann &middot; Drewes</span>
-          <span class="brand-meta">1754–2026 &middot; 10 GEN &middot; 78 FAMILY MEMBERS</span>
+          <span class="brand-meta">1754–2026 &middot; 10 GEN &middot; 112 FAMILY MEMBERS</span>
         </span>
       </button>
     </div>
@@ -83,10 +83,12 @@
       <!-- Floating Filter Toolbar -->
       <div class="floating-panel tree-filters">
         <div class="pill-group" role="group" aria-label="Lineage filter">
-          <button class="pill-btn active" data-line="all">All <span class="pill-count">78</span></button>
-          <button class="pill-btn" data-line="paternal">Penning &amp; Gieser <span class="pill-count">24</span></button>
-          <button class="pill-btn" data-line="maternal">Eichmann &amp; Grapes <span class="pill-count">20</span></button>
-          <button class="pill-btn" data-line="spouse">Drewes &amp; Guyer <span class="pill-count">28</span></button>
+          <button class="pill-btn active" data-line="all">All <span class="pill-count">112</span></button>
+          <button class="pill-btn" data-line="paternal">Penning <span class="pill-count">25</span></button>
+          <button class="pill-btn" data-line="maternal">Eichmann <span class="pill-count">19</span></button>
+          <button class="pill-btn" data-line="spouse">Drewes <span class="pill-count">28</span></button>
+          <button class="pill-btn" data-line="pagel">Pagel <span class="pill-count">7</span></button>
+          <button class="pill-btn" data-line="creed">Creed <span class="pill-count">27</span></button>
         </div>
         <div class="toolbar-divider"></div>
         <div class="pill-group" role="group" aria-label="Confidence filter">
@@ -153,13 +155,15 @@
         <div class="fan-title-block">
           <span class="eyebrow">10-Generation Radial Pedigree</span>
           <h2>Ancestral Canopy</h2>
-          <p class="subtitle">Uniting James Penning’s &amp; Stephanie (Drewes) Penning’s lineages for Hazel, Leo, Logan, and Sophie—from West Union, Iowa to 1754 Prussia.</p>
+          <p class="subtitle">Explore James &amp; Stephanie’s united canopy, or switch focus to Julie (Pagel) Drewes or Garry Creed Jr.’s 7-generation Tennessee-to-Iowa lineage.</p>
         </div>
         <div class="fan-controls">
           <div class="pill-group" role="group" aria-label="Fan chart focus person">
             <button class="pill-btn active" data-fan-root="combined">Combined</button>
             <button class="pill-btn" data-fan-root="james-penning">James</button>
             <button class="pill-btn" data-fan-root="stephanie-penning">Stephanie</button>
+            <button class="pill-btn" data-fan-root="julie-pagel">Julie (Pagel)</button>
+            <button class="pill-btn" data-fan-root="garry-creed-jr">Garry (Creed)</button>
           </div>
           <div class="pill-group" role="group" aria-label="Fan chart scaling mode">
             <button class="pill-btn active" data-fan-mode="adaptive">Adaptive Fit</button>
@@ -181,7 +185,7 @@
             <p>Each concentric ring represents one generation back in time. Click any ancestor to open their full archival dossier, or click a dashed frontier cap to inspect the missing records.</p>
             <div class="fan-stats-mini">
               <div><strong>10</strong><span>Generations</span></div>
-              <div><strong>63 / 78</strong><span>Confirmed</span></div>
+              <div><strong>97 / 112</strong><span>Confirmed</span></div>
               <div><strong>272 yrs</strong><span>1754–2026</span></div>
             </div>
           </div>
@@ -267,7 +271,7 @@
           <div class="atlas-place-card" id="atlasPlaceCard"></div>
           <div class="atlas-chapters-header">
             <span class="eyebrow">Documented Movements</span>
-            <span class="chapter-count">18 Chapters</span>
+            <span class="chapter-count">22 Chapters</span>
           </div>
           <div class="atlas-chapters-list" id="atlasChaptersList"></div>
         </aside>
@@ -280,7 +284,7 @@
         <header class="chronicle-hero">
           <span class="eyebrow">Verified Archival Dossier &middot; Built Strictly From Public Records</span>
           <h1>From Prussian Pomerania to the American Heartland</h1>
-          <p class="chronicle-lead">Built from obituaries, Find a Grave memorials, U.S. Federal Censuses, FamilySearch, WikiTree, IAGenWeb, and German church-book indexes (GEDBAS), this archive unites James Penning’s and Stephanie (Drewes) Penning’s family trees for Hazel, Leo, Logan, and Sophie—tracing 78 documented family members across ten generations to 1754 Prussian Pomerania, 1790s Hanover &amp; 1851 Bavaria, 1815 Pennsylvania, 1852 Brandenburg, and Denmark. Living relatives show names and relationships only.</p>
+          <p class="chronicle-lead">Built from obituaries, Find a Grave memorials, U.S. Federal Censuses, FamilySearch, WikiTree, IAGenWeb, and German church-book indexes (GEDBAS), this archive unites the Penning, Eichmann, Drewes, Pagel, and Creed family trees—tracing 112 documented family members across ten generations to 1754 Prussian Pomerania, 1790s Hanover &amp; 1851 Bavaria, 1815 Pennsylvania, early-1800s Tennessee, 1852 Brandenburg, and Denmark. Living relatives show names and relationships only.</p>
           <div class="metrics-grid">
             <div class="metric-tile">
               <span class="metric-num">10</span>
@@ -288,9 +292,9 @@
               <span class="metric-sub">Children &rarr; 1754 Prussia</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-num">78</span>
+              <span class="metric-num">112</span>
               <span class="metric-label">Family Members</span>
-              <span class="metric-sub">63 confirmed &middot; 15 probable</span>
+              <span class="metric-sub">97 confirmed &middot; 15 probable</span>
             </div>
             <div class="metric-tile">
               <span class="metric-num">1775</span>
@@ -309,7 +313,7 @@
         <section class="chronicle-section">
           <div class="section-head">
             <span class="eyebrow">Lineage Narratives</span>
-            <h2>Three Families, Four Roots Across Two Continents</h2>
+            <h2>Five Families, Deep Roots Across Two Continents</h2>
             <p class="section-hint">Click any highlighted ancestor in the story to inspect their full dossier.</p>
           </div>
           <div class="stories-grid" id="storiesGrid"></div>
@@ -341,7 +345,7 @@
             <div>
               <span class="eyebrow">Next Unlocks</span>
               <h2>Research Frontier &amp; Brick Walls</h2>
-              <p class="section-hint">Eight lines stopped at a public-record paywall or login. Check off leads as you unlock them (saved locally in your browser).</p>
+              <p class="section-hint">Sixteen lines stopped at a public-record paywall or login. Check off leads as you unlock them (saved locally in your browser).</p>
             </div>
             <div class="frontier-progress" id="frontierProgress"></div>
           </div>
@@ -378,7 +382,7 @@
     <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Search family tree">
       <div class="cmd-input-row">
         <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.2"/><path d="m15 15-3.4-3.4"/></svg>
-        <input type="text" id="cmdInput" placeholder="Search 35 ancestors, 12 places, surnames, years, conflicts…" autocomplete="off" spellcheck="false" />
+        <input type="text" id="cmdInput" placeholder="Search 112 family members, 26 places, surnames, years, conflicts…" autocomplete="off" spellcheck="false" />
         <kbd>ESC</kbd>
       </div>
       <div class="cmd-results" id="cmdResults"></div>

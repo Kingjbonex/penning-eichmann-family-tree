@@ -49,6 +49,8 @@
   --branch-eichmann: #60a5fa;
   --branch-grapes: #a78bfa;
   --branch-drewes: #34d399;
+  --branch-pagel: #38bdf8;
+  --branch-creed: #fb923c;
 
   --status-confirmed: #34d399;
   --status-confirmed-bg: rgba(52, 211, 153, 0.12);
@@ -95,6 +97,8 @@
   --branch-eichmann: #2563eb;
   --branch-grapes: #7c3aed;
   --branch-drewes: #059669;
+  --branch-pagel: #0284c7;
+  --branch-creed: #ea580c;
 
   --status-confirmed: #059669;
   --status-confirmed-bg: rgba(5, 150, 105, 0.11);
@@ -978,10 +982,10 @@ a {
 }
 
 .branch-legend {
-  gap: 3px;
+  gap: 2px;
   padding: 5px 8px;
   overflow-x: auto;
-  max-width: 56vw;
+  max-width: 60vw;
   scrollbar-width: none;
 }
 .branch-legend::-webkit-scrollbar { display: none; }
@@ -1855,6 +1859,20 @@ a {
 }
 .inline-person-link.spouse:hover {
   background: rgba(52, 211, 153, 0.28);
+}
+
+.inline-person-link.pagel {
+  background: rgba(56, 189, 248, 0.14);
+}
+.inline-person-link.pagel:hover {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+.inline-person-link.creed {
+  background: rgba(251, 146, 60, 0.15);
+}
+.inline-person-link.creed:hover {
+  background: rgba(251, 146, 60, 0.3);
 }
 
 .story-card {

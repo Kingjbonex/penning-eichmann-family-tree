@@ -26,7 +26,7 @@
   const GEN_ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
   const GEN_TITLES = [
     "Children",
-    "Subject & Sister",
+    "Subject, Spouse & Siblings",
     "Parents",
     "Grandparents",
     "Great-Grandparents",
@@ -114,9 +114,9 @@
     const start = PEOPLE_BY_ID.get(personId);
     if (!start) return [];
     if (start.gen === 0) {
-      const james = PEOPLE_BY_ID.get("james-penning");
-      const steph = PEOPLE_BY_ID.get("stephanie-penning");
-      return [start, james, steph].filter(Boolean);
+      const father = start.fatherId ? PEOPLE_BY_ID.get(start.fatherId) : null;
+      const mother = start.motherId ? PEOPLE_BY_ID.get(start.motherId) : null;
+      return [start, father, mother].filter(Boolean);
     }
     if (start.isSibling) {
       return [start];
@@ -129,13 +129,15 @@
       chain.push(cur);
       cur = cur.childId ? PEOPLE_BY_ID.get(cur.childId) : null;
     }
-    return chain; // [ancestor, ..., james-penning or stephanie-penning]
+    return chain; // [ancestor, ..., Gen 1 root]
   }
 
   function passesFilters(person) {
     if (state.lineFilter === "paternal" && person.line !== "paternal" && person.line !== "root") return false;
     if (state.lineFilter === "maternal" && person.line !== "maternal" && person.line !== "root") return false;
-    if (state.lineFilter === "spouse" && person.line !== "spouse" && person.gen !== 0) return false;
+    if (state.lineFilter === "spouse" && person.line !== "spouse" && !(person.gen === 0 && person.motherId === "stephanie-penning")) return false;
+    if (state.lineFilter === "pagel" && person.line !== "pagel" && person.id !== "greg-drewes") return false;
+    if (state.lineFilter === "creed" && person.line !== "creed" && person.id !== "dawn-creed") return false;
     if (state.confFilter !== "all" && person.confidence !== state.confFilter) return false;
     if (state.branchHighlight && person.branch !== state.branchHighlight && person.branch !== "root") return false;
     return true;
@@ -300,10 +302,16 @@
     assignSlot("james-penning", false);
     cursor += 1.4; // clean architectural breathing room between James’s & Stephanie’s lineages
     assignSlot("stephanie-penning", false);
+    cursor += 1.6; // breathing room for Dawn & Garry Creed Jr.’s wing
+    assignSlot("garry-creed-jr", false);
+    cursor += 1.8; // breathing room for Greg & Julie (Pagel) Drewes’s wing
+    assignSlot("julie-pagel", false);
 
     // Place Sister Maren Penning cleanly right below James in Gen 1
     const jamesNode = nodes.get("james-penning");
     const stephNode = nodes.get("stephanie-penning");
+    const garryNode = nodes.get("garry-creed-jr");
+    const julieNode = nodes.get("julie-pagel");
     const maren = PEOPLE_BY_ID.get("maren-penning");
     if (jamesNode && maren) {
       const mx = isHoriz ? jamesNode.x : jamesNode.x + COL_STEP;
@@ -311,32 +319,41 @@
       nodes.set(maren.id, { person: maren, x: mx, y: my, w: CARD_W, h: CARD_H, slot: jamesNode.slot + 1 });
     }
 
-    // Place Stephanie’s siblings (Dawn & Greg) cleanly right below Stephanie in Gen 1
-    const stephSibs = ["dawn-creed", "greg-drewes"];
-    if (stephNode) {
-      stephSibs.forEach((sid, idx) => {
-        const sp = PEOPLE_BY_ID.get(sid);
-        if (!sp) return;
-        const sx = isHoriz ? stephNode.x : stephNode.x + (idx + 1) * COL_STEP;
-        const sy = isHoriz ? stephNode.y + (idx + 1) * (ROW_STEP + 4) : stephNode.y;
-        nodes.set(sp.id, { person: sp, x: sx, y: sy, w: CARD_W, h: CARD_H, slot: stephNode.slot + idx + 1 });
-      });
+    // Place Dawn (Drewes) Creed right beside Garry Creed Jr. in Gen 1
+    const dawn = PEOPLE_BY_ID.get("dawn-creed");
+    if (garryNode && dawn) {
+      const dx = isHoriz ? garryNode.x : garryNode.x - COL_STEP;
+      const dy = isHoriz ? garryNode.y - ROW_STEP - 6 : garryNode.y;
+      nodes.set(dawn.id, { person: dawn, x: dx, y: dy, w: CARD_W, h: CARD_H, slot: garryNode.slot - 1 });
     }
 
-    // Place Gen 0 Children (Hazel, Leo, Logan, Sophie) cleanly in Column 0 / Bottom Row centered between James & Stephanie
-    const childIds = ["hazel-penning", "leo-penning", "logan-penning", "sophie-penning"];
-    if (jamesNode && stephNode) {
-      const midY = (jamesNode.y + stephNode.y) / 2;
-      const midX = (jamesNode.x + stephNode.x) / 2;
+    // Place Gregory "Greg" Drewes right beside Julie (Pagel) Drewes in Gen 1
+    const greg = PEOPLE_BY_ID.get("greg-drewes");
+    if (julieNode && greg) {
+      const gx = isHoriz ? julieNode.x : julieNode.x - COL_STEP;
+      const gy = isHoriz ? julieNode.y - ROW_STEP - 6 : julieNode.y;
+      nodes.set(greg.id, { person: greg, x: gx, y: gy, w: CARD_W, h: CARD_H, slot: julieNode.slot - 1 });
+    }
+
+    // Helper to place a Gen 0 child group cleanly centered between two parents
+    function placeChildGroup(childIds, parentA, parentB) {
+      if (!parentA || !parentB) return;
+      const midY = (parentA.y + parentB.y) / 2;
+      const midX = (parentA.x + parentB.x) / 2;
       childIds.forEach((cid, idx) => {
         const cp = PEOPLE_BY_ID.get(cid);
         if (!cp) return;
         const offset = idx - (childIds.length - 1) / 2;
         const cx = isHoriz ? PAD_X : midX + offset * (CARD_W + 24);
-        const cy = isHoriz ? midY + offset * 98 : Math.max(jamesNode.y, stephNode.y) + ROW_STEP;
+        const cy = isHoriz ? midY + offset * 98 : Math.max(parentA.y, parentB.y) + ROW_STEP;
         nodes.set(cp.id, { person: cp, x: cx, y: cy, w: CARD_W, h: CARD_H, slot: idx });
       });
     }
+
+    // Place Gen 0 Children groups cleanly in Column 0 / Bottom Row
+    placeChildGroup(["hazel-penning", "leo-penning", "logan-penning", "sophie-penning"], jamesNode, stephNode);
+    placeChildGroup(["bethany-creed", "kyle-creed", "tyler-creed", "hannah-creed"], nodes.get("dawn-creed"), garryNode);
+    placeChildGroup(["sean-drewes", "daniel-drewes"], nodes.get("greg-drewes"), julieNode);
 
     // Build parent-child edges and marriage badges
     for (const [id, node] of nodes) {
@@ -345,10 +362,10 @@
       const mNode = p.motherId ? nodes.get(p.motherId) : null;
 
       if (fNode) {
-        edges.push({ from: node, to: fNode, parentId: fNode.person.id, childId: p.id, branch: p.gen === 0 ? "root" : fNode.person.branch });
+        edges.push({ from: node, to: fNode, parentId: fNode.person.id, childId: p.id, branch: fNode.person.branch });
       }
       if (mNode) {
-        edges.push({ from: node, to: mNode, parentId: mNode.person.id, childId: p.id, branch: p.gen === 0 ? "drewes-guyer" : mNode.person.branch });
+        edges.push({ from: node, to: mNode, parentId: mNode.person.id, childId: p.id, branch: mNode.person.branch });
       }
       if (!p.isSibling && p.gen > 0 && fNode && mNode && fNode.person.marriageYear) {
         const mx = isHoriz
@@ -575,9 +592,13 @@
     const banner = document.getElementById("bloodlineBanner");
     const bannerText = document.getElementById("bloodlineText");
     const clearBtn = document.getElementById("bloodlineClear");
-    if (activeFocusId && activeFocusId !== "james-penning" && activeFocusId !== "stephanie-penning" && focusPerson) {
+    const gen1Roots = ["james-penning", "stephanie-penning", "julie-pagel", "garry-creed-jr"];
+    if (activeFocusId && !gen1Roots.includes(activeFocusId) && focusPerson) {
       if (focusPerson.gen === 0) {
-        bannerText.innerHTML = `<strong>Next Generation:</strong> ${escapeHtml(focusPerson.shortName)} &rarr; James Penning &amp; Stephanie (Drewes) Penning`;
+        const f = focusPerson.fatherId ? PEOPLE_BY_ID.get(focusPerson.fatherId) : null;
+        const m = focusPerson.motherId ? PEOPLE_BY_ID.get(focusPerson.motherId) : null;
+        const pLabel = [f, m].filter(Boolean).map((x) => escapeHtml(x.shortName)).join(" &amp; ");
+        bannerText.innerHTML = `<strong>Next Generation:</strong> ${escapeHtml(focusPerson.shortName)} &rarr; ${pLabel}`;
       } else if (focusPerson.isSibling) {
         const parentLabel = focusPerson.side === "spouse" ? "Steve &amp; Olivia Drewes" : "Mark Penning &amp; Cathy Eichmann";
         bannerText.innerHTML = `<strong>Sibling:</strong> ${escapeHtml(focusPerson.shortName)} &rarr; ${parentLabel}`;
@@ -728,6 +749,38 @@
     animateCamera(vw / 2 - cx * scale, vh / 2 - cy * scale, scale);
   }
 
+  function focusFilteredNodes(instant = false) {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    let count = 0;
+    for (const n of state.layout.nodes.values()) {
+      if (!passesFilters(n.person)) continue;
+      minX = Math.min(minX, n.x);
+      maxX = Math.max(maxX, n.x + n.w);
+      minY = Math.min(minY, n.y);
+      maxY = Math.max(maxY, n.y + n.h);
+      count++;
+    }
+    if (!count) return;
+    const vp = document.getElementById("treeViewport");
+    const vw = vp.clientWidth || window.innerWidth;
+    const vh = vp.clientHeight || window.innerHeight - 60;
+    const padX = 80;
+    const padY = 100;
+    const gw = Math.max(300, maxX - minX);
+    const gh = Math.max(240, maxY - minY);
+    const scale = Math.max(0.36, Math.min(0.94, Math.min((vw - padX * 2) / gw, (vh - padY * 2) / gh)));
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    const tx = vw / 2 - cx * scale;
+    const ty = vh / 2 - cy * scale;
+    if (instant) {
+      state.cam = { x: tx, y: ty, scale };
+      applyCameraTransform();
+    } else {
+      animateCamera(tx, ty, scale);
+    }
+  }
+
   function updateMinimap() {
     const canvas = document.getElementById("minimapCanvas");
     const vpBox = document.getElementById("minimapViewport");
@@ -873,11 +926,17 @@
 
     const isCombined = state.fanRoot === "combined";
     const isStephOnly = state.fanRoot === "stephanie-penning";
+    const isJulieOnly = state.fanRoot === "julie-pagel";
+    const isGarryOnly = state.fanRoot === "garry-creed-jr";
     // RING_RADII[0] = core radius; ringDepth d draws from RING_RADII[d-1] to RING_RADII[d]
     const RING_RADII = isCombined
       ? [54, 94, 134, 174, 214, 254, 294, 334, 374, 412, 448]
       : isStephOnly
       ? [58, 112, 166, 220, 274, 328, 382, 434]
+      : isGarryOnly
+      ? [58, 118, 178, 238, 298, 358, 418]
+      : isJulieOnly
+      ? [68, 194, 326]
       : [56, 104, 152, 200, 248, 296, 344, 388, 430];
 
     const weights = new Map();
@@ -896,6 +955,8 @@
     }
     computeWeight("james-penning");
     computeWeight("stephanie-penning");
+    computeWeight("julie-pagel");
+    computeWeight("garry-creed-jr");
 
     const sectors = [];
     const frontierCaps = [];
@@ -956,6 +1017,10 @@
       walker("stephanie-penning", splitAngle, END_ANGLE, 1);
     } else if (isStephOnly) {
       walker("stephanie-penning", START_ANGLE, END_ANGLE, 0);
+    } else if (isJulieOnly) {
+      walker("julie-pagel", START_ANGLE, END_ANGLE, 0);
+    } else if (isGarryOnly) {
+      walker("garry-creed-jr", START_ANGLE, END_ANGLE, 0);
     } else {
       walker("james-penning", START_ANGLE, END_ANGLE, 0);
     }
@@ -989,24 +1054,24 @@
 
       let labelHtml = "";
       if (span >= 6.2) {
-        const tangential = span > 24 || s.ringDepth <= 2;
+        const tangential = span > 28 || (s.ringDepth === 1 && span > 22);
         let rot = tangential ? midA + 90 : midA;
         if (rot > 90) rot -= 180;
         if (rot < -90) rot += 180;
-        const maxChars = tangential ? Math.floor(span * 0.45) : 13;
+        const maxChars = tangential ? Math.max(6, Math.floor(span * 0.42)) : 12;
         let nameStr = p.shortName.replace(/"[^"]*"\s*/g, "").replace(/\s*\(b\..*?\)/g, "");
         if (nameStr.length > maxChars) {
           const parts = nameStr.split(" ");
           nameStr = parts[0].length <= maxChars ? parts[0] : nameStr.slice(0, Math.max(4, maxChars - 1)) + "…";
         }
-        const fSize = s.ringDepth <= 2 ? 11.2 : s.ringDepth <= 5 ? 10 : 9;
+        const fSize = s.ringDepth <= 2 ? 11 : s.ringDepth <= 5 ? 9.8 : 9;
         labelHtml = `
           <text x="${pos.x.toFixed(1)}" y="${pos.y.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${pos.x.toFixed(1)} ${pos.y.toFixed(1)})"
             text-anchor="middle" dominant-baseline="central" fill="${textCol}" font-size="${fSize}" font-weight="600" style="pointer-events:none;">
             ${escapeHtml(nameStr)}
           </text>
         `;
-        if (tangential && p.years && s.ringDepth <= 3 && (s.r1 - s.r0) >= 44) {
+        if (tangential && span >= 34 && p.years && s.ringDepth <= 3 && (s.r1 - s.r0) >= 44) {
           const yrPos = polarToCartesian(cx, cy, midR - 13, midA);
           labelHtml += `
             <text x="${yrPos.x.toFixed(1)}" y="${yrPos.y.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${yrPos.x.toFixed(1)} ${yrPos.y.toFixed(1)})"
@@ -1036,7 +1101,13 @@
     }
 
     // Core medallion
-    const rootCol = isStephOnly ? branchColor("drewes-guyer") : branchColor("root");
+    const rootCol = isStephOnly
+      ? branchColor("drewes-guyer")
+      : isJulieOnly
+      ? branchColor("pagel-oleson")
+      : isGarryOnly
+      ? branchColor("creed-miller")
+      : branchColor("root");
     const coreR = RING_RADII[0] - 2;
     if (isCombined) {
       svg += `
@@ -1054,6 +1125,24 @@
           <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="20">Stephanie</text>
           <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="17">Penning</text>
           <text x="${cx}" y="${cy + 31}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8">NÉE DREWES</text>
+        </g>
+      `;
+    } else if (isJulieOnly) {
+      svg += `
+        <g class="fan-wedge" data-id="julie-pagel">
+          <circle cx="${cx}" cy="${cy}" r="${coreR}" fill="${rootCol}" fill-opacity="${isDark ? 0.24 : 0.18}" stroke="${rootCol}" stroke-width="2" />
+          <text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="22">Julie</text>
+          <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="19">Drewes</text>
+          <text x="${cx}" y="${cy + 34}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8.5">NÉE PAGEL</text>
+        </g>
+      `;
+    } else if (isGarryOnly) {
+      svg += `
+        <g class="fan-wedge" data-id="garry-creed-jr">
+          <circle cx="${cx}" cy="${cy}" r="${coreR}" fill="${rootCol}" fill-opacity="${isDark ? 0.24 : 0.18}" stroke="${rootCol}" stroke-width="2" />
+          <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="20">Garry</text>
+          <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${textCol}" font-family="Instrument Serif, Georgia, serif" font-size="17">Creed Jr.</text>
+          <text x="${cx}" y="${cy + 31}" text-anchor="middle" fill="${subCol}" font-family="JetBrains Mono, monospace" font-size="8">TN &rarr; IL &rarr; IA</text>
         </g>
       `;
     } else {
@@ -1076,20 +1165,49 @@
     }
 
     svg += `</svg>`;
-    const familyBarHtml = `
-      <div class="fan-descendants-bar">
-        <span class="fan-desc-label">Children</span>
-        ${["hazel-penning", "leo-penning", "logan-penning", "sophie-penning"].map((cid) => {
-          const cp = PEOPLE_BY_ID.get(cid);
-          return cp ? `<button class="fan-desc-chip" data-open="${cp.id}">${escapeHtml(cp.shortName.split(" ")[0])}</button>` : "";
-        }).join("")}
-        <span class="fan-desc-sep"></span>
-        <span class="fan-desc-label">Siblings</span>
-        <button class="fan-desc-chip" data-open="maren-penning">Maren</button>
-        <button class="fan-desc-chip" style="border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1);" data-open="dawn-creed">Dawn</button>
-        <button class="fan-desc-chip" style="border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1);" data-open="greg-drewes">Greg</button>
-      </div>
-    `;
+    let familyBarHtml;
+    if (isJulieOnly) {
+      familyBarHtml = `
+        <div class="fan-descendants-bar">
+          <span class="fan-desc-label">Spouse</span>
+          <button class="fan-desc-chip" style="border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1);" data-open="greg-drewes">Greg Drewes</button>
+          <span class="fan-desc-sep"></span>
+          <span class="fan-desc-label">Sons</span>
+          <button class="fan-desc-chip" style="border-color:rgba(56,189,248,0.45);background:rgba(56,189,248,0.12);" data-open="sean-drewes">Sean</button>
+          <button class="fan-desc-chip" style="border-color:rgba(56,189,248,0.45);background:rgba(56,189,248,0.12);" data-open="daniel-drewes">Daniel</button>
+        </div>
+      `;
+    } else if (isGarryOnly) {
+      familyBarHtml = `
+        <div class="fan-descendants-bar">
+          <span class="fan-desc-label">Spouse</span>
+          <button class="fan-desc-chip" style="border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1);" data-open="dawn-creed">Dawn Creed</button>
+          <span class="fan-desc-sep"></span>
+          <span class="fan-desc-label">Children</span>
+          ${["bethany-creed", "kyle-creed", "tyler-creed", "hannah-creed"].map((cid) => {
+            const cp = PEOPLE_BY_ID.get(cid);
+            return cp ? `<button class="fan-desc-chip" style="border-color:rgba(251,146,60,0.45);background:rgba(251,146,60,0.12);" data-open="${cp.id}">${escapeHtml(cp.shortName.split(" ")[0])}</button>` : "";
+          }).join("")}
+        </div>
+      `;
+    } else {
+      familyBarHtml = `
+        <div class="fan-descendants-bar">
+          <span class="fan-desc-label">Children</span>
+          ${["hazel-penning", "leo-penning", "logan-penning", "sophie-penning"].map((cid) => {
+            const cp = PEOPLE_BY_ID.get(cid);
+            return cp ? `<button class="fan-desc-chip" data-open="${cp.id}">${escapeHtml(cp.shortName.split(" ")[0])}</button>` : "";
+          }).join("")}
+          <span class="fan-desc-sep"></span>
+          <span class="fan-desc-label">Siblings &amp; In-Laws</span>
+          <button class="fan-desc-chip" data-open="maren-penning">Maren</button>
+          <button class="fan-desc-chip" style="border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1);" data-open="dawn-creed">Dawn</button>
+          <button class="fan-desc-chip" style="border-color:rgba(251,146,60,0.45);background:rgba(251,146,60,0.12);" data-open="garry-creed-jr">Garry</button>
+          <button class="fan-desc-chip" style="border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1);" data-open="greg-drewes">Greg</button>
+          <button class="fan-desc-chip" style="border-color:rgba(56,189,248,0.45);background:rgba(56,189,248,0.12);" data-open="julie-pagel">Julie</button>
+        </div>
+      `;
+    }
     wrap.innerHTML = svg + familyBarHtml;
 
     wrap.querySelectorAll(".fan-desc-chip").forEach((btn) => {
@@ -1359,6 +1477,8 @@
     if (cat === "Hansen & Andersen") return "hansen-andersen";
     if (cat === "Grapes & Lamphiear") return "grapes-bramow";
     if (cat === "Drewes & Guyer") return "drewes-guyer";
+    if (cat === "Pagel & Oleson") return "pagel-oleson";
+    if (cat === "Creed & Miller") return "creed-miller";
     return "eichmann-horning";
   }
 
@@ -1464,7 +1584,12 @@
       "clermont-elgin": [14, -10],
       westersode: [-14, -10],
       "bad-windsheim": [-14, 10],
-      eldorado: [-14, -14]
+      eldorado: [-14, -14],
+      "bledsoe-tn": [14, 6],
+      "centralia-il": [-14, 4],
+      "poseyville-in": [14, 4],
+      "grandview-ia": [-14, 14],
+      "nashua-waverly-ia": [-14, 0]
     };
 
     const shortLabels = {
@@ -1476,7 +1601,12 @@
       "clermont-elgin": "Clermont & Elgin",
       westersode: "Westersode",
       "bad-windsheim": "Bad Windsheim",
-      eldorado: "Eldorado, IA"
+      eldorado: "Eldorado, IA",
+      "bledsoe-tn": "Bledsoe Co., TN",
+      "centralia-il": "Centralia, IL",
+      "poseyville-in": "Poseyville, IN",
+      "grandview-ia": "Grandview, IA",
+      "nashua-waverly-ia": "Nashua / Waverly"
     };
 
     MARKERS.forEach((m, idx) => {
@@ -1488,9 +1618,9 @@
       const anchor = ox < 0 ? "end" : "start";
       const shortCity = shortLabels[m.id] || m.label.split(",")[0];
       const showLabel = isSelected ||
-        (state.atlasRegion === "transatlantic" && ["zirkwitz", "tybjerg", "westersode", "bad-windsheim", "baltimore", "austin", "salem-sf", "santa-rosa"].includes(m.id)) ||
+        (state.atlasRegion === "transatlantic" && ["zirkwitz", "tybjerg", "westersode", "bad-windsheim", "baltimore", "austin", "salem-sf", "santa-rosa", "bledsoe-tn"].includes(m.id)) ||
         (state.atlasRegion === "europe") ||
-        (state.atlasRegion === "america" && !["myrtle", "glenville", "elkader", "clermont-elgin", "eldorado"].includes(m.id));
+        (state.atlasRegion === "america" && !["myrtle", "glenville", "elkader", "clermont-elgin", "eldorado", "nashua-waverly-ia", "manchester"].includes(m.id));
 
       svg += `
         <g class="atlas-pin" data-place="${m.id}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
@@ -1657,6 +1787,18 @@
         <p>Steve’s parents, West Union farmers ${inlineLink("rodney-drewes", "Rodney H. Drewes", "spouse")} (1915–2004) and ${inlineLink("gertrude-koester", "Gertrude E. Koester", "spouse")} (1915–2000), unite four deeply rooted German-Lutheran pioneer families of Eldorado, Iowa. Rodney’s parents were ${inlineLink("john-drewes", "John Diedrich Drewes", "spouse")} (1889–1966, son of ${inlineLink("henry-drewes", "Henry Drewes", "spouse")} &amp; ${inlineLink("adelaide-ney", "Adelheid Ney", "spouse")}) and ${inlineLink("verna-grafenberg", "Verna E. Grafenberg", "spouse")} (1894–1973, daughter of German-born Holstein breeder ${inlineLink("max-grafenberg", "Max Fredwig Grafenberg", "spouse")} &amp; ${inlineLink("mary-trapp", "Mary Anna Trapp", "spouse")}, and granddaughter of ${inlineLink("william-grafenberg", "William Grafenberg", "spouse")} &amp; ${inlineLink("hulda-schatz", "Hulda Schatz", "spouse")}). Gertrude’s father, ${inlineLink("philip-koester", "Philip Henry Koester", "spouse")} (1879–1964, married ${inlineLink("clara-hanneman", "Clara Annetta Hanneman", "spouse")} in 1903), traces directly back to Hanover and Bavaria: his father ${inlineLink("johann-koster", "Johann Köster", "spouse")} (1851–1925) came from Westersode, Hanover with his widowed mother ${inlineLink("anna-ahrens", "Anna Margaretha Ahrens", "spouse")} (1819–1901, daughter of ${inlineLink("gerd-ahrens", "Gerd Ahrens", "spouse")} &amp; ${inlineLink("trine-steffens", "Trine Adelheid Steffens", "spouse")}) and married ${inlineLink("anna-maria-trapp", "Anna Maria Trapp", "spouse")} (b. 1851 in Bad Windsheim, Bavaria) in Fort Atkinson in 1870.</p>
         <p>On Olivia’s side, her parents ${inlineLink("aubrey-guyer", "Aubrey Clifford Guyer", "spouse")} and ${inlineLink("mabel-christianson", "Mabel Etta Christianson", "spouse")} married in Clermont in August 1927 (celebrating their 50th anniversary in 1977) and raised fifteen children on their farm near Elgin—tracing back to Dover Township farmers ${inlineLink("ethan-guyer-sr", "Ethan Grant Guyer", "spouse")} (b. ~1864) and ${inlineLink("emma-nelson", "Emma Josephine Nelson", "spouse")} (b. ~1876), and Clermont’s ${inlineLink("ole-christianson", "Ole Christianson", "spouse")}.</p>
       </article>
+      <article class="story-card">
+        <span class="eyebrow" style="color:var(--branch-pagel);">Julie’s Lineage &middot; 4 Generations &middot; Shell Rock, Nashua &amp; Waverly, Iowa</span>
+        <h3>Story of Julie (Pagel) Drewes’s Line</h3>
+        <p>${inlineLink("greg-drewes", "Gregory “Greg” Drewes", "spouse")} married ${inlineLink("julie-pagel", "Julie (Pagel) Drewes", "pagel")}, raising sons ${inlineLink("sean-drewes", "Sean Drewes", "pagel")} and ${inlineLink("daniel-drewes", "Daniel Drewes", "pagel")} in Waverly, Iowa. Julie’s father, ${inlineLink("duane-pagel", "Duane Lavern Pagel", "pagel")} (1934–2017), was born in Shell Rock, Butler County, Iowa, served in the U.S. Army in Yokohama, Japan (1955–1957), and married ${inlineLink("janet-oleson", "Janet (Oleson) Pagel", "pagel")} on April 10, 1960. Together they farmed near Nashua before Duane worked for the Iowa Department of Transportation.</p>
+        <p>Duane was the son of ${inlineLink("carl-pagel", "Carl Pagel", "pagel")} and ${inlineLink("anna-jurgens", "Anna (Jurgens) Pagel", "pagel")} of Shell Rock and Waverly, Iowa, who raised five children—Duane, Joseph Wayne (1939–2024), Richard, Myrna (Klunder), and Judy (VanRaden). Two clean research frontiers remain to push Julie’s tree further back: the 1940/1950 Butler County censuses for Carl Pagel &amp; Anna Jurgens, and Janet Oleson’s parents in Chickasaw or Bremer County.</p>
+      </article>
+      <article class="story-card">
+        <span class="eyebrow" style="color:var(--branch-creed);">Garry’s Lineage &middot; 7 Generations &middot; Early-1800s Tennessee &rarr; Illinois &rarr; Indiana &rarr; Iowa</span>
+        <h3>Story of Garry Creed’s Line</h3>
+        <p>${inlineLink("dawn-creed", "Dawn (Drewes) Creed", "spouse")} married ${inlineLink("garry-creed-jr", "Garry Creed Jr.", "creed")}, raising ${inlineLink("bethany-creed", "Bethany", "creed")}, ${inlineLink("kyle-creed", "Kyle", "creed")}, ${inlineLink("tyler-creed", "Tyler", "creed")}, and ${inlineLink("hannah-creed", "Hannah Creed", "creed")} in Center Point, Iowa. Garry Jr.’s parents—${inlineLink("garry-creed-sr", "Garry Creed Sr.", "creed")} and Poseyville, Indiana native ${inlineLink("linda-miller", "Linda Lou (Miller) Creed", "creed")} (1945–2015, daughter of ${inlineLink("laverne-miller", "LaVerne Miller", "creed")} and ${inlineLink("violet-christmas", "Violet Christmas", "creed")})—married in East Dubuque in 1965 and settled in Grandview and Muscatine, Iowa.</p>
+        <p>Garry’s paternal line reaches back seven verified generations into early-1800s Tennessee. His grandparents ${inlineLink("dwight-creed", "Dwight Samuel Creed", "creed")} (1916–1984) and ${inlineLink("donna-carter", "Donna Earline Carter", "creed")} (1925–2021, Centralia’s City Treasurer for 29 years, daughter of ${inlineLink("charlie-carter", "Charlie Carter", "creed")} &amp; ${inlineLink("fannie-williams", "Fannie Williams", "creed")}) lived in Centralia, Illinois. Dwight was the son of coal miner ${inlineLink("earl-creed", "Earl Newton Creed", "creed")} (1891–1931) and ${inlineLink("vivian-garren", "Vivian Mae Garren", "creed")} (1895–1945, daughter of ${inlineLink("walter-garren", "Walter Garren", "creed")} &amp; ${inlineLink("harriet-sanders", "Harriet Sanders", "creed")}), grandson of ${inlineLink("james-creed-jr", "James Henderson Creed Jr.", "creed")} (1851–1909) and ${inlineLink("cora-warren", "Cora Angeline Warren", "creed")} (1869–1898), and great-grandson of Tennessee natives ${inlineLink("james-creed-sr", "James Henderson Creed Sr.", "creed")} (1827–1902, son of ${inlineLink("robert-creed", "Robert Creed", "creed")} &amp; ${inlineLink("elizabeth-reed", "Elizabeth Reed", "creed")}) and ${inlineLink("stacey-randolph", "Stacey Jane Randolph", "creed")} (1827–1885, born in Bledsoe County, TN to ${inlineLink("william-randolph", "William Randolph", "creed")} &amp; ${inlineLink("nancy-reed", "Nancy Reed", "creed")}).</p>
+      </article>
     `;
     storiesEl.querySelectorAll(".inline-person-link").forEach((btn) => {
       btn.addEventListener("click", () => openDossier(btn.dataset.person));
@@ -1687,9 +1829,23 @@
 
     // Collateral relatives
     const colEl = document.getElementById("collateralGrid");
+    const lineColorMap = {
+      paternal: "var(--branch-penning)",
+      maternal: "var(--branch-eichmann)",
+      spouse: "var(--branch-drewes)",
+      pagel: "var(--branch-pagel)",
+      creed: "var(--branch-creed)"
+    };
+    const lineLabelMap = {
+      paternal: "paternal line",
+      maternal: "maternal line",
+      spouse: "drewes & guyer",
+      pagel: "pagel & oleson",
+      creed: "creed & miller"
+    };
     colEl.innerHTML = COLLATERAL.map((g) => `
       <div class="collateral-card">
-        <span class="eyebrow" style="color:${g.line === "maternal" ? "var(--branch-eichmann)" : (g.line === "spouse" ? "var(--branch-drewes)" : "var(--branch-penning)")};">${g.line === "spouse" ? "drewes & guyer" : g.line + " line"}</span>
+        <span class="eyebrow" style="color:${lineColorMap[g.line] || "var(--branch-penning)"};">${lineLabelMap[g.line] || (g.line + " line")}</span>
         <h3>${escapeHtml(g.title)}</h3>
         <div class="collateral-source">${escapeHtml(g.source)}</div>
         <div class="collateral-chips">
@@ -1787,8 +1943,10 @@
       const jp = PEOPLE_BY_ID.get("james-penning");
       if (jp) siblings.push(jp);
     } else if (p.gen === 0) {
-      for (const cid of ["hazel-penning", "leo-penning", "logan-penning", "sophie-penning"]) {
-        if (cid !== p.id) { const sp = PEOPLE_BY_ID.get(cid); if (sp) siblings.push(sp); }
+      for (const other of PEOPLE) {
+        if (other.gen === 0 && other.id !== p.id && other.fatherId === p.fatherId && other.motherId === p.motherId) {
+          siblings.push(other);
+        }
       }
     }
     const lead = p.brickWall ? DEAD_ENDS_BY_ID.get(p.brickWall) : null;
@@ -1810,9 +1968,9 @@
     if (mother) kinHtml.push(`<button class="kin-chip" data-open="${mother.id}"><span class="kin-role">Mother</span><span>${escapeHtml(mother.shortName)}</span></button>`);
     if (spouse) kinHtml.push(`<button class="kin-chip" data-open="${spouse.id}"><span class="kin-role">Spouse</span><span>${escapeHtml(spouse.shortName)}</span></button>`);
     for (const sib of siblings) {
-      const role = ["maren-penning", "dawn-creed", "stephanie-penning"].includes(sib.id)
+      const role = ["maren-penning", "dawn-creed", "stephanie-penning", "hazel-penning", "sophie-penning", "bethany-creed", "hannah-creed"].includes(sib.id)
         ? "Sister"
-        : (["james-penning", "greg-drewes"].includes(sib.id) ? "Brother" : "Sibling");
+        : (["james-penning", "greg-drewes", "leo-penning", "logan-penning", "sean-drewes", "daniel-drewes", "kyle-creed", "tyler-creed"].includes(sib.id) ? "Brother" : "Sibling");
       kinHtml.push(`<button class="kin-chip" data-open="${sib.id}"><span class="kin-role">${role}</span><span>${escapeHtml(sib.shortName)}</span></button>`);
     }
     if (extraChildren.length) {
@@ -1841,7 +1999,7 @@
 
       ${chain.length > 1 ? `
         <div>
-          <h3 class="dossier-section-title">Direct Lineage Path (${chain.length - 1} steps from James)</h3>
+          <h3 class="dossier-section-title">Direct Lineage Path (${chain.length - 1} steps from ${escapeHtml(chain[0].shortName.split(" ")[0])})</h3>
           <div class="lineage-trail">
             ${chain.map((c, idx) => `
               ${idx > 0 ? `<span class="trail-arrow">→</span>` : ""}
@@ -2090,13 +2248,14 @@
 
     // Branch Legend Chips
     const legendEl = document.getElementById("branchLegend");
-    const keys = ["penning-weber", "hansen-andersen", "gieser-flatten", "eichmann-horning", "grapes-bramow", "drewes-guyer"];
+    const keys = ["penning-weber", "hansen-andersen", "gieser-flatten", "eichmann-horning", "grapes-bramow", "drewes-guyer", "pagel-oleson", "creed-miller"];
     legendEl.innerHTML = keys.map((k) => {
       const b = BRANCHES[k];
+      const shortLbl = b.label.split(" & ")[0];
       return `
         <button class="branch-chip" data-branch="${k}" title="Highlight ${escapeHtml(b.label)} (${escapeHtml(b.short)})">
           <span class="branch-swatch" style="background:${branchColor(k)}"></span>
-          <span>${escapeHtml(b.label)}</span>
+          <span>${escapeHtml(shortLbl)}</span>
         </button>
       `;
     }).join("");
@@ -2153,6 +2312,11 @@
         state.lineFilter = btn.dataset.line;
         document.querySelectorAll("[data-line]").forEach((b) => b.classList.toggle("active", b.dataset.line === state.lineFilter));
         updateTreeVisualStates();
+        if (state.lineFilter === "all") {
+          fitTreeToViewport(false);
+        } else {
+          focusFilteredNodes();
+        }
       });
     });
 
@@ -2327,6 +2491,20 @@
     const urlView = params.get("view") || window.location.hash.replace("#", "");
     const urlPerson = params.get("person");
     const urlRegion = params.get("region");
+    const urlFanRoot = params.get("fanRoot");
+    const urlLine = params.get("line");
+    if (urlFanRoot && ["combined", "james-penning", "stephanie-penning", "julie-pagel", "garry-creed-jr"].includes(urlFanRoot)) {
+      state.fanRoot = urlFanRoot;
+      document.querySelectorAll("[data-fan-root]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.fanRoot === state.fanRoot);
+      });
+    }
+    if (urlLine && ["all", "paternal", "maternal", "spouse", "pagel", "creed"].includes(urlLine)) {
+      state.lineFilter = urlLine;
+      document.querySelectorAll("[data-line]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.line === state.lineFilter);
+      });
+    }
     if (urlRegion && ATLAS_REGIONS[urlRegion]) {
       state.atlasRegion = urlRegion;
       document.querySelectorAll("#atlasRegionGroup .pill-btn").forEach((b) => {
@@ -2364,6 +2542,10 @@
 
       if (["tree", "fan", "timeline", "atlas", "chronicle"].includes(urlView)) {
         switchView(urlView);
+      }
+      if (urlLine && urlLine !== "all") {
+        updateTreeVisualStates();
+        focusFilteredNodes(true);
       }
       if (urlPerson && PEOPLE_BY_ID.has(urlPerson)) {
         state.pinnedTraceId = urlPerson;

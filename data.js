@@ -1,4 +1,4 @@
-// Complete Verified Penning, Eichmann & Drewes Family Tree Dataset (1754–2026)
+// Complete Verified Penning, Eichmann, Drewes, Pagel & Creed Family Tree Dataset (1754–2026)
 window.FAMILY_DATA = {
   "people": [
     {
@@ -1966,7 +1966,7 @@ window.FAMILY_DATA = {
         "greg-drewes"
       ],
       "parents": "Steven \"Steve\" Drewes & Olivia Thelma (Guyer) Drewes",
-      "marriage": "Married Garry Creed",
+      "marriage": "Married Garry Creed Jr.",
       "matchNote": "Named as surviving daughter Dawn (Garry) Creed in Olivia Drewes’s 2017 obituary (living; name and relationship only).",
       "placeIds": [
         "west-union"
@@ -1976,6 +1976,13 @@ window.FAMILY_DATA = {
           "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
           "url": "https://www.graufuneralhomes.com/obituaries/"
         }
+      ],
+      "spouseId": "garry-creed-jr",
+      "childrenIds": [
+        "bethany-creed",
+        "kyle-creed",
+        "tyler-creed",
+        "hannah-creed"
       ]
     },
     {
@@ -2001,7 +2008,7 @@ window.FAMILY_DATA = {
         "dawn-creed"
       ],
       "parents": "Steven \"Steve\" Drewes & Olivia Thelma (Guyer) Drewes",
-      "marriage": "Married Julie Drewes",
+      "marriage": "Married Julie (Pagel) Drewes",
       "matchNote": "Named as surviving son Gregory (Julie) Drewes in Olivia Drewes’s 2017 obituary (living; name and relationship only).",
       "placeIds": [
         "west-union"
@@ -2011,6 +2018,11 @@ window.FAMILY_DATA = {
           "label": "Olivia Drewes obituary (Grau Funeral Homes, 2017)",
           "url": "https://www.graufuneralhomes.com/obituaries/"
         }
+      ],
+      "spouseId": "julie-pagel",
+      "childrenIds": [
+        "sean-drewes",
+        "daniel-drewes"
       ]
     },
     {
@@ -2970,6 +2982,1206 @@ window.FAMILY_DATA = {
           "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Trine+Adelheid&q.surname=Steffens"
         }
       ]
+    },
+    {
+      "id": "sean-drewes",
+      "name": "Sean Drewes",
+      "shortName": "Sean Drewes",
+      "monogram": "SD",
+      "gen": 0,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Drewes / Pagel",
+      "relationship": "Nephew (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "fatherId": "greg-drewes",
+      "motherId": "julie-pagel",
+      "siblingIds": [
+        "daniel-drewes"
+      ],
+      "parents": "Gregory \"Greg\" Drewes & Julie (Pagel) Drewes",
+      "matchNote": "Named as grandson Sean Drewes in both Olivia Drewes (2017) and Duane Pagel (2017) obituaries (living; name and relationship only).",
+      "placeIds": [
+        "nashua-waverly-ia"
+      ],
+      "sources": [
+        {
+          "label": "Duane L. Pagel obituary (Hugeback FH, 2017)",
+          "url": "https://www.hugebackfuneralhome.com/"
+        },
+        {
+          "label": "Olivia Drewes obituary (Grau FH, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "daniel-drewes",
+      "name": "Daniel Drewes",
+      "shortName": "Daniel Drewes",
+      "monogram": "DD",
+      "gen": 0,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Drewes / Pagel",
+      "relationship": "Nephew (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "fatherId": "greg-drewes",
+      "motherId": "julie-pagel",
+      "siblingIds": [
+        "sean-drewes"
+      ],
+      "parents": "Gregory \"Greg\" Drewes & Julie (Pagel) Drewes",
+      "matchNote": "Named as grandson Daniel Drewes in both Olivia Drewes (2017) and Duane Pagel (2017) obituaries (living; name and relationship only).",
+      "placeIds": [
+        "nashua-waverly-ia"
+      ],
+      "sources": [
+        {
+          "label": "Duane L. Pagel obituary (Hugeback FH, 2017)",
+          "url": "https://www.hugebackfuneralhome.com/"
+        },
+        {
+          "label": "Olivia Drewes obituary (Grau FH, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "julie-pagel",
+      "name": "Julie (Pagel) Drewes",
+      "shortName": "Julie Drewes",
+      "monogram": "JD",
+      "gen": 1,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Pagel / Oleson",
+      "relationship": "Sister-in-Law (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "spouseId": "greg-drewes",
+      "fatherId": "duane-pagel",
+      "motherId": "janet-oleson",
+      "childrenIds": [
+        "sean-drewes",
+        "daniel-drewes"
+      ],
+      "parents": "Duane Lavern Pagel & Janet (Oleson) Pagel",
+      "marriage": "Married Gregory \"Greg\" Drewes",
+      "matchNote": "Confirmed daughter of Duane Lavern Pagel & Janet (Oleson) Pagel and wife of Gregory Drewes of Waverly, IA in Duane Pagel’s 2017 obituary (living; name and relationship only).",
+      "placeIds": [
+        "nashua-waverly-ia"
+      ],
+      "sources": [
+        {
+          "label": "Duane L. Pagel obituary (Hugeback FH, 2017)",
+          "url": "https://www.hugebackfuneralhome.com/"
+        }
+      ]
+    },
+    {
+      "id": "duane-pagel",
+      "name": "Duane Lavern Pagel",
+      "shortName": "Duane Pagel",
+      "monogram": "DP",
+      "gen": 2,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Pagel / Jurgens",
+      "relationship": "Julie’s Father",
+      "confidence": "Confirmed",
+      "years": "1934–2017",
+      "birthYear": 1934,
+      "deathYear": 2017,
+      "marriageYear": 1960,
+      "birth": "11 Feb 1934, Shell Rock, Butler County, IA",
+      "death": "31 Mar 2017, New Hampton, Chickasaw County, IA (age 83)",
+      "burial": "Oak Hill Cemetery, Nashua, Chickasaw County, IA (services at St. John Lutheran Church)",
+      "marriage": "10 Apr 1960 to Janet Oleson, St. John Lutheran Church, Nashua, IA (56 years)",
+      "places": "Shell Rock & Nashua, IA; Yokohama, Japan (U.S. Army, 1955–1957)",
+      "parents": "Carl Pagel & Anna (Jurgens) Pagel",
+      "spouseId": "janet-oleson",
+      "childId": "julie-pagel",
+      "fatherId": "carl-pagel",
+      "motherId": "anna-jurgens",
+      "placeIds": [
+        "nashua-waverly-ia"
+      ],
+      "bio": "Served in the U.S. Army in Yokohama, Japan (1955–1957). Longtime resident of Nashua, Iowa where he worked for Nashua Equity, the Nashua Town & Country Club, and as groundskeeper for the City of Nashua park system until retiring in 2006. Father of Julie (Gregory) Drewes and grandfather of Sean & Daniel.",
+      "matchNote": "Confirmed father of Julie (Gregory) Drewes and son of Carl & Anna (Jurgens) Pagel in his 2017 Hugeback Johnson Funeral Home obituary.",
+      "sources": [
+        {
+          "label": "Duane L. Pagel obituary (Hugeback FH, 2017)",
+          "url": "https://www.hugebackfuneralhome.com/"
+        },
+        {
+          "label": "Brother Joseph Wayne Pagel obituary (Kaiser-Corson, 2024)",
+          "url": "https://www.kaisercorson.com/"
+        }
+      ]
+    },
+    {
+      "id": "janet-oleson",
+      "name": "Janet (Oleson) Pagel",
+      "shortName": "Janet Oleson",
+      "monogram": "JO",
+      "gen": 2,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Oleson (Nashua, IA)",
+      "relationship": "Julie’s Mother (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "marriage": "10 Apr 1960 to Duane Lavern Pagel, St. John Lutheran Church, Nashua, IA (56 years)",
+      "spouseId": "duane-pagel",
+      "childId": "julie-pagel",
+      "brickWall": "oleson",
+      "placeIds": [
+        "nashua-waverly-ia"
+      ],
+      "matchNote": "Confirmed wife of Duane Lavern Pagel (maiden name Oleson) and mother of Julie Drewes in Duane’s 2017 obituary (living; privacy protected).",
+      "sources": [
+        {
+          "label": "Duane L. Pagel obituary (Hugeback FH, 2017)",
+          "url": "https://www.hugebackfuneralhome.com/"
+        }
+      ]
+    },
+    {
+      "id": "carl-pagel",
+      "name": "Carl Pagel",
+      "shortName": "Carl Pagel",
+      "monogram": "CP",
+      "gen": 3,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Pagel (Bremer/Butler, IA)",
+      "relationship": "Julie’s Paternal Grandfather",
+      "confidence": "Confirmed",
+      "years": "fl. 1934–1939",
+      "birthYear": 1906,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Shell Rock, Waverly, Plainfield & Clarksville, Bremer/Butler Counties, IA",
+      "spouseId": "anna-jurgens",
+      "childId": "duane-pagel",
+      "brickWall": "pagel",
+      "placeIds": [
+        "nashua-waverly-ia"
+      ],
+      "bio": "Father of Duane Lavern Pagel (1934–2017), Joseph Wayne Pagel (1939–2024), Richard Pagel, Myrna (Leonard) Klunder, and Judy (Orville) VanRaden with wife Anna Jurgens.",
+      "matchNote": "Confirmed father of Duane & Joseph Pagel across both 2017 Hugeback FH and 2024 Kaiser-Corson obituaries.",
+      "sources": [
+        {
+          "label": "Duane L. Pagel obituary (2017)",
+          "url": "https://www.hugebackfuneralhome.com/"
+        },
+        {
+          "label": "Joseph W. Pagel obituary (2024)",
+          "url": "https://www.kaisercorson.com/"
+        }
+      ]
+    },
+    {
+      "id": "anna-jurgens",
+      "name": "Anna (Jurgens) Pagel",
+      "shortName": "Anna Jurgens",
+      "monogram": "AJ",
+      "gen": 3,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Jurgens (IA)",
+      "relationship": "Julie’s Paternal Grandmother",
+      "confidence": "Confirmed",
+      "years": "fl. 1934–1939",
+      "birthYear": 1909,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Shell Rock & Waverly, Bremer/Butler Counties, IA",
+      "spouseId": "carl-pagel",
+      "childId": "duane-pagel",
+      "brickWall": "pagel",
+      "placeIds": [
+        "nashua-waverly-ia"
+      ],
+      "matchNote": "Confirmed mother of Duane & Joseph Pagel (maiden name Jurgens) in 2017 and 2024 obituaries.",
+      "sources": [
+        {
+          "label": "Duane L. Pagel obituary (2017)",
+          "url": "https://www.hugebackfuneralhome.com/"
+        },
+        {
+          "label": "Joseph W. Pagel obituary (2024)",
+          "url": "https://www.kaisercorson.com/"
+        }
+      ]
+    },
+    {
+      "id": "bethany-creed",
+      "name": "Bethany (Creed) Garner",
+      "shortName": "Bethany Creed",
+      "monogram": "BC",
+      "gen": 0,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed / Drewes",
+      "relationship": "Niece (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "fatherId": "garry-creed-jr",
+      "motherId": "dawn-creed",
+      "siblingIds": [
+        "kyle-creed",
+        "tyler-creed",
+        "hannah-creed"
+      ],
+      "parents": "Garry Creed Jr. & Dawn (Drewes) Creed",
+      "marriage": "Partner / Married Brantley Garner",
+      "matchNote": "Named as granddaughter in both Linda L. Creed (2015) and Olivia Drewes (2017) obituaries (living; name and relationship only).",
+      "placeIds": [
+        "grandview-ia"
+      ],
+      "sources": [
+        {
+          "label": "Linda L. Creed obituary (2015)",
+          "url": "https://www.sandhfuneralservice.com/"
+        },
+        {
+          "label": "Olivia Drewes obituary (2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "kyle-creed",
+      "name": "Kyle Creed",
+      "shortName": "Kyle Creed",
+      "monogram": "KC",
+      "gen": 0,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed / Drewes",
+      "relationship": "Nephew (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "fatherId": "garry-creed-jr",
+      "motherId": "dawn-creed",
+      "siblingIds": [
+        "bethany-creed",
+        "tyler-creed",
+        "hannah-creed"
+      ],
+      "parents": "Garry Creed Jr. & Dawn (Drewes) Creed",
+      "marriage": "Married Krista Creed",
+      "matchNote": "Named as grandson in both Linda L. Creed (2015) and Olivia Drewes (2017) obituaries (living; name and relationship only).",
+      "placeIds": [
+        "grandview-ia"
+      ],
+      "sources": [
+        {
+          "label": "Linda L. Creed obituary (2015)",
+          "url": "https://www.sandhfuneralservice.com/"
+        },
+        {
+          "label": "Olivia Drewes obituary (2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "tyler-creed",
+      "name": "Tyler Creed",
+      "shortName": "Tyler Creed",
+      "monogram": "TC",
+      "gen": 0,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed / Drewes",
+      "relationship": "Nephew (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "fatherId": "garry-creed-jr",
+      "motherId": "dawn-creed",
+      "siblingIds": [
+        "bethany-creed",
+        "kyle-creed",
+        "hannah-creed"
+      ],
+      "parents": "Garry Creed Jr. & Dawn (Drewes) Creed",
+      "matchNote": "Named as grandson in both Linda L. Creed (2015) and Olivia Drewes (2017) obituaries (living; name and relationship only).",
+      "placeIds": [
+        "grandview-ia"
+      ],
+      "sources": [
+        {
+          "label": "Linda L. Creed obituary (2015)",
+          "url": "https://www.sandhfuneralservice.com/"
+        },
+        {
+          "label": "Olivia Drewes obituary (2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "hannah-creed",
+      "name": "Hannah Creed",
+      "shortName": "Hannah Creed",
+      "monogram": "HC",
+      "gen": 0,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed / Drewes",
+      "relationship": "Niece (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "fatherId": "garry-creed-jr",
+      "motherId": "dawn-creed",
+      "siblingIds": [
+        "bethany-creed",
+        "kyle-creed",
+        "tyler-creed"
+      ],
+      "parents": "Garry Creed Jr. & Dawn (Drewes) Creed",
+      "matchNote": "Named as granddaughter in both Linda L. Creed (2015) and Olivia Drewes (2017) obituaries (living; name and relationship only).",
+      "placeIds": [
+        "grandview-ia"
+      ],
+      "sources": [
+        {
+          "label": "Linda L. Creed obituary (2015)",
+          "url": "https://www.sandhfuneralservice.com/"
+        },
+        {
+          "label": "Olivia Drewes obituary (2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "garry-creed-jr",
+      "name": "Garry Creed Jr.",
+      "shortName": "Garry Creed Jr.",
+      "monogram": "GC",
+      "gen": 1,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed / Miller",
+      "relationship": "Brother-in-Law (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "spouseId": "dawn-creed",
+      "fatherId": "garry-creed-sr",
+      "motherId": "linda-miller",
+      "childrenIds": [
+        "bethany-creed",
+        "kyle-creed",
+        "tyler-creed",
+        "hannah-creed"
+      ],
+      "parents": "Garry Creed Sr. & Linda Lou (Miller) Creed",
+      "marriage": "Married Dawn (Drewes) Creed",
+      "matchNote": "Confirmed son of Garry Creed Sr. & Linda L. (Miller) Creed and husband of Dawn (Drewes) Creed of Center Point, IA across 2015 and 2017 obituaries (living; privacy protected).",
+      "placeIds": [
+        "grandview-ia"
+      ],
+      "sources": [
+        {
+          "label": "Linda L. Creed obituary (Snyder & Hollenbaugh, 2015)",
+          "url": "https://www.sandhfuneralservice.com/"
+        },
+        {
+          "label": "Olivia Drewes obituary (Grau FH, 2017)",
+          "url": "https://www.graufuneralhomes.com/obituaries/"
+        }
+      ]
+    },
+    {
+      "id": "garry-creed-sr",
+      "name": "Garry Creed Sr.",
+      "shortName": "Garry Creed Sr.",
+      "monogram": "GC",
+      "gen": 2,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed / Carter",
+      "relationship": "Garry Jr.’s Father (Living)",
+      "confidence": "Confirmed",
+      "living": true,
+      "marriageYear": 1965,
+      "marriage": "9 Jan 1965 to Linda Lou Miller, East Dubuque, IL (50 years)",
+      "parents": "Dwight Samuel Creed & Donna Earline (Carter) Creed",
+      "spouseId": "linda-miller",
+      "childId": "garry-creed-jr",
+      "fatherId": "dwight-creed",
+      "motherId": "donna-carter",
+      "placeIds": [
+        "grandview-ia",
+        "centralia-il"
+      ],
+      "matchNote": "Confirmed son of Dwight Samuel Creed & Donna Earline (Carter) Creed and husband of Linda Lou Miller in 2015 and 2021 Snyder & Hollenbaugh obituaries (living; privacy protected).",
+      "sources": [
+        {
+          "label": "Donna Earline Creed obituary (Snyder & Hollenbaugh, 2021)",
+          "url": "https://www.sandhfuneralservice.com/"
+        },
+        {
+          "label": "Linda L. Creed obituary (2015)",
+          "url": "https://www.sandhfuneralservice.com/"
+        }
+      ]
+    },
+    {
+      "id": "linda-miller",
+      "name": "Linda Lou (Miller) Creed",
+      "shortName": "Linda Miller",
+      "monogram": "LM",
+      "gen": 2,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Miller / Christmas (IN → IA)",
+      "relationship": "Garry Jr.’s Mother",
+      "confidence": "Confirmed",
+      "years": "1945–2015",
+      "birthYear": 1945,
+      "deathYear": 2015,
+      "birth": "24 Oct 1945, Poseyville, Posey County, IN",
+      "death": "13 May 2015, Trinity Muscatine, Muscatine, IA (age 69)",
+      "marriage": "9 Jan 1965 to Garry Creed Sr., East Dubuque, IL (50 years)",
+      "places": "Poseyville, IN; Grandview & Muscatine, IA",
+      "parents": "LaVerne Miller & Violet (Christmas) Miller",
+      "spouseId": "garry-creed-sr",
+      "childId": "garry-creed-jr",
+      "fatherId": "laverne-miller",
+      "motherId": "violet-christmas",
+      "placeIds": [
+        "poseyville-in",
+        "grandview-ia"
+      ],
+      "bio": "Born in Poseyville, Indiana to LaVerne and Violet (Christmas) Miller; married Garry Creed Sr. in East Dubuque, Illinois in January 1965 and lived in Grandview, Iowa. Mother of Garry Creed Jr. and grandmother of Bethany, Kyle, Tyler, and Hannah.",
+      "matchNote": "Full name, vital dates, birthplace, parents, and children confirmed directly in her May 2015 Snyder & Hollenbaugh obituary.",
+      "sources": [
+        {
+          "label": "Linda L. Creed obituary (Snyder & Hollenbaugh, 2015)",
+          "url": "https://www.sandhfuneralservice.com/"
+        }
+      ]
+    },
+    {
+      "id": "dwight-creed",
+      "name": "Dwight Samuel Creed",
+      "shortName": "Dwight Creed",
+      "monogram": "DC",
+      "gen": 3,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed / Garren (IL)",
+      "relationship": "Garry Jr.’s Paternal Grandfather",
+      "confidence": "Confirmed",
+      "years": "1916–1984",
+      "birthYear": 1916,
+      "deathYear": 1984,
+      "marriageYear": 1951,
+      "birth": "22 Jul 1916, Marion County, IL",
+      "death": "5 Apr 1984, Centralia, Marion County, IL (age 67)",
+      "burial": "Hillcrest Memorial Park, Centralia, Marion County, IL",
+      "marriage": "9 Mar 1951 to Donna Earline Carter, Piggott, AR",
+      "places": "Centralia & Marion County, IL",
+      "parents": "Earl Newton Creed & Vivian Mae (Garren) Creed",
+      "spouseId": "donna-carter",
+      "childId": "garry-creed-sr",
+      "fatherId": "earl-creed",
+      "motherId": "vivian-garren",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "bio": "Born and raised in Marion County, Illinois as one of seven children of Earl Newton Creed and Vivian Mae Garren; married Donna Earline Carter in 1951 and buried at Hillcrest Memorial Park in Centralia.",
+      "matchNote": "Confirmed across Donna Earline Creed’s 2021 obituary and WikiTree profile linking him directly to Earl Newton Creed & Vivian Mae Garren.",
+      "sources": [
+        {
+          "label": "WikiTree: Dwight Samuel Creed (1916–1984)",
+          "url": "https://www.wikitree.com/search/Dwight+Samuel+Creed"
+        },
+        {
+          "label": "Donna Earline Creed obituary (2021)",
+          "url": "https://www.sandhfuneralservice.com/"
+        }
+      ]
+    },
+    {
+      "id": "donna-carter",
+      "name": "Donna Earline (Carter) Creed",
+      "shortName": "Donna Carter",
+      "monogram": "DC",
+      "gen": 3,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Carter / Williams (IL)",
+      "relationship": "Garry Jr.’s Paternal Grandmother",
+      "confidence": "Confirmed",
+      "years": "1925–2021",
+      "birthYear": 1925,
+      "deathYear": 2021,
+      "birth": "3 Nov 1925, Salem, Marion County, IL",
+      "death": "4 Feb 2021, Muscatine, IA (age 95)",
+      "burial": "Hillcrest Cemetery, Centralia, Marion County, IL",
+      "marriage": "9 Mar 1951 to Dwight Samuel Creed, Piggott, AR",
+      "places": "Salem & Centralia, IL; Grandview & Muscatine, IA",
+      "parents": "Charlie Carter & Fannie (Williams) Carter",
+      "spouseId": "dwight-creed",
+      "childId": "garry-creed-sr",
+      "fatherId": "charlie-carter",
+      "motherId": "fannie-williams",
+      "placeIds": [
+        "centralia-il",
+        "grandview-ia"
+      ],
+      "bio": "Served the City of Centralia, Illinois for over 29 years, primarily as City Treasurer; later moved to Grandview, Iowa near son Garry Sr. and lived to age 95.",
+      "matchNote": "Confirmed directly in her February 2021 Snyder & Hollenbaugh obituary.",
+      "sources": [
+        {
+          "label": "Donna Earline Creed obituary (Snyder & Hollenbaugh, 2021)",
+          "url": "https://www.sandhfuneralservice.com/"
+        }
+      ]
+    },
+    {
+      "id": "laverne-miller",
+      "name": "LaVerne Miller",
+      "shortName": "LaVerne Miller",
+      "monogram": "LM",
+      "gen": 3,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Miller (IN → SD → IA)",
+      "relationship": "Garry Jr.’s Maternal Grandfather",
+      "confidence": "Confirmed",
+      "years": "fl. 1945–1962",
+      "birthYear": 1920,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Poseyville, Posey Co., IN; Deadwood, SD (1962)",
+      "spouseId": "violet-christmas",
+      "childId": "linda-miller",
+      "brickWall": "miller-christmas",
+      "placeIds": [
+        "poseyville-in"
+      ],
+      "bio": "Father of nine children with Violet Christmas: Linda Lou Creed (1945–2015), Leslie A. \"Kemo\" Miller (d. 2020), Debbie Naomi Behnke (1962–2018), Johnny Earl, Charlie LaVerne, Mary Conner, Jack, Dan, and Patty Kinney.",
+      "matchNote": "Confirmed father of Linda Lou Creed, Debbie Behnke, and Leslie Miller across 2015, 2018, and 2020 obituaries.",
+      "sources": [
+        {
+          "label": "Linda L. Creed obituary (2015)",
+          "url": "https://www.sandhfuneralservice.com/"
+        },
+        {
+          "label": "Son Leslie A. Miller obituary (Koehler FH, 2020)",
+          "url": "https://www.koehlerfuneralhome.com/"
+        }
+      ]
+    },
+    {
+      "id": "violet-christmas",
+      "name": "Violet (Christmas) Miller",
+      "shortName": "Violet Christmas",
+      "monogram": "VC",
+      "gen": 3,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Christmas (Posey Co., IN)",
+      "relationship": "Garry Jr.’s Maternal Grandmother",
+      "confidence": "Confirmed",
+      "years": "fl. 1945–1962",
+      "birthYear": 1923,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Poseyville, Posey County, IN; Deadwood, SD",
+      "spouseId": "laverne-miller",
+      "childId": "linda-miller",
+      "brickWall": "miller-christmas",
+      "placeIds": [
+        "poseyville-in"
+      ],
+      "matchNote": "Confirmed mother of Linda Lou Creed (maiden name Christmas) across 2015, 2018, and 2020 family obituaries.",
+      "sources": [
+        {
+          "label": "Linda L. Creed obituary (2015)",
+          "url": "https://www.sandhfuneralservice.com/"
+        },
+        {
+          "label": "Son Leslie A. Miller obituary (2020)",
+          "url": "https://www.koehlerfuneralhome.com/"
+        }
+      ]
+    },
+    {
+      "id": "earl-creed",
+      "name": "Earl Newton Creed",
+      "shortName": "Earl Creed",
+      "monogram": "EC",
+      "gen": 4,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed (Marion Co., IL)",
+      "relationship": "Garry Jr.’s Paternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1891–1931",
+      "birthYear": 1891,
+      "deathYear": 1931,
+      "marriageYear": 1913,
+      "birth": "29 Nov 1891, Illinois",
+      "death": "6 Sep 1931, Marion County, IL (age 39; Glen Ridge coal mine accident)",
+      "marriage": "12 Feb 1913 to Vivian Mae Garren, Marion County, IL",
+      "places": "Centralia & Glen Ridge, Marion County, IL",
+      "parents": "James Henderson Creed Jr. & Cora Angeline Warren",
+      "spouseId": "vivian-garren",
+      "childId": "dwight-creed",
+      "fatherId": "james-creed-jr",
+      "motherId": "cora-warren",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "bio": "Southern Illinois coal miner who tragically died at age 39 from injuries sustained in a mining accident at the Glen Ridge Mine. Father of seven children: Elva Louise, Dwight Samuel (1916–1984), Harriet Maxcene, Rosalee May, Hershel Earl (1923–1993), Betty Jean, and Mary Alice (1930–2015).",
+      "matchNote": "Confirmed across WikiTree and Marion County newspaper archives.",
+      "sources": [
+        {
+          "label": "WikiTree: Earl Newton Creed (1891–1931)",
+          "url": "https://www.wikitree.com/search/Earl+Newton+Creed"
+        }
+      ]
+    },
+    {
+      "id": "vivian-garren",
+      "name": "Vivian Mae (Garren) Creed",
+      "shortName": "Vivian Garren",
+      "monogram": "VG",
+      "gen": 4,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Garren / Sanders (IL)",
+      "relationship": "Garry Jr.’s Paternal Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1895–1945",
+      "birthYear": 1895,
+      "deathYear": 1945,
+      "birth": "3 Jun 1895, Walnut Hill, Marion County, IL",
+      "death": "31 May 1945, Centralia, Marion County, IL (age 49)",
+      "marriage": "12 Feb 1913 to Earl Newton Creed, Marion County, IL",
+      "places": "Walnut Hill & Centralia, Marion County, IL",
+      "parents": "Walter Samuel Garren & Harriet Lavinia Sanders",
+      "spouseId": "earl-creed",
+      "childId": "dwight-creed",
+      "fatherId": "walter-garren",
+      "motherId": "harriet-sanders",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "bio": "Raised seven children in Centralia after Earl’s tragic 1931 mine accident.",
+      "matchNote": "Confirmed across WikiTree profiles linking Dwight Samuel Creed to parents Walter Samuel Garren & Harriet Lavinia Sanders.",
+      "sources": [
+        {
+          "label": "WikiTree: Vivian Mae Garren (1895–1945)",
+          "url": "https://www.wikitree.com/search/Vivian+Mae+Garren"
+        }
+      ]
+    },
+    {
+      "id": "charlie-carter",
+      "name": "Charlie Carter",
+      "shortName": "Charlie Carter",
+      "monogram": "CC",
+      "gen": 4,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Carter (Marion Co., IL)",
+      "relationship": "Garry Jr.’s Paternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "fl. 1925",
+      "birthYear": 1898,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Salem & Centralia, Marion County, IL",
+      "spouseId": "fannie-williams",
+      "childId": "donna-carter",
+      "brickWall": "carter-williams",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "matchNote": "Named as father of Donna Earline (Carter) Creed (b. 3 Nov 1925, Salem, IL) in her 2021 obituary.",
+      "sources": [
+        {
+          "label": "Donna Earline Creed obituary (2021)",
+          "url": "https://www.sandhfuneralservice.com/"
+        }
+      ]
+    },
+    {
+      "id": "fannie-williams",
+      "name": "Fannie (Williams) Carter",
+      "shortName": "Fannie Williams",
+      "monogram": "FW",
+      "gen": 4,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Williams (Marion Co., IL)",
+      "relationship": "Garry Jr.’s Paternal Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "fl. 1925",
+      "birthYear": 1900,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Salem & Centralia, Marion County, IL",
+      "spouseId": "charlie-carter",
+      "childId": "donna-carter",
+      "brickWall": "carter-williams",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "matchNote": "Named as mother of Donna Earline (Carter) Creed in her 2021 obituary.",
+      "sources": [
+        {
+          "label": "Donna Earline Creed obituary (2021)",
+          "url": "https://www.sandhfuneralservice.com/"
+        }
+      ]
+    },
+    {
+      "id": "james-creed-jr",
+      "name": "James Henderson Creed Jr.",
+      "shortName": "James H. Creed Jr.",
+      "monogram": "JC",
+      "gen": 5,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed (Franklin/Marion, IL)",
+      "relationship": "Garry Jr.’s Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1851–1909",
+      "birthYear": 1851,
+      "deathYear": 1909,
+      "birth": "14 May 1851, Franklin County, IL",
+      "death": "26 Dec 1909, Illinois (age 58)",
+      "marriage": "(1) Cora Angeline Warren; (2) Octavia Josephine Wood (Marcum)",
+      "places": "Franklin, Jefferson & Marion Counties, IL",
+      "parents": "James Henderson Creed Sr. & Stacey Jane Randolph",
+      "spouseId": "cora-warren",
+      "childId": "earl-creed",
+      "fatherId": "james-creed-sr",
+      "motherId": "stacey-randolph",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "matchNote": "Confirmed father of Earl Newton Creed and son of James Henderson Creed Sr. & Stacey Jane Randolph on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: James Henderson Creed (1851–1909)",
+          "url": "https://www.wikitree.com/search/James+Henderson+Creed"
+        }
+      ]
+    },
+    {
+      "id": "cora-warren",
+      "name": "Cora Angeline (Warren) Creed",
+      "shortName": "Cora Warren",
+      "monogram": "CW",
+      "gen": 5,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Warren / Brown (IL)",
+      "relationship": "Garry Jr.’s Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1869–1898",
+      "birthYear": 1869,
+      "deathYear": 1898,
+      "birth": "7 Jul 1869, Jefferson County, IL",
+      "death": "21 Jun 1898, Jefferson County, IL (age 28)",
+      "places": "Jefferson & Marion Counties, IL",
+      "parents": "John Alexander Warren & Mary Mahala Brown",
+      "spouseId": "james-creed-jr",
+      "childId": "earl-creed",
+      "fatherId": "john-warren",
+      "motherId": "mary-brown",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "matchNote": "Confirmed mother of Earl Newton Creed and daughter of John Alexander Warren & Mary Mahala Brown on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: Cora Angeline Warren (1869–1898)",
+          "url": "https://www.wikitree.com/search/Cora+Angeline+Warren"
+        }
+      ]
+    },
+    {
+      "id": "walter-garren",
+      "name": "Walter Samuel Garren",
+      "shortName": "Walter Garren",
+      "monogram": "WG",
+      "gen": 5,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Garren (Marion Co., IL)",
+      "relationship": "Garry Jr.’s Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1868–1914",
+      "birthYear": 1868,
+      "deathYear": 1914,
+      "places": "Walnut Hill & Marion County, IL",
+      "spouseId": "harriet-sanders",
+      "childId": "vivian-garren",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "matchNote": "Confirmed father of Vivian Mae (Garren) Creed on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: Walter Samuel Garren (1868–1914)",
+          "url": "https://www.wikitree.com/search/Walter+Samuel+Garren"
+        }
+      ]
+    },
+    {
+      "id": "harriet-sanders",
+      "name": "Harriet Lavinia (Sanders) Garren",
+      "shortName": "Harriet Sanders",
+      "monogram": "HS",
+      "gen": 5,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Sanders (Marion Co., IL)",
+      "relationship": "Garry Jr.’s Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1872–1956",
+      "birthYear": 1872,
+      "deathYear": 1956,
+      "places": "Walnut Hill & Marion County, IL",
+      "spouseId": "walter-garren",
+      "childId": "vivian-garren",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "matchNote": "Confirmed mother of Vivian Mae (Garren) Creed on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: Harriet Lavinia Sanders (1872–1956)",
+          "url": "https://www.wikitree.com/search/Harriet+Lavinia+Sanders"
+        }
+      ]
+    },
+    {
+      "id": "james-creed-sr",
+      "name": "James Henderson Creed Sr.",
+      "shortName": "James H. Creed Sr.",
+      "monogram": "JC",
+      "gen": 6,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed (Tennessee → IL)",
+      "relationship": "Garry Jr.’s Paternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1827–1902",
+      "birthYear": 1827,
+      "deathYear": 1902,
+      "marriageYear": 1849,
+      "birth": "27 Sep 1827, Tennessee",
+      "death": "4 Jun 1902, Illinois (age 74)",
+      "marriage": "4 Feb 1849 to Stacey Jane Randolph, Saline County, IL",
+      "places": "Tennessee; Saline, Franklin & Marion Counties, IL",
+      "parents": "Robert Creed & Elizabeth (Reed) Mann/Creed",
+      "spouseId": "stacey-randolph",
+      "childId": "james-creed-jr",
+      "fatherId": "robert-creed",
+      "motherId": "elizabeth-reed",
+      "placeIds": [
+        "bledsoe-tn",
+        "centralia-il"
+      ],
+      "bio": "Tennessee-born pioneer who migrated north to southern Illinois, marrying Stacey Jane Randolph in Saline County in 1849 and settling in Franklin and Marion Counties.",
+      "matchNote": "Confirmed on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: James Henderson Creed Sr. (1827–1902)",
+          "url": "https://www.wikitree.com/search/James+Henderson+Creed"
+        }
+      ]
+    },
+    {
+      "id": "stacey-randolph",
+      "name": "Stacey Jane (Randolph) Creed",
+      "shortName": "Stacey Randolph",
+      "monogram": "SR",
+      "gen": 6,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Randolph / Reed (Tennessee)",
+      "relationship": "Garry Jr.’s Paternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1827–1885",
+      "birthYear": 1827,
+      "deathYear": 1885,
+      "birth": "11 Apr 1827, Bledsoe County, TN",
+      "death": "25 Jul 1885, Walnut Hill, Marion County, IL (age 58)",
+      "burial": "Little Grove Cemetery, Dix, Jefferson County, IL",
+      "marriage": "4 Feb 1849 to James Henderson Creed Sr., Saline County, IL",
+      "places": "Bledsoe County, TN; Saline, Franklin & Marion Counties, IL",
+      "parents": "William Thomas Randolph & Nancy Reed",
+      "spouseId": "james-creed-sr",
+      "childId": "james-creed-jr",
+      "fatherId": "william-randolph",
+      "motherId": "nancy-reed",
+      "placeIds": [
+        "bledsoe-tn",
+        "centralia-il"
+      ],
+      "matchNote": "Confirmed on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: Stacey Jane Randolph (1827–1885)",
+          "url": "https://www.wikitree.com/search/Stacey+Jane+Randolph"
+        }
+      ]
+    },
+    {
+      "id": "john-warren",
+      "name": "John Alexander Warren",
+      "shortName": "John Warren",
+      "monogram": "JW",
+      "gen": 6,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Warren (Illinois)",
+      "relationship": "Garry Jr.’s Paternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1830–aft. 1880",
+      "birthYear": 1830,
+      "deathYear": null,
+      "places": "Jefferson County, IL",
+      "spouseId": "mary-brown",
+      "childId": "cora-warren",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "matchNote": "Confirmed father of Cora Angeline Warren on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: John Alexander Warren (1830–aft. 1880)",
+          "url": "https://www.wikitree.com/search/John+Alexander+Warren"
+        }
+      ]
+    },
+    {
+      "id": "mary-brown",
+      "name": "Mary Mahala (Brown) Warren",
+      "shortName": "Mary Brown",
+      "monogram": "MB",
+      "gen": 6,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Brown (Illinois)",
+      "relationship": "Garry Jr.’s Paternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1834–1924",
+      "birthYear": 1834,
+      "deathYear": 1924,
+      "places": "Jefferson County, IL",
+      "spouseId": "john-warren",
+      "childId": "cora-warren",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "matchNote": "Confirmed mother of Cora Angeline Warren on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: Mary Mahala Brown (1834–1924)",
+          "url": "https://www.wikitree.com/search/Mary+Mahala+Brown"
+        }
+      ]
+    },
+    {
+      "id": "robert-creed",
+      "name": "Robert Creed",
+      "shortName": "Robert Creed",
+      "monogram": "RC",
+      "gen": 7,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed (Tennessee)",
+      "relationship": "Garry Jr.’s Paternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "fl. 1827",
+      "birthYear": 1800,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Tennessee",
+      "spouseId": "elizabeth-reed",
+      "childId": "james-creed-sr",
+      "placeIds": [
+        "bledsoe-tn"
+      ],
+      "matchNote": "Named as father of James Henderson Creed Sr. (b. 27 Sep 1827, Tennessee) on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: Robert Creed & Elizabeth Reed",
+          "url": "https://www.wikitree.com/search/Robert+Creed"
+        }
+      ]
+    },
+    {
+      "id": "elizabeth-reed",
+      "name": "Elizabeth (Reed) Creed",
+      "shortName": "Elizabeth Reed",
+      "monogram": "ER",
+      "gen": 7,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Reed (Tennessee)",
+      "relationship": "Garry Jr.’s Paternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "fl. 1827",
+      "birthYear": 1803,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Tennessee",
+      "spouseId": "robert-creed",
+      "childId": "james-creed-sr",
+      "placeIds": [
+        "bledsoe-tn"
+      ],
+      "matchNote": "Named as mother of James Henderson Creed Sr. (Elizabeth Reed Mann/Creed) on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: Elizabeth Reed Creed",
+          "url": "https://www.wikitree.com/search/Elizabeth+Reed+Creed"
+        }
+      ]
+    },
+    {
+      "id": "william-randolph",
+      "name": "William Thomas Randolph",
+      "shortName": "William Randolph",
+      "monogram": "WR",
+      "gen": 7,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Randolph (Bledsoe Co., TN)",
+      "relationship": "Garry Jr.’s Paternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "fl. 1827",
+      "birthYear": 1800,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Bledsoe County, TN",
+      "spouseId": "nancy-reed",
+      "childId": "stacey-randolph",
+      "placeIds": [
+        "bledsoe-tn"
+      ],
+      "matchNote": "Named as father of Stacey Jane Randolph (b. 11 Apr 1827, Bledsoe County, TN) on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: William Thomas Randolph & Nancy Reed",
+          "url": "https://www.wikitree.com/search/William+Thomas+Randolph"
+        }
+      ]
+    },
+    {
+      "id": "nancy-reed",
+      "name": "Nancy (Reed) Randolph",
+      "shortName": "Nancy Reed",
+      "monogram": "NR",
+      "gen": 7,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Reed (Bledsoe Co., TN)",
+      "relationship": "Garry Jr.’s Paternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "fl. 1827",
+      "birthYear": 1804,
+      "deathYear": null,
+      "birthApprox": true,
+      "places": "Bledsoe County, TN",
+      "spouseId": "william-randolph",
+      "childId": "stacey-randolph",
+      "placeIds": [
+        "bledsoe-tn"
+      ],
+      "matchNote": "Named as mother of Stacey Jane Randolph (b. 11 Apr 1827, Bledsoe County, TN) on WikiTree.",
+      "sources": [
+        {
+          "label": "WikiTree: Nancy Reed Randolph",
+          "url": "https://www.wikitree.com/search/Nancy+Reed+Randolph"
+        }
+      ]
     }
   ],
   "branches": {
@@ -3021,6 +4233,20 @@ window.FAMILY_DATA = {
       "color": "#34D399",
       "lightColor": "#059669",
       "line": "spouse"
+    },
+    "pagel-oleson": {
+      "label": "Pagel & Oleson",
+      "short": "Shell Rock & Nashua, IA",
+      "color": "#38BDF8",
+      "lightColor": "#0284C7",
+      "line": "pagel"
+    },
+    "creed-miller": {
+      "label": "Creed & Miller",
+      "short": "TN → IL → IN → IA",
+      "color": "#FB923C",
+      "lightColor": "#EA580C",
+      "line": "creed"
     }
   },
   "mapMarkers": [
@@ -3191,6 +4417,46 @@ window.FAMILY_DATA = {
       "label": "Eldorado, Dover Twp, Fayette Co., IA",
       "detail": "German-Lutheran settlement & St. Peter’s Churchyard: Drewes, Koester, Grafenberg, Trapp & Ney homesteads (1860s–1964).",
       "category": "Drewes & Guyer"
+    },
+    {
+      "id": "bledsoe-tn",
+      "lat": 35.612,
+      "lng": -85.193,
+      "label": "Bledsoe County, Tennessee",
+      "detail": "Early home of Robert Creed, William Thomas Randolph & Nancy Reed; birthplace of James H. Creed Sr. & Stacey Jane Randolph (1827).",
+      "category": "Creed & Miller"
+    },
+    {
+      "id": "centralia-il",
+      "lat": 38.525,
+      "lng": -89.133,
+      "label": "Centralia, Salem & Walnut Hill, IL",
+      "detail": "Four generations of Creeds, Garrens, Warrens & Carters in Marion County, IL (1849–1984); Donna Earline Creed served 29 yrs as City Treasurer.",
+      "category": "Creed & Miller"
+    },
+    {
+      "id": "poseyville-in",
+      "lat": 38.17,
+      "lng": -87.783,
+      "label": "Poseyville, Posey County, IN",
+      "detail": "Birthplace of Linda Lou Miller (1945) & Leslie Miller; home of LaVerne & Violet (Christmas) Miller.",
+      "category": "Creed & Miller"
+    },
+    {
+      "id": "grandview-ia",
+      "lat": 41.278,
+      "lng": -91.187,
+      "label": "Grandview, Muscatine & Center Point, IA",
+      "detail": "Home of Garry & Linda Creed Sr., Donna Earline Creed, and Garry Jr. & Dawn Creed’s family.",
+      "category": "Creed & Miller"
+    },
+    {
+      "id": "nashua-waverly-ia",
+      "lat": 42.952,
+      "lng": -92.536,
+      "label": "Shell Rock, Nashua & Waverly, IA",
+      "detail": "Carl & Anna Pagel, Duane & Janet (Oleson) Pagel (56 yrs in Nashua), and Greg & Julie Drewes (Waverly).",
+      "category": "Pagel & Oleson"
     }
   ],
   "placeNotes": {
@@ -3298,6 +4564,31 @@ window.FAMILY_DATA = {
       "title": "Eldorado & Dover Township, Fayette County, Iowa",
       "era": "1860s–1964",
       "summary": "Tight-knit German-Lutheran settlement centered on St. Peter’s Churchyard (St. Petr Kirchof) where the Drewes, Koester, Grafenberg, Trapp, and Ney families settled, farmed, and united across three generations before Rodney & Gertrude Drewes raised their family in West Union."
+    },
+    "bledsoe-tn": {
+      "title": "Bledsoe County, Tennessee",
+      "era": "1800s–1840s",
+      "summary": "Sequatchie Valley frontier in east-central Tennessee where Robert Creed & Elizabeth Reed and William Thomas Randolph & Nancy Reed welcomed James Henderson Creed Sr. and Stacey Jane Randolph in 1827."
+    },
+    "centralia-il": {
+      "title": "Centralia, Salem & Walnut Hill, Marion County, Illinois",
+      "era": "1849–1984",
+      "summary": "Heart of Garry Creed’s paternal heritage across four generations: James H. Creed Sr. & Stacey Randolph settled Walnut Hill; Earl Newton Creed worked the Glen Ridge coal mine; Dwight Creed & Centralia City Treasurer Donna Earline Carter raised Garry Sr. here."
+    },
+    "poseyville-in": {
+      "title": "Poseyville, Posey County, Indiana",
+      "era": "1940s–1950s",
+      "summary": "Southwestern Indiana farming town where LaVerne and Violet (Christmas) Miller raised their large family and welcomed Linda Lou Miller (24 Oct 1945)."
+    },
+    "grandview-ia": {
+      "title": "Grandview, Muscatine & Center Point, Iowa",
+      "era": "1965–2026",
+      "summary": "Eastern Iowa communities where Garry Creed Sr. & Linda Lou Miller built their home in Grandview and where Garry Jr. & Dawn (Drewes) Creed raised Bethany, Kyle, Tyler, and Hannah in Center Point."
+    },
+    "nashua-waverly-ia": {
+      "title": "Shell Rock, Nashua & Waverly, Iowa",
+      "era": "1934–2026",
+      "summary": "Cedar Valley communities home to Carl & Anna (Jurgens) Pagel, Duane & Janet (Oleson) Pagel (married 56 years in Nashua), and Greg & Julie (Pagel) Drewes with sons Sean and Daniel in Waverly."
     }
   },
   "migrationArcs": [
@@ -3426,6 +4717,51 @@ window.FAMILY_DATA = {
       "year": 1915,
       "label": "John & Verna Drewes and Rodney & Gertrude Drewes establish the West Union branch",
       "era": "1912–1940s"
+    },
+    {
+      "id": "arc-creed-tn-il",
+      "from": "bledsoe-tn",
+      "to": "centralia-il",
+      "branch": "creed-miller",
+      "year": 1849,
+      "label": "James H. Creed Sr. & Stacey Randolph migrate from Tennessee to southern Illinois",
+      "era": "1849"
+    },
+    {
+      "id": "arc-creed-il-ia",
+      "from": "centralia-il",
+      "to": "grandview-ia",
+      "branch": "creed-miller",
+      "year": 1965,
+      "label": "Garry Creed Sr. & Donna Earline Creed relocate from Centralia, IL to Grandview, IA",
+      "era": "1960s"
+    },
+    {
+      "id": "arc-miller-in-ia",
+      "from": "poseyville-in",
+      "to": "grandview-ia",
+      "branch": "creed-miller",
+      "year": 1965,
+      "label": "Linda Lou Miller moves from Poseyville, IN to marry Garry Creed Sr. and settle in Grandview, IA",
+      "era": "1965"
+    },
+    {
+      "id": "arc-westunion-waverly",
+      "from": "west-union",
+      "to": "nashua-waverly-ia",
+      "branch": "pagel-oleson",
+      "year": 1990,
+      "label": "Greg Drewes & Julie Pagel unite the West Union Drewes and Nashua Pagel lines in Waverly, IA",
+      "era": "Modern"
+    },
+    {
+      "id": "arc-westunion-centerpoint",
+      "from": "west-union",
+      "to": "grandview-ia",
+      "branch": "creed-miller",
+      "year": 1990,
+      "label": "Dawn Drewes & Garry Creed Jr. unite the West Union Drewes and Grandview Creed lines in Center Point, IA",
+      "era": "Modern"
     }
   ],
   "timelineEvents": [
@@ -3455,6 +4791,15 @@ window.FAMILY_DATA = {
       "detail": "Anna Margaretha Ahrens is born in Westersode (1819), marries Johann L. H. Köster (1841), and welcomes son Johann (1851)—the same year Anna Maria Trapp is born in Bavaria.",
       "placeId": "westersode",
       "branch": "drewes-guyer"
+    },
+    {
+      "year": 1827,
+      "endYear": 1849,
+      "lead": "1827–1849",
+      "title": "Bledsoe County, Tennessee → Southern Illinois",
+      "detail": "James Henderson Creed Sr. and Stacey Jane Randolph are born in Tennessee (1827) and marry in Saline County, Illinois (1849).",
+      "placeId": "bledsoe-tn",
+      "branch": "creed-miller"
     },
     {
       "year": 1852,
@@ -3511,6 +4856,15 @@ window.FAMILY_DATA = {
       "branch": "eichmann-horning"
     },
     {
+      "year": 1891,
+      "endYear": 1951,
+      "lead": "1891–1951",
+      "title": "Centralia & Walnut Hill, Marion County, Illinois",
+      "detail": "Earl Newton Creed marries Vivian Garren (1913); their son Dwight Creed marries Salem native Donna Earline Carter (1951).",
+      "placeId": "centralia-il",
+      "branch": "creed-miller"
+    },
+    {
       "year": 1892,
       "endYear": 1897,
       "lead": "1892–1897",
@@ -3565,6 +4919,15 @@ window.FAMILY_DATA = {
       "branch": "penning-weber"
     },
     {
+      "year": 1934,
+      "endYear": 1960,
+      "lead": "1934–1960",
+      "title": "Shell Rock & Nashua, Iowa (Pagel & Oleson)",
+      "detail": "Duane Lavern Pagel is born in Shell Rock to Carl & Anna (Jurgens) Pagel (1934), serves in Yokohama, Japan (1955–57), and marries Janet Oleson in Nashua (1960).",
+      "placeId": "nashua-waverly-ia",
+      "branch": "pagel-oleson"
+    },
+    {
       "year": 1936,
       "endYear": 1956,
       "lead": "1936–1956",
@@ -3572,6 +4935,15 @@ window.FAMILY_DATA = {
       "detail": "Chester and Isadora Grapes raise Eleanor (b. 1936) and Donald (b. 1941) outside Manchester before moving to Salem, SD, where Eleanor marries Willie Eichmann in 1956.",
       "placeId": "manchester",
       "branch": "grapes-bramow"
+    },
+    {
+      "year": 1945,
+      "endYear": 1965,
+      "lead": "1945–1965",
+      "title": "Poseyville, Indiana → Grandview, Iowa (Miller & Creed)",
+      "detail": "Linda Lou Miller is born in Poseyville, IN (1945) to LaVerne & Violet (Christmas) Miller and marries Garry Creed Sr. in 1965.",
+      "placeId": "poseyville-in",
+      "branch": "creed-miller"
     },
     {
       "year": 1954,
@@ -3828,6 +5200,45 @@ window.FAMILY_DATA = {
         "Ernest, Annetta, Anna, Henrietta, Arthur & Rueben Koester",
         "Anna Margaretha, George Henry & Anna Marie Koester"
       ]
+    },
+    {
+      "line": "pagel",
+      "title": "Julie’s Paternal Aunts & Uncles (Carl & Anna Pagel’s Children)",
+      "source": "Duane Pagel (2017) & Joseph Pagel (2024) obituaries",
+      "items": [
+        "Joseph Wayne \"Joe\" Pagel (1939–2024)",
+        "Richard Pagel",
+        "Myrna (Leonard) Klunder",
+        "Judy (Orville) VanRaden"
+      ]
+    },
+    {
+      "line": "creed",
+      "title": "Garry Jr.’s Maternal Aunts & Uncles (LaVerne & Violet Miller’s Children)",
+      "source": "Debbie Behnke (2018) & Leslie Miller (2020) obituaries",
+      "items": [
+        "Deborah \"Debbie\" (Rob) Behnke (1962–2018)",
+        "Leslie A. \"Kemo\" Miller (d. 2020)",
+        "Johnny Earl Miller (dec.)",
+        "Charlie LaVerne Miller (dec.)",
+        "Mary (Clarence) Conner",
+        "Jack (Linda) Miller",
+        "Danny (Nancy) Miller",
+        "Patty (Charlie) Kinney"
+      ]
+    },
+    {
+      "line": "creed",
+      "title": "Dwight Creed’s Siblings (Earl & Vivian Creed’s Children)",
+      "source": "WikiTree & Marion County, IL records",
+      "items": [
+        "Elva Louise (Creed) Davis",
+        "Harriet Maxcene (Creed) Veller",
+        "Rosalee May (Creed) Davis",
+        "Hershel Earl Creed (1923–1993)",
+        "Betty Jean (Creed) Reid",
+        "Mary Alice (Creed) Veller (1930–2015)"
+      ]
     }
   ],
   "deadEnds": [
@@ -3985,6 +5396,55 @@ window.FAMILY_DATA = {
       "recordsNeeded": [
         "1903 Howard Co., IA Marriage Register",
         "1880/1900 Howard Co. Census"
+      ]
+    },
+    {
+      "id": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "surname": "Pagel & Jurgens",
+      "personId": "carl-pagel",
+      "title": "Carl Pagel & Anna Jurgens (Shell Rock / Waverly, IA)",
+      "detail": "Parents of Duane (1934–2017) & Joseph Pagel (1939–2024). Checking the 1930/1940 Bremer & Butler County, Iowa censuses will immediately reveal their parents and likely Pomeranian/East Frisian roots.",
+      "recordsNeeded": [
+        "1930/1940 Bremer & Butler Co., IA Census"
+      ]
+    },
+    {
+      "id": "oleson",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "surname": "Oleson",
+      "personId": "janet-oleson",
+      "title": "Janet (Oleson) Pagel’s Parents (Nashua, IA)",
+      "detail": "Married Duane Pagel at St. John Lutheran Church, Nashua on 10 Apr 1960. The 1940/1950 Chickasaw County census or wedding notice will name her Oleson parents.",
+      "recordsNeeded": [
+        "1940/1950 Chickasaw Co. Census",
+        "1960 Nashua Wedding Notice"
+      ]
+    },
+    {
+      "id": "miller-christmas",
+      "line": "creed",
+      "branch": "creed-miller",
+      "surname": "Miller & Christmas",
+      "personId": "laverne-miller",
+      "title": "LaVerne Miller & Violet Christmas (Poseyville, IN)",
+      "detail": "Raised nine children starting on the family farm in Poseyville, Posey County, Indiana. The 1930/1940 Posey County census will unlock both the Miller and distinctive Indiana Christmas lines.",
+      "recordsNeeded": [
+        "1930/1940 Posey Co., IN Census"
+      ]
+    },
+    {
+      "id": "carter-williams",
+      "line": "creed",
+      "branch": "creed-miller",
+      "surname": "Carter & Williams",
+      "personId": "charlie-carter",
+      "title": "Charlie Carter & Fannie Williams (Salem, Marion Co., IL)",
+      "detail": "Parents of Donna Earline Carter (b. 3 Nov 1925, Salem, IL). The 1930 Marion County, Illinois census will name their birth states and unlock their parents.",
+      "recordsNeeded": [
+        "1930 Marion Co., IL Census"
       ]
     }
   ],

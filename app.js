@@ -53,6 +53,7 @@
     // Tree camera
     cam: { x: 80, y: 80, scale: 0.82 },
     camAnim: null,
+    suppressNextClick: false,
     layout: { nodes: new Map(), frontiers: [], edges: [], marriages: [], bounds: { w: 2600, h: 1600 }, genPositions: new Map() },
 
     // Fan chart
@@ -560,6 +561,10 @@
       });
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
+        if (state.suppressNextClick) {
+          state.suppressNextClick = false;
+          return;
+        }
         openDossier(id);
       });
       el.addEventListener("keydown", (ev) => {
@@ -573,6 +578,10 @@
     nodesEl.querySelectorAll(".frontier-node").forEach((el) => {
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
+        if (state.suppressNextClick) {
+          state.suppressNextClick = false;
+          return;
+        }
         openDossier(el.dataset.frontierPerson, true);
       });
     });
@@ -764,12 +773,13 @@
     const vp = document.getElementById("treeViewport");
     const vw = vp.clientWidth || window.innerWidth;
     const vh = vp.clientHeight || window.innerHeight - 60;
-    const padX = 80;
-    const padY = 100;
+    const isMobile = vw < 860;
+    const padX = isMobile ? 20 : 80;
+    const padY = isMobile ? 96 : 100;
     const gw = Math.max(300, maxX - minX);
     const gh = Math.max(240, maxY - minY);
-    const scale = Math.max(0.36, Math.min(0.94, Math.min((vw - padX * 2) / gw, (vh - padY * 2) / gh)));
-    const cx = (minX + maxX) / 2;
+    let scale = Math.max(isMobile ? 0.56 : 0.36, Math.min(0.94, Math.min((vw - padX * 2) / gw, (vh - padY * 2) / gh)));
+    const cx = isMobile ? (minX + Math.min(gw, (vw - padX * 2) / scale) / 2) : (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
     const tx = vw / 2 - cx * scale;
     const ty = vh / 2 - cy * scale;
@@ -822,34 +832,103 @@
 
   function initTreeInteraction() {
     const vp = document.getElementById("treeViewport");
+    const activePointers = new Map();
     let dragging = false;
+    let dragMoved = false;
+    let startX = 0, startY = 0;
     let lastX = 0, lastY = 0;
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+    let pinchWorldX = 0;
+    let pinchWorldY = 0;
+
+    function beginPinch() {
+      const pts = Array.from(activePointers.values());
+      if (pts.length < 2) return;
+      const rect = vp.getBoundingClientRect();
+      const midX = (pts[0].x + pts[1].x) / 2 - rect.left;
+      const midY = (pts[0].y + pts[1].y) / 2 - rect.top;
+      pinchStartDist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      pinchStartScale = state.cam.scale;
+      pinchWorldX = (midX - state.cam.x) / state.cam.scale;
+      pinchWorldY = (midY - state.cam.y) / state.cam.scale;
+      dragging = false;
+      dragMoved = true;
+      state.suppressNextClick = true;
+      if (state.camAnim) { cancelAnimationFrame(state.camAnim); state.camAnim = null; }
+    }
 
     vp.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".person-node, .frontier-node")) return;
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      vp.classList.add("grabbing");
-      if (state.camAnim) { cancelAnimationFrame(state.camAnim); state.camAnim = null; }
+      if (e.button && e.button !== 0) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size === 1) {
+        // Allow starting a pan gesture anywhere (even on cards for smooth touch dragging!)
+        dragging = true;
+        dragMoved = false;
+        state.suppressNextClick = false;
+        startX = lastX = e.clientX;
+        startY = lastY = e.clientY;
+        if (state.camAnim) { cancelAnimationFrame(state.camAnim); state.camAnim = null; }
+      } else if (activePointers.size === 2) {
+        beginPinch();
+      }
     });
 
     window.addEventListener("pointermove", (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (activePointers.size >= 2) {
+        const pts = Array.from(activePointers.values());
+        const rect = vp.getBoundingClientRect();
+        const midX = (pts[0].x + pts[1].x) / 2 - rect.left;
+        const midY = (pts[0].y + pts[1].y) / 2 - rect.top;
+        const dist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+        const newScale = Math.max(0.24, Math.min(2.0, pinchStartScale * (dist / pinchStartDist)));
+        state.cam.scale = newScale;
+        state.cam.x = midX - pinchWorldX * newScale;
+        state.cam.y = midY - pinchWorldY * newScale;
+        applyCameraTransform();
+        return;
+      }
+
       if (!dragging) return;
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      state.cam.x += dx;
-      state.cam.y += dy;
-      applyCameraTransform();
+      if (!dragMoved && Math.hypot(e.clientX - startX, e.clientY - startY) > 6) {
+        dragMoved = true;
+        state.suppressNextClick = true;
+        vp.classList.add("grabbing");
+      }
+      if (dragMoved) {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        state.cam.x += dx;
+        state.cam.y += dy;
+        applyCameraTransform();
+      }
     });
 
-    window.addEventListener("pointerup", () => {
-      if (!dragging) return;
-      dragging = false;
-      vp.classList.remove("grabbing");
-    });
+    function endPointer(e) {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 1) {
+        const remaining = Array.from(activePointers.values())[0];
+        dragging = true;
+        lastX = remaining.x;
+        lastY = remaining.y;
+      } else if (activePointers.size === 0) {
+        dragging = false;
+        vp.classList.remove("grabbing");
+        if (dragMoved) {
+          setTimeout(() => { state.suppressNextClick = false; }, 60);
+        }
+      }
+    }
+
+    window.addEventListener("pointerup", endPointer);
+    window.addEventListener("pointercancel", endPointer);
 
     vp.addEventListener("wheel", (e) => {
       e.preventDefault();
@@ -2533,6 +2612,15 @@
         state.cam = {
           x: 42 - rootNode.x * s,
           y: vh / 2 - midY * s + 8,
+          scale: s
+        };
+        applyCameraTransform();
+      } else if (rootNode && jamesNode && stephNode) {
+        // Mobile framing: crisp, immediately legible cards centered on James, Maren, Mark & Cathy
+        const s = Math.max(0.62, Math.min(0.76, (vw - 24) / 520));
+        state.cam = {
+          x: 16 - jamesNode.x * s,
+          y: vh / 2 - (jamesNode.y + 42) * s,
           scale: s
         };
         applyCameraTransform();

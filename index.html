@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Penning, Eichmann, Drewes, Pagel &amp; Creed — Interactive Family Lineage Atlas (1754–2026)</title>
-  <meta name="description" content="Ten generations, 112 documented family members, and 272 years of history across Prussia, Hanover, Bavaria, Denmark, Tennessee, Illinois, Indiana, and the American Midwest." />
+  <title>Penning, Eichmann, Drewes, Pagel &amp; Creed — Interactive Family Lineage Atlas (1625–2026)</title>
+  <meta name="description" content="Twelve generations, 230 documented family members, and 401 years of history across Germany, Denmark, Norway, England, French Acadia, Colonial America, and the Midwest." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -31,7 +31,7 @@
         </span>
         <span class="brand-copy">
           <span class="brand-title">Penning &middot; Eichmann &middot; Drewes</span>
-          <span class="brand-meta">1754–2026 &middot; 10 GEN &middot; 112 FAMILY MEMBERS</span>
+          <span class="brand-meta">1625–2026 &middot; 12 GEN &middot; 230 FAMILY MEMBERS</span>
         </span>
       </button>
     </div>
@@ -83,12 +83,12 @@
       <!-- Floating Filter Toolbar -->
       <div class="floating-panel tree-filters">
         <div class="pill-group" role="group" aria-label="Lineage filter">
-          <button class="pill-btn active" data-line="all">All <span class="pill-count">112</span></button>
-          <button class="pill-btn" data-line="paternal">Penning <span class="pill-count">25</span></button>
-          <button class="pill-btn" data-line="maternal">Eichmann <span class="pill-count">19</span></button>
-          <button class="pill-btn" data-line="spouse">Drewes <span class="pill-count">28</span></button>
-          <button class="pill-btn" data-line="pagel">Pagel <span class="pill-count">7</span></button>
-          <button class="pill-btn" data-line="creed">Creed <span class="pill-count">27</span></button>
+          <button class="pill-btn active" data-line="all">All <span class="pill-count">230</span></button>
+          <button class="pill-btn" data-line="paternal">Penning <span class="pill-count">66</span></button>
+          <button class="pill-btn" data-line="maternal">Eichmann <span class="pill-count">50</span></button>
+          <button class="pill-btn" data-line="spouse">Drewes <span class="pill-count">50</span></button>
+          <button class="pill-btn" data-line="pagel">Pagel <span class="pill-count">15</span></button>
+          <button class="pill-btn" data-line="creed">Creed <span class="pill-count">43</span></button>
         </div>
         <div class="toolbar-divider"></div>
         <div class="pill-group" role="group" aria-label="Confidence filter">
@@ -153,9 +153,9 @@
     <section class="view-pane" id="view-fan" aria-label="Radial Pedigree Fan Chart">
       <div class="fan-header-bar">
         <div class="fan-title-block">
-          <span class="eyebrow">10-Generation Radial Pedigree</span>
+          <span class="eyebrow">12-Generation Radial Pedigree</span>
           <h2>Ancestral Canopy</h2>
-          <p class="subtitle">Explore James &amp; Stephanie’s united canopy, or switch focus to Julie (Pagel) Drewes or Garry Creed Jr.’s 7-generation Tennessee-to-Iowa lineage.</p>
+          <p class="subtitle">Explore James &amp; Stephanie’s united canopy back to 1625 Denmark &amp; 1635 Baden, or focus on Julie (East Frisia) or Garry (Virginia &amp; England).</p>
         </div>
         <div class="fan-controls">
           <div class="pill-group" role="group" aria-label="Fan chart focus person">
@@ -184,9 +184,9 @@
             <h3>Hover any wedge to illuminate a bloodline</h3>
             <p>Each concentric ring represents one generation back in time. Click any ancestor to open their full archival dossier, or click a dashed frontier cap to inspect the missing records.</p>
             <div class="fan-stats-mini">
-              <div><strong>10</strong><span>Generations</span></div>
-              <div><strong>97 / 112</strong><span>Confirmed</span></div>
-              <div><strong>272 yrs</strong><span>1754–2026</span></div>
+              <div><strong>12</strong><span>Generations</span></div>
+              <div><strong>214 / 230</strong><span>Confirmed</span></div>
+              <div><strong>401 yrs</strong><span>1625–2026</span></div>
             </div>
           </div>
           <div class="fan-hud-active" id="fanHudActive" hidden></div>
@@ -199,7 +199,7 @@
       <div class="timeline-shell">
         <div class="timeline-top">
           <div>
-            <span class="eyebrow">272 Years of Overlapping Lives · 1754–2026</span>
+            <span class="eyebrow">401 Years of Overlapping Lives · 1625–2026</span>
             <h2>Living History Swimlanes</h2>
           </div>
           <div class="timeline-controls-bar">
@@ -225,7 +225,7 @@
             </div>
           </div>
           <div class="year-slider-wrap">
-            <input type="range" id="yearScrubber" min="1754" max="2025" value="1936" step="1" aria-label="Scrub year from 1754 to 2025" />
+            <input type="range" id="yearScrubber" min="1625" max="2025" value="1936" step="1" aria-label="Scrub year from 1625 to 2025" />
             <div class="milestone-chips" id="milestoneChips"></div>
           </div>
         </div>
@@ -245,8 +245,8 @@
           <div class="atlas-top-controls">
             <div class="pill-group" id="atlasRegionGroup">
               <button class="pill-btn active" data-region="transatlantic">Transatlantic</button>
-              <button class="pill-btn" data-region="europe">Prussia &amp; Denmark</button>
-              <button class="pill-btn" data-region="america">Midwest &amp; West</button>
+              <button class="pill-btn" data-region="europe">Europe</button>
+              <button class="pill-btn" data-region="america">North America</button>
             </div>
             <button class="action-pill" id="atlasPlayBtn">
               <svg viewBox="0 0 14 14" fill="currentColor"><path d="M3.5 2.4 11.5 7 3.5 11.6V2.4Z"/></svg>
@@ -271,7 +271,7 @@
           <div class="atlas-place-card" id="atlasPlaceCard"></div>
           <div class="atlas-chapters-header">
             <span class="eyebrow">Documented Movements</span>
-            <span class="chapter-count">22 Chapters</span>
+            <span class="chapter-count">30 Chapters</span>
           </div>
           <div class="atlas-chapters-list" id="atlasChaptersList"></div>
         </aside>
@@ -283,28 +283,28 @@
       <div class="chronicle-container">
         <header class="chronicle-hero">
           <span class="eyebrow">Verified Archival Dossier &middot; Built Strictly From Public Records</span>
-          <h1>From Prussian Pomerania to the American Heartland</h1>
-          <p class="chronicle-lead">Built from obituaries, Find a Grave memorials, U.S. Federal Censuses, FamilySearch, WikiTree, IAGenWeb, and German church-book indexes (GEDBAS), this archive unites the Penning, Eichmann, Drewes, Pagel, and Creed family trees—tracing 112 documented family members across ten generations to 1754 Prussian Pomerania, 1790s Hanover &amp; 1851 Bavaria, 1815 Pennsylvania, early-1800s Tennessee, 1852 Brandenburg, and Denmark. Living relatives show names and relationships only.</p>
+          <h1>From 1625 Denmark &amp; Baden to the American Heartland</h1>
+          <p class="chronicle-lead">Built from FamilySearch primary records, German Protestant &amp; Scandinavian parish books, obituaries, censuses, and Find a Grave memorials, this archive unites the Penning, Eichmann, Drewes, Pagel, and Creed family trees—tracing 230 documented family members across twelve generations to 1625 Lolland &amp; Zealand (Denmark), 1635 Heidelberg (Baden), Telemark, Akershus, Buskerud &amp; Oppland (Norway), Pomerania, Mecklenburg, Hanover, Bavaria, East Frisia, French Acadia (1699 Grand-Pré), Colonial Connecticut, Quaker North Carolina, and Colonial Virginia. Living relatives show names and relationships only.</p>
           <div class="metrics-grid">
             <div class="metric-tile">
-              <span class="metric-num">10</span>
+              <span class="metric-num">12</span>
               <span class="metric-label">Generations</span>
-              <span class="metric-sub">Children &rarr; 1754 Prussia</span>
+              <span class="metric-sub">Children &rarr; 1625 Denmark</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-num">112</span>
+              <span class="metric-num">230</span>
               <span class="metric-label">Family Members</span>
-              <span class="metric-sub">97 confirmed &middot; 15 probable</span>
+              <span class="metric-sub">214 confirmed &middot; 16 probable</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-num">1775</span>
+              <span class="metric-num">1635</span>
               <span class="metric-label">Earliest Confirmed</span>
-              <span class="metric-sub">Christian F. Weber</span>
+              <span class="metric-sub">Peter Deutsch (Baden)</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-num">1754</span>
+              <span class="metric-num">1625</span>
               <span class="metric-label">Earliest Probable</span>
-              <span class="metric-sub">Maria Ziemer Weber</span>
+              <span class="metric-sub">Niels Rød (Lolland, DK)</span>
             </div>
           </div>
         </header>
@@ -345,7 +345,7 @@
             <div>
               <span class="eyebrow">Next Unlocks</span>
               <h2>Research Frontier &amp; Brick Walls</h2>
-              <p class="section-hint">Sixteen lines stopped at a public-record paywall or login. Check off leads as you unlock them (saved locally in your browser).</p>
+              <p class="section-hint">Eleven major brick walls were unlocked via FamilySearch—five focused frontiers remain. Check off leads as you unlock them.</p>
             </div>
             <div class="frontier-progress" id="frontierProgress"></div>
           </div>
@@ -382,7 +382,7 @@
     <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Search family tree">
       <div class="cmd-input-row">
         <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.2"/><path d="m15 15-3.4-3.4"/></svg>
-        <input type="text" id="cmdInput" placeholder="Search 112 family members, 26 places, surnames, years, conflicts…" autocomplete="off" spellcheck="false" />
+        <input type="text" id="cmdInput" placeholder="Search 230 family members, 40 places, surnames, years, conflicts…" autocomplete="off" spellcheck="false" />
         <kbd>ESC</kbd>
       </div>
       <div class="cmd-results" id="cmdResults"></div>

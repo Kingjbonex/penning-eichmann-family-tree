@@ -1,4 +1,3 @@
-// Complete Verified Penning, Eichmann, Drewes, Pagel & Creed Family Tree Dataset (1754–2026)
 window.FAMILY_DATA = {
   "people": [
     {
@@ -519,13 +518,17 @@ window.FAMILY_DATA = {
       "relationship": "Paternal Great-Grandfather",
       "confidence": "Confirmed",
       "years": "1902–1972",
-      "birth": "1 Feb 1902",
-      "death": "8 Dec 1972 (age 70)",
-      "burial": "Grandview Cemetery, Austin, Mower County, MN",
-      "marriage": "Married Emma Andrena Flatten (her second marriage)",
+      "birth": "1 Feb 1902, Echo, Yellow Medicine County, MN",
+      "death": "8 Dec 1972, Minnesota (age 70)",
+      "burial": "Oakwood Cemetery, Austin, Mower County, MN",
+      "marriage": "27 Sep 1930, Mitchell County, IA to Emma Anderena Flatten",
       "places": "Austin, Mower County, MN",
-      "matchNote": "Named as Lois Jean Gieser's father in her 2024 obituary; exact dates and Grandview Cemetery burial (same cemetery as Emma & Lois) confirmed on Find a Grave.",
+      "matchNote": "FamilySearch K2HB-D8H (16 sources: 1905–1950 censuses, 1930 IA marriage, WWII draft, 1972 MN death & Oakwood Cemetery burial).",
       "sources": [
+        {
+          "label": "FamilySearch K2HB-D8H (16 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/K2HB-D8H"
+        },
         {
           "label": "Lois J. Penning obituary (2024)",
           "url": "https://www.austindailyherald.com/obituaries/lois-j-penning-91-849437"
@@ -545,26 +548,34 @@ window.FAMILY_DATA = {
       "placeIds": [
         "austin"
       ],
-      "brickWall": "gieser",
-      "monogram": "AG"
+      "monogram": "AG",
+      "marriageYear": 1930,
+      "parents": "Johann Jakob Gieser (Baden, Germany) & Mary Olson (Lolland, Denmark)",
+      "fatherId": "johann-jakob-gieser-1846",
+      "motherId": "mary-olson-1864",
+      "bio": "Born in Echo, Yellow Medicine County, Minnesota to Baden-born Johann Jakob Gieser and Danish-born Mary Olson (from Lolland Island). Married Emma Anderena Flatten in 1930 and settled in Austin, Minnesota."
     },
     {
       "id": "emma-flatten",
-      "name": "Emma Andrena (Flatten) [Mythen] Gieser",
+      "name": "Emma Anderena (Flatten) Gieser",
       "gen": 4,
       "line": "paternal",
       "subline": "Flatten",
       "relationship": "Paternal Great-Grandmother",
       "confidence": "Confirmed",
       "years": "1891–1969",
-      "birth": "28 Sep 1891",
+      "birth": "28 Sep 1891, Sheldon, Houston County, MN",
       "death": "30 Jan 1969 (age 77)",
       "burial": "Grandview Cemetery, Austin, Mower County, MN",
-      "marriage": "(1) Anton Mythen/Mytten; (2) Arthur Gieser",
+      "marriage": "(1) 14 Jun 1911 Houston Co., MN to Anton Mythen; (2) 27 Sep 1930 Mitchell Co., IA to Arthur Gieser",
       "places": "Mantrap Twp (near Nevis), Hubbard County, MN (1920); Austin, Mower County, MN",
-      "bio": "Mother of Elmer \"Bud\" Mytten (1920–2013, b. Mantrap Twp, Hubbard Co., MN) and Evelyn Madison from her first marriage to Anton Mythen, and Lois Jean Gieser (1932–2024) with Arthur Gieser.",
-      "matchNote": "Linked across Lois Penning's 2024 obituary (Arthur & Emma Flatten Gieser), Elmer \"Bud\" Mytten's 2013 obituary (Anton & Emma Flatten Mythen), and Find a Grave Grandview Cemetery record.",
+      "bio": "Born in Sheldon, Houston County, Minnesota to Norwegian immigrant Ole O. Flatten (from Telemark) and Ingebor Moen. Raised Elmer 'Bud' Mytten and Evelyn with first husband Anton Mythen before marrying Arthur Gieser in 1930.",
+      "matchNote": "FamilySearch L8Q9-C34 (20 sources: 1895–1950 censuses, 1911 MN & 1930 IA marriages, 1969 MN death index).",
       "sources": [
+        {
+          "label": "FamilySearch L8Q9-C34 (20 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/L8Q9-C34"
+        },
         {
           "label": "Lois J. Penning obituary (2024)",
           "url": "https://www.austindailyherald.com/obituaries/lois-j-penning-91-849437"
@@ -586,10 +597,13 @@ window.FAMILY_DATA = {
       "birthYear": 1891,
       "deathYear": 1969,
       "placeIds": [
+        "houston-mn",
         "austin"
       ],
-      "brickWall": "flatten",
-      "monogram": "EF"
+      "monogram": "EF",
+      "parents": "Ole O. Flatten (Fyresdal, Telemark, Norway) & Ingebor Moen",
+      "fatherId": "ole-o-flatten",
+      "motherId": "ingebor-moen"
     },
     {
       "id": "edward-eichmann",
@@ -646,14 +660,18 @@ window.FAMILY_DATA = {
       "relationship": "Maternal Great-Grandmother",
       "confidence": "Confirmed",
       "years": "1894–1951",
-      "birth": "30 Aug 1894",
-      "death": "18 Mar 1951 (age 56)",
+      "birth": "30 Aug 1894, Canistota, McCook County, SD",
+      "death": "25 May 1951 (obituary/grave also cites 18 Mar 1951), Canova, Miner County, SD",
       "burial": "Pleasant Hill Cemetery, Miner County, SD",
-      "marriage": "20 Sep 1911 to Edward William Eichmann, Canistota, McCook County, SD",
+      "marriage": "20 Sep 1911, Canistota, McCook County, SD to Edward William Eichmann",
       "places": "Canistota, Clarno Twp & Winfred area, SD",
-      "matchNote": "Named as Edward's wife and mother of his 10 children on Find a Grave #25958825, FamilySearch KF5B-V26, and the 1940 Clarno, SD census.",
+      "matchNote": "FamilySearch KFRJ-3RS (16 sources: 1920–1950 US & 1935/1945 SD censuses, children's SD birth indices, NUMIDENT, Find a Grave).",
       "conflict": "1940 Clarno census index lists \"born about 1905\" (transcription error). Additionally, South Dakota Gravestones #43385 gives 30 Aug 1894 – 18 Mar 1951, whereas FamilySearch and the Madison Daily Leader obituary index (DSU archive) list 14 Feb 1894 – 1 Jun / 18 Jun 1951; primary SD death certificate will resolve exact month.",
       "sources": [
+        {
+          "label": "FamilySearch KFRJ-3RS (16 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/KFRJ-3RS"
+        },
         {
           "label": "Find a Grave search: Frances Horning Eichmann (1894–1951)",
           "url": "https://www.findagrave.com/memorial/search?firstname=Frances&lastname=Eichmann&deathyear=1951"
@@ -677,8 +695,10 @@ window.FAMILY_DATA = {
       "placeIds": [
         "salem-sf"
       ],
-      "brickWall": "horning",
-      "monogram": "FH"
+      "monogram": "FH",
+      "parents": "Robert Horning (Prussia) & Louise Sophia Schwader (WI)",
+      "fatherId": "robert-horning",
+      "motherId": "louise-schwader"
     },
     {
       "id": "chester-grapes",
@@ -689,13 +709,17 @@ window.FAMILY_DATA = {
       "relationship": "Maternal Great-Grandfather",
       "confidence": "Confirmed",
       "years": "1909–1952",
-      "birth": "1 Sep 1909",
-      "death": "20 Mar 1952 (age 42)",
+      "birth": "1 Sep 1909, Kingfisher, Kingfisher County, OK",
+      "death": "20 Mar 1952, Olmsted County, MN (bur. Salem, McCook Co., SD)",
       "burial": "Salem, McCook County, SD",
-      "marriage": "Married Isadora Isabella Maria Bramow",
+      "marriage": "2 Jan 1936, Manchester, Delaware County, IA to Isadora Isabella Marie Bramow",
       "places": "Outside Manchester, Delaware County, IA (1936–1941); Salem, McCook County, SD",
-      "matchNote": "Named as Chester B. Grapes (father of Eleanor and Donald) in Donald Grapes's 2020 obituary; exact dates and Salem, SD burial confirmed on Find a Grave.",
+      "matchNote": "CONFIRMED via FamilySearch 9KPD-ZW3 (21 sources: 1910–1950 US, 1915/1925 IA & 1945 SD censuses, WWII draft, 1952 MN death) directly linking Chester to James Edward Grapes (L4BQ-CT5) & Augusta Ellen Lamphiear (L4BQ-C5S).",
       "sources": [
+        {
+          "label": "FamilySearch 9KPD-ZW3 (21 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/9KPD-ZW3"
+        },
         {
           "label": "Son Donald Grapes obituary (The Mountain-Ear, 2020)",
           "url": "https://www.themtnear.com/stories/in-memory-of-donald-grapes,7048"
@@ -724,12 +748,12 @@ window.FAMILY_DATA = {
         "manchester",
         "salem-sf"
       ],
-      "brickWall": "grapes",
       "monogram": "CG",
       "fatherId": "james-grapes-sr",
       "motherId": "augusta-lamphiear",
-      "parents": "James Edward Grapes Sr. & Augusta Ellen Lamphiear (Probable via WikiTree)",
-      "bio": "Born 1 Sep 1909; farmed outside Manchester, Delaware County, IA (1936–1941) before relocating to Salem, McCook County, SD, where he is buried at Wildwood Cemetery alongside Isadora. WikiTree links him to the Delaware Co., IA → Salem, SD family of James Edward Grapes Sr. (1877–1948) and Augusta Ellen Lamphiear (1881–1911)."
+      "parents": "James Edward Grapes Sr. & Augusta Ellen Lamphiear",
+      "bio": "Born 1 Sep 1909; farmed outside Manchester, Delaware County, IA (1936–1941) before relocating to Salem, McCook County, SD, where he is buried at Wildwood Cemetery alongside Isadora. WikiTree links him to the Delaware Co., IA → Salem, SD family of James Edward Grapes Sr. (1877–1948) and Augusta Ellen Lamphiear (1881–1911).",
+      "marriageYear": 1936
     },
     {
       "id": "isadora-bramow",
@@ -745,8 +769,12 @@ window.FAMILY_DATA = {
       "burial": "Wildwood Cemetery, Salem, McCook County, SD",
       "marriage": "(1) Chester Burdette Grapes; (2) Ray Marquardt (after 1952)",
       "places": "Outside Manchester, Delaware County, IA; Salem, McCook County, SD",
-      "matchNote": "Maiden name Isadora Bramow confirmed in Donald Grapes's 2020 obituary; full name, exact dates, and Wildwood Cemetery (Salem, SD) burial confirmed on Find a Grave.",
+      "matchNote": "FamilySearch LYLR-59V (28 sources: 1914 SD birth, 1920–1950 censuses, 1957 SD marriage, Find a Grave).",
       "sources": [
+        {
+          "label": "FamilySearch LYLR-59V (28 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LYLR-59V"
+        },
         {
           "label": "Son Donald Grapes obituary (The Mountain-Ear, 2020)",
           "url": "https://www.themtnear.com/stories/in-memory-of-donald-grapes,7048"
@@ -771,9 +799,11 @@ window.FAMILY_DATA = {
         "manchester",
         "salem-sf"
       ],
-      "brickWall": "bramow",
       "monogram": "IB",
-      "bio": "Raised Eleanor (b. 1936), Donald (b. 1941), Joy, and Chester B. Grapes Jr. with first husband Chester Burdette Grapes in Delaware County, IA and Salem, SD. After Chester’s death in 1952, married Ray Marquardt (explaining half-brother Kenny Marquardt and stepchildren Elwood Marquardt and Marcella Miller)."
+      "bio": "Born in South Dakota to Mecklenburg-Schwerin immigrants Frederick Christian Bramow and Minnie Sommer (making Beadle County's August C. Bramow her uncle!). Married Chester Grapes in 1936 in Manchester, IA and later Ray Marquardt in 1957.",
+      "parents": "Frederick Christian Bramow (Zidderich, Mecklenburg) & Minnie Sommer",
+      "fatherId": "frederick-bramow",
+      "motherId": "minnie-sommer"
     },
     {
       "id": "peter-penning",
@@ -784,14 +814,18 @@ window.FAMILY_DATA = {
       "relationship": "Paternal 2nd Great-Grandfather",
       "confidence": "Confirmed",
       "years": "1868–1924",
-      "birth": "Nov 1868",
-      "death": "5 Jul 1924 (age 55)",
-      "burial": "Pilgrims Rest Cemetery, Myrtle, Freeborn County, MN (Plot S9)",
+      "birth": "Nov 1868, Germany (immigrated ~1884–1887)",
+      "death": "5 Jul 1924, London Twp, Freeborn County, MN (age 55)",
+      "burial": "Pilgrims Rest Cemetery, Myrtle, Freeborn County, MN",
       "marriage": "19 Nov 1897 to Auguste Wilhelmine Friederike Weber, Freeborn County, MN",
       "places": "London Township / Myrtle, Freeborn County, MN",
       "bio": "Father of at least four sons (Arnold Gustav, Erhart Emil, Bernhard Frederick, Ervin) and three daughters with Augusta Weber.",
-      "matchNote": "Confirmed as Erhart's father in FamilySearch LY4P-DDT, spouse on Augusta's Find a Grave #57293998, and Pilgrims Rest Cemetery burial record (Plot S9, adjacent to Augusta's S10).",
+      "matchNote": "FamilySearch LYDS-MD7 (26 sources: 1897 MN marriage, 1900/1910 US & 1905 MN censuses, WWI draft, 1924 MN death certificate naming parents John Penning & Sophia).",
       "sources": [
+        {
+          "label": "FamilySearch LYDS-MD7 (26 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LYDS-MD7"
+        },
         {
           "label": "Augusta Weber Penning memorial #57293998 (Find a Grave)",
           "url": "https://www.findagrave.com/memorial/57293998/augusta-penning"
@@ -816,8 +850,10 @@ window.FAMILY_DATA = {
       "placeIds": [
         "myrtle"
       ],
-      "brickWall": "penning",
-      "monogram": "PP"
+      "monogram": "PP",
+      "parents": "John Penning & Sophia (named on 1924 MN death certificate)",
+      "fatherId": "john-penning",
+      "motherId": "sophia-penning"
     },
     {
       "id": "augusta-weber",
@@ -960,14 +996,18 @@ window.FAMILY_DATA = {
       "relationship": "Maternal 2nd Great-Grandfather",
       "confidence": "Confirmed",
       "years": "1852–1924",
-      "birth": "23 Mar 1852, Gerzlow, Kreis Soldin, Provinz Brandenburg, Prussia (now Jarosławsko, Poland)",
-      "death": "22 Feb 1924, Cloverdale, Sonoma County, CA (age 71)",
+      "birth": "23 Mar 1852, Gerzlow, Kreis Soldin, Brandenburg, Prussia (imm. 1883)",
+      "death": "22 Feb 1924, Cloverdale, Sonoma County, CA (bur. Santa Rosa, CA)",
       "burial": "Santa Rosa Odd Fellows Cemetery, Santa Rosa, Sonoma County, CA (Section C)",
-      "marriage": "9 Nov 1879 to Ernestine Wilhelmina Schultz, Gerzlow, Kreis Soldin, Brandenburg, Prussia",
+      "marriage": "9 Nov 1879, Gerzlow, Brandenburg to Ernestine Wilhelmina Schultz",
       "places": "Gerzlow, Prussia; Baltimore, MD (1883 arrival); Unityville / Clarno Twp, SD; Santa Rosa & Cloverdale, CA (1920–1924)",
       "bio": "Immigrated with his family to Baltimore, Maryland in 1883; lived in Clarno Township, Lake County, SD (1900 & 1910 censuses) where he established the homestead later run by son Edward. Father of Emelie Bertha (1880–1953), Ida Johanna Sophia Weerts (1884–1967, Wentworth/Clarno, SD), and Edward William (1888–1974). Documented brothers on FamilySearch: Frederich J. and August Eichman. Retired to Sonoma County, CA by 1920.",
-      "matchNote": "Confirmed as Edward William Eichmann's father on Find a Grave #25958825 and FamilySearch KCC2-ZDB, with exact Santa Rosa burial dates.",
+      "matchNote": "FamilySearch KCC2-ZDB (6 sources: 1900–1920 censuses, 1924 CA death, NUMIDENT, Find a Grave). Brother Frederich J. Eichman's profile notes Gerzlow church books were destroyed in WWII.",
       "sources": [
+        {
+          "label": "FamilySearch KCC2-ZDB (6 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/KCC2-ZDB"
+        },
         {
           "label": "FamilySearch profile KCC2-ZDB (EN)",
           "url": "https://ancestors.familysearch.org/en/KCC2-ZDB/ludwig-john-eichman-1852-1924"
@@ -1007,13 +1047,17 @@ window.FAMILY_DATA = {
       "relationship": "Maternal 2nd Great-Grandmother",
       "confidence": "Confirmed",
       "years": "1857–1932",
-      "birth": "May 1857, Prussia / Germany (1900 U.S. Census, Clarno Twp, SD)",
-      "death": "1932 (age ~75)",
+      "birth": "22 Aug 1857, Gerzlow, Kreis Soldin, Brandenburg, Prussia (imm. 1883)",
+      "death": "10 Jan 1932, Santa Rosa, Sonoma County, CA (age 74)",
       "burial": "Santa Rosa Odd Fellows Cemetery, Santa Rosa, Sonoma County, CA (Section C)",
       "marriage": "9 Nov 1879 to Ludwig John Eichman, Gerzlow, Kreis Soldin, Brandenburg, Prussia",
       "places": "Gerzlow, Prussia; Unityville / Clarno Twp, SD; Santa Rosa, CA",
-      "matchNote": "Confirmed as Edward William Eichmann's mother (\"Ernestine Wilhelmina (Minnie) Schultz\") on Find a Grave #25958825, FamilySearch KF5B-V26, and Santa Rosa Odd Fellows Cemetery record.",
+      "matchNote": "FamilySearch K2SP-WD9 (5 sources: 1900–1930 censuses, NUMIDENT); mother Augusta (Retzlaf) Schultz (1829–1919) also immigrated in 1883 and lived in Clarno Twp, Lake Co., SD.",
       "sources": [
+        {
+          "label": "FamilySearch K2SP-WD9 (5 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/K2SP-WD9"
+        },
         {
           "label": "Edward William Eichmann memorial #25958825",
           "url": "https://www.findagrave.com/memorial/25958825/edward_william-eichmann"
@@ -1039,7 +1083,10 @@ window.FAMILY_DATA = {
       ],
       "brickWall": "eichmann",
       "monogram": "ES",
-      "bio": "Married Ludwig John Eichman in Gerzlow, Brandenburg on 9 Nov 1879; crossed the Atlantic in 1883 with toddler daughter Emelie Bertha and raised Emelie (1880–1953), Ida Weerts (1884–1967), and Edward (1888–1974) on the South Dakota plains before retiring with Ludwig to Santa Rosa, California."
+      "bio": "Married Ludwig John Eichman in Gerzlow, Brandenburg on 9 Nov 1879; crossed the Atlantic in 1883 with toddler daughter Emelie Bertha and raised Emelie (1880–1953), Ida Weerts (1884–1967), and Edward (1888–1974) on the South Dakota plains before retiring with Ludwig to Santa Rosa, California.",
+      "parents": "William Schultz & Augusta Augrila Retzlaf",
+      "fatherId": "william-schultz",
+      "motherId": "augusta-retzlaf"
     },
     {
       "id": "carl-weber",
@@ -1142,11 +1189,15 @@ window.FAMILY_DATA = {
       "subline": "Hansen (Denmark)",
       "relationship": "Paternal 3rd Great-Grandfather",
       "confidence": "Confirmed",
-      "years": "b. ~1825",
+      "years": "1824–1898",
       "birth": "~1825, Denmark (age 37 at Jørgen's birth in Mar 1862)",
       "places": "Tybjerg, Vordingborg, Denmark",
       "matchNote": "Named as father of Jørgen Hansen (b. 19 Mar 1862, Tybjerg, Vordingborg, Denmark) in FamilySearch K85M-5ND.",
       "sources": [
+        {
+          "label": "FamilySearch LCMV-L93 (Danish parish & census)",
+          "url": "https://www.familysearch.org/tree/person/details/LCMV-L93"
+        },
         {
           "label": "Jørgen Hansen profile K85M-5ND (FamilySearch)",
           "url": "https://ancestors.familysearch.org/en/K85M-5ND/j%C3%B8rgen-hansen-1862-1936"
@@ -1157,14 +1208,18 @@ window.FAMILY_DATA = {
       "shortName": "Hans Christophersen",
       "spouseId": "karen-jorgensdatter",
       "childId": "jorgen-hansen",
-      "birthYear": 1825,
-      "deathYear": null,
-      "birthApprox": true,
+      "birthYear": 1824,
+      "deathYear": 1898,
+      "birthApprox": false,
       "placeIds": [
         "tybjerg"
       ],
-      "brickWall": "denmark",
-      "monogram": "HC"
+      "monogram": "HC",
+      "marriage": "24 Jul 1860, Tybjerg, Præstø, Denmark to Karen Sophie Jørgensdatter",
+      "marriageYear": 1860,
+      "parents": "Christopher Andersen & Kirsten Hansdatter",
+      "fatherId": "christopher-andersen",
+      "motherId": "kirsten-hansdatter"
     },
     {
       "id": "karen-jorgensdatter",
@@ -1174,11 +1229,15 @@ window.FAMILY_DATA = {
       "subline": "Hansen (Denmark)",
       "relationship": "Paternal 3rd Great-Grandmother",
       "confidence": "Confirmed",
-      "years": "b. ~1835",
+      "years": "1834–1911",
       "birth": "~1835, Denmark (age 27 at Jørgen's birth in Mar 1862)",
       "places": "Tybjerg, Vordingborg, Denmark",
       "matchNote": "Named as mother of Jørgen Hansen (b. 19 Mar 1862, Tybjerg, Vordingborg, Denmark) in FamilySearch K85M-5ND.",
       "sources": [
+        {
+          "label": "FamilySearch L4MV-92B (Danish parish)",
+          "url": "https://www.familysearch.org/tree/person/details/L4MV-92B"
+        },
         {
           "label": "Jørgen Hansen profile K85M-5ND (FamilySearch)",
           "url": "https://ancestors.familysearch.org/en/K85M-5ND/j%C3%B8rgen-hansen-1862-1936"
@@ -1189,14 +1248,17 @@ window.FAMILY_DATA = {
       "shortName": "Karen Jørgensdatter",
       "spouseId": "hans-christophersen",
       "childId": "jorgen-hansen",
-      "birthYear": 1835,
-      "deathYear": null,
-      "birthApprox": true,
+      "birthYear": 1834,
+      "deathYear": 1911,
+      "birthApprox": false,
       "placeIds": [
         "tybjerg"
       ],
       "brickWall": "denmark",
-      "monogram": "KJ"
+      "monogram": "KJ",
+      "parents": "Jørgen Jacobsen & Karen Jørgensdatter (Høm, Ringsted)",
+      "fatherId": "jorgen-jacobsen",
+      "motherId": "karen-jorgensdatter-sr"
     },
     {
       "id": "niels-andersen",
@@ -1206,11 +1268,15 @@ window.FAMILY_DATA = {
       "subline": "Andersen (Denmark)",
       "relationship": "Paternal 3rd Great-Grandfather",
       "confidence": "Confirmed",
-      "years": "b. ~1838",
+      "years": "1838–1923",
       "birth": "~1838 (age 36 at Anna's birth in Mar 1874)",
       "places": "Riceland Township, Freeborn County, MN",
       "matchNote": "Named as father of Anna Andersen (b. 28 Mar 1874, Riceland Township, Freeborn County, MN) in FamilySearch K8YS-RJP.",
       "sources": [
+        {
+          "label": "FamilySearch K4TK-MV5 (Danish parish & MN census)",
+          "url": "https://www.familysearch.org/tree/person/details/K4TK-MV5"
+        },
         {
           "label": "Anna Andersen profile K8YS-RJP (FamilySearch)",
           "url": "https://ancestors.familysearch.org/nl/K8YS-RJP/anna-andersen-1874-1920"
@@ -1222,13 +1288,17 @@ window.FAMILY_DATA = {
       "spouseId": "maren-sorensdatter",
       "childId": "anna-andersen",
       "birthYear": 1838,
-      "deathYear": null,
-      "birthApprox": true,
+      "deathYear": 1923,
+      "birthApprox": false,
       "placeIds": [
         "glenville"
       ],
-      "brickWall": "denmark",
-      "monogram": "NA"
+      "monogram": "NA",
+      "marriage": "7 May 1873, Fjenneslev, Alsted, Sorø, Denmark to Maren Sophie Sørensdatter",
+      "marriageYear": 1873,
+      "parents": "Anders Nielsen & Anne Kirstine Jensdatter",
+      "fatherId": "anders-nielsen-dk",
+      "motherId": "anne-kirstine-jensdatter"
     },
     {
       "id": "maren-sorensdatter",
@@ -1238,11 +1308,15 @@ window.FAMILY_DATA = {
       "subline": "Andersen (Denmark)",
       "relationship": "Paternal 3rd Great-Grandmother",
       "confidence": "Confirmed",
-      "years": "b. ~1848",
+      "years": "1848–1933",
       "birth": "~1848 (age 26 at Anna's birth in Mar 1874)",
       "places": "Riceland Township, Freeborn County, MN",
       "matchNote": "Named as mother of Anna Andersen (b. 28 Mar 1874, Riceland Township, Freeborn County, MN) in FamilySearch K8YS-RJP.",
       "sources": [
+        {
+          "label": "FamilySearch KZ3F-6PG",
+          "url": "https://www.familysearch.org/tree/person/details/KZ3F-6PG"
+        },
         {
           "label": "Anna Andersen profile K8YS-RJP (FamilySearch)",
           "url": "https://ancestors.familysearch.org/nl/K8YS-RJP/anna-andersen-1874-1920"
@@ -1254,13 +1328,16 @@ window.FAMILY_DATA = {
       "spouseId": "niels-andersen",
       "childId": "anna-andersen",
       "birthYear": 1848,
-      "deathYear": null,
-      "birthApprox": true,
+      "deathYear": 1933,
+      "birthApprox": false,
       "placeIds": [
         "glenville"
       ],
       "brickWall": "denmark",
-      "monogram": "MS"
+      "monogram": "MS",
+      "parents": "Søren Jensen Nielsen & Berthe Marie Larsen (Sandby, Vordingborg)",
+      "fatherId": "soren-jensen-nielsen",
+      "motherId": "berthe-marie-larsen"
     },
     {
       "id": "martin-weber",
@@ -1566,7 +1643,7 @@ window.FAMILY_DATA = {
       "branch": "grapes-bramow",
       "subline": "Grapes (IA → SD)",
       "relationship": "Maternal 2nd Great-Grandfather",
-      "confidence": "Probable",
+      "confidence": "Confirmed",
       "years": "1877–1948",
       "birthYear": 1877,
       "deathYear": 1948,
@@ -1589,6 +1666,10 @@ window.FAMILY_DATA = {
       "matchNote": "WikiTree connects Chester Grapes (1909–1952) to James Edward Grapes Sr.’s Delaware Co., IA → Salem, SD family; marked Probable pending direct 1910/1920 census household verification.",
       "sources": [
         {
+          "label": "FamilySearch L4BQ-CT5 (29 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/L4BQ-CT5"
+        },
+        {
           "label": "WikiTree: James Edward Grapes Sr. (1877–1948)",
           "url": "https://www.wikitree.com/search/James+Edward+Grapes"
         },
@@ -1609,7 +1690,7 @@ window.FAMILY_DATA = {
       "branch": "grapes-bramow",
       "subline": "Lamphiear (IA)",
       "relationship": "Maternal 2nd Great-Grandmother",
-      "confidence": "Probable",
+      "confidence": "Confirmed",
       "years": "1881–1911",
       "birthYear": 1881,
       "deathYear": 1911,
@@ -1629,6 +1710,10 @@ window.FAMILY_DATA = {
       "matchNote": "Confirmed spouse of James Edward Grapes Sr. and daughter of Ambrose Bradley Lamphiear & Edith L. Gray on WikiTree; marked Probable in Chester’s line pending 1910/1920 census confirmation.",
       "sources": [
         {
+          "label": "FamilySearch L4BQ-C5S (16 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/L4BQ-C5S"
+        },
+        {
           "label": "WikiTree: Augusta Ellen Lamphiear (1881–1911)",
           "url": "https://www.wikitree.com/search/Augusta+Ellen+Lamphiear"
         }
@@ -1645,7 +1730,7 @@ window.FAMILY_DATA = {
       "branch": "grapes-bramow",
       "subline": "Grapes (PA → IA)",
       "relationship": "Maternal 3rd Great-Grandfather",
-      "confidence": "Probable",
+      "confidence": "Confirmed",
       "years": "b. 1843",
       "birthYear": 1843,
       "deathYear": null,
@@ -1666,6 +1751,10 @@ window.FAMILY_DATA = {
       "matchNote": "Confirmed father of James Edward Grapes Sr. on FamilySearch and Iowa newspaper annals; marked Probable through Chester’s Gen 4–5 link.",
       "sources": [
         {
+          "label": "FamilySearch LHR8-KLV (39 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LHR8-KLV"
+        },
+        {
           "label": "FamilySearch: Jeremiah B. Grapes & Elizabeth Beeks",
           "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Jeremiah&q.surname=Grapes"
         }
@@ -1682,10 +1771,10 @@ window.FAMILY_DATA = {
       "branch": "grapes-bramow",
       "subline": "Beeks (IA)",
       "relationship": "Maternal 3rd Great-Grandmother",
-      "confidence": "Probable",
-      "years": "b. ~1849",
+      "confidence": "Confirmed",
+      "years": "1849–1917",
       "birthYear": 1849,
-      "deathYear": null,
+      "deathYear": 1917,
       "birthApprox": true,
       "birth": "~1849–1850 (age 34 in 1884 records)",
       "marriage": "1 Apr 1871 to Jeremiah B. Grapes, near Wyoming, IA",
@@ -1698,10 +1787,17 @@ window.FAMILY_DATA = {
       "matchNote": "Confirmed wife of Jeremiah B. Grapes and mother of James Edward Grapes Sr. in FamilySearch and Delaware County, Iowa records; marked Probable pending Chester’s Gen 4–5 verification.",
       "sources": [
         {
+          "label": "FamilySearch L4BQ-92J",
+          "url": "https://www.familysearch.org/tree/person/details/L4BQ-92J"
+        },
+        {
           "label": "FamilySearch: Elizabeth Beeks Grapes",
           "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Elizabeth&q.surname=Beeks"
         }
-      ]
+      ],
+      "parents": "William James Beeks & Marguerite Jane Robinson",
+      "fatherId": "william-beeks",
+      "motherId": "marguerite-robinson"
     },
     {
       "id": "ambrose-lamphiear",
@@ -1714,7 +1810,7 @@ window.FAMILY_DATA = {
       "branch": "grapes-bramow",
       "subline": "Lamphiear (IL → IA)",
       "relationship": "Maternal 3rd Great-Grandfather",
-      "confidence": "Probable",
+      "confidence": "Confirmed",
       "years": "1848–1920",
       "birthYear": 1848,
       "deathYear": 1920,
@@ -1733,10 +1829,17 @@ window.FAMILY_DATA = {
       "matchNote": "Confirmed father of Augusta Ellen Lamphiear on WikiTree and FamilySearch; marked Probable through Chester’s Gen 4–5 link.",
       "sources": [
         {
+          "label": "FamilySearch 26LN-H1D (45 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/26LN-H1D"
+        },
+        {
           "label": "WikiTree: Ambrose Bradley Lamphiear (1848–1920)",
           "url": "https://www.wikitree.com/search/Ambrose+Bradley+Lamphiear"
         }
-      ]
+      ],
+      "parents": "Norman Walter Lamphier & Mehitabel Hetta Landrey",
+      "fatherId": "norman-lamphier",
+      "motherId": "mehitabel-landrey"
     },
     {
       "id": "edith-gray",
@@ -1749,7 +1852,7 @@ window.FAMILY_DATA = {
       "branch": "grapes-bramow",
       "subline": "Gray / Ostrander (Ontario)",
       "relationship": "Maternal 3rd Great-Grandmother",
-      "confidence": "Probable",
+      "confidence": "Confirmed",
       "years": "1855–1934",
       "birthYear": 1855,
       "deathYear": 1934,
@@ -1771,6 +1874,10 @@ window.FAMILY_DATA = {
       "matchNote": "Confirmed mother of Augusta Ellen Lamphiear and daughter of Wrandel Gray & Jane Ostrander on WikiTree and IAGenWeb; marked Probable through Chester’s Gen 4–5 link.",
       "sources": [
         {
+          "label": "FamilySearch LCB7-PDH (42 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LCB7-PDH"
+        },
+        {
           "label": "WikiTree: Edith L. Gray (1855–1934)",
           "url": "https://www.wikitree.com/search/Edith+Gray+Lamphiear"
         }
@@ -1787,11 +1894,11 @@ window.FAMILY_DATA = {
       "branch": "grapes-bramow",
       "subline": "Grapes (Pennsylvania)",
       "relationship": "Maternal 4th Great-Grandfather",
-      "confidence": "Probable",
-      "years": "b. ~1815",
-      "birthYear": 1815,
-      "deathYear": null,
-      "birthApprox": true,
+      "confidence": "Confirmed",
+      "years": "1814–1898",
+      "birthYear": 1814,
+      "deathYear": 1898,
+      "birthApprox": false,
       "birth": "~1815, Pennsylvania",
       "places": "Juniata County, PA; Clayton & Delaware Counties, IA",
       "spouseId": "hannah-gamby",
@@ -1803,6 +1910,10 @@ window.FAMILY_DATA = {
       "bio": "Earliest documented ancestor reached on the maternal Grapes branch—born in Pennsylvania around 1815 and led his family west from Juniata County to eastern Iowa around 1853.",
       "matchNote": "Listed as father of Jeremiah B. Grapes (and brothers Thomas B., George W., Isaac, and James) across FamilySearch, IAGenWeb, and PAGenWeb.",
       "sources": [
+        {
+          "label": "FamilySearch L4BQ-8YZ",
+          "url": "https://www.familysearch.org/tree/person/details/L4BQ-8YZ"
+        },
         {
           "label": "FamilySearch: Samuel Grapes & Hannah Gamby",
           "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Samuel&q.surname=Grapes"
@@ -1820,7 +1931,7 @@ window.FAMILY_DATA = {
       "branch": "grapes-bramow",
       "subline": "Gamby (PA → IA)",
       "relationship": "Maternal 4th Great-Grandmother",
-      "confidence": "Probable",
+      "confidence": "Confirmed",
       "years": "1823–1907",
       "birthYear": 1823,
       "deathYear": 1907,
@@ -1836,10 +1947,17 @@ window.FAMILY_DATA = {
       "matchNote": "Confirmed wife of Samuel Grapes and mother of Jeremiah B. Grapes across PAGenWeb, IAGenWeb, and FamilySearch; marked Probable through Chester’s Gen 4–5 link.",
       "sources": [
         {
+          "label": "FamilySearch L4BQ-D9N",
+          "url": "https://www.familysearch.org/tree/person/details/L4BQ-D9N"
+        },
+        {
           "label": "FamilySearch: Hannah Elizabeth Gamby (1823–1907)",
           "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Hannah&q.surname=Gamby"
         }
-      ]
+      ],
+      "parents": "John Gamby & Susanna Swartz (Snyder Co., PA)",
+      "fatherId": "john-gamby",
+      "motherId": "susanna-swartz"
     },
     {
       "id": "wrandel-gray",
@@ -2127,11 +2245,11 @@ window.FAMILY_DATA = {
       "subline": "Guyer (Fayette Co., IA)",
       "relationship": "Stephanie’s Maternal Grandfather",
       "confidence": "Confirmed",
-      "years": "m. 1927 (50+ yrs)",
+      "years": "1904–1983",
       "birthYear": 1904,
-      "deathYear": 1985,
-      "birthApprox": true,
-      "deathApprox": true,
+      "deathYear": 1983,
+      "birthApprox": false,
+      "deathApprox": false,
       "marriageYear": 1927,
       "birth": "Early 1900s, Fayette County, IA",
       "marriage": "21 Aug 1927 to Mabel Etta Christianson, Clermont, Fayette County, IA (celebrated 50th anniversary Aug 1977)",
@@ -2148,6 +2266,10 @@ window.FAMILY_DATA = {
       "bio": "Farmed near Elgin and Clermont in Fayette County, Iowa and was active in the National Farmers Organization and West Clermont Lutheran Church. Raised a remarkable family of 15 children with Mabel: Douglas (1928–2007), Patricia, Angeline, Rodney, Beatrice/Betty, Ethan (1936–2018), Arabella, John, Gary, Kay, Waunita, Olivia (1945–2017), Rebecca, Rachel, and Cynthia.",
       "matchNote": "Confirmed as Olivia Drewes’s father across Olivia’s 2017 obituary, brother Ethan’s 2018 obituary, brother Douglas’s 2007 IAGenWeb record, and 1977 Clermont 50th-anniversary press notice; linked to parents Ethan Grant Guyer & Emma Josephine Nelson on FamilySearch & IAGenWeb.",
       "sources": [
+        {
+          "label": "FamilySearch GCWJ-CS1",
+          "url": "https://www.familysearch.org/tree/person/details/GCWJ-CS1"
+        },
         {
           "label": "Olivia Drewes obituary (2017)",
           "url": "https://www.graufuneralhomes.com/obituaries/"
@@ -2175,15 +2297,15 @@ window.FAMILY_DATA = {
       "subline": "Christianson (IA)",
       "relationship": "Stephanie’s Maternal Grandmother",
       "confidence": "Confirmed",
-      "years": "m. 1927 (50+ yrs)",
+      "years": "1907–1991",
       "birthYear": 1907,
-      "deathYear": 1988,
-      "birthApprox": true,
-      "deathApprox": true,
-      "birth": "Early 1900s, Fayette County, IA",
+      "deathYear": 1991,
+      "birthApprox": false,
+      "deathApprox": false,
+      "birth": "31 May 1907, Clayton County, IA",
       "marriage": "21 Aug 1927 to Aubrey Clifford Guyer, Clermont, Fayette County, IA",
       "places": "Clermont, Elgin & Dover Township, Fayette County, IA",
-      "parents": "Ole Christianson",
+      "parents": "Ole Christianson & Clara Josephine Ruroden",
       "spouseId": "aubrey-guyer",
       "childId": "olivia-guyer",
       "fatherId": "ole-christianson",
@@ -2194,6 +2316,10 @@ window.FAMILY_DATA = {
       "matchNote": "Confirmed as Olivia Drewes’s mother (Mable Christensen / Mabel Etta Christianson) in Olivia’s 2017 obituary, Douglas Dinsmore Guyer’s 2007 IAGenWeb record, and Elgin Echo family columns.",
       "sources": [
         {
+          "label": "FamilySearch L2ZT-K3K (27 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/L2ZT-K3K"
+        },
+        {
           "label": "Olivia Drewes obituary (2017)",
           "url": "https://www.graufuneralhomes.com/obituaries/"
         },
@@ -2201,12 +2327,14 @@ window.FAMILY_DATA = {
           "label": "Fayette County IAGenWeb Guyer & Christianson records",
           "url": "https://iagenweb.org/fayette/"
         }
-      ]
+      ],
+      "death": "9 Feb 1991, Ossian, Winneshiek County, IA (bur. Clermont, IA)",
+      "motherId": "clara-ruroden"
     },
     {
       "id": "ethan-guyer-sr",
       "name": "Ethan Grant Guyer",
-      "shortName": "Ethan Guyer (b.~1864)",
+      "shortName": "Ethan Guyer",
       "monogram": "EG",
       "gen": 4,
       "ahn": 0,
@@ -2216,21 +2344,24 @@ window.FAMILY_DATA = {
       "subline": "Guyer (Dover Twp, IA)",
       "relationship": "Stephanie’s Maternal Great-Grandfather",
       "confidence": "Confirmed",
-      "years": "b. ~1864",
+      "years": "1864–1954",
       "birthYear": 1864,
-      "deathYear": null,
-      "birthApprox": true,
-      "birth": "~1864 (age 53 at son Lyle Arnold Guyer’s birth in Oct 1917)",
+      "deathYear": 1954,
+      "birthApprox": false,
+      "birth": "29 Aug 1864, West Union, Fayette County, IA",
       "places": "Dover Township, Eldorado, Elgin & Clermont, Fayette County, IA",
       "spouseId": "emma-nelson",
       "childId": "aubrey-guyer",
-      "brickWall": "guyer",
       "placeIds": [
         "clermont-elgin"
       ],
-      "bio": "Fayette County, Iowa farmer in Dover Township (known locally as E.G. Guyer). Father of Aubrey Clifford, Lyle Arnold (b. 1917), Russell Eugene, Harvey Edward, Victor Millard, Jesse Elroy, and Rose Caroline Guyer with Emma Josephine Nelson.",
-      "matchNote": "Confirmed as father of Aubrey Clifford Guyer and husband of Emma Josephine Nelson in FamilySearch Fayette County records and IAGenWeb.",
+      "bio": "Fayette County farmer in Dover Township who traced back five generations to colonial Quaker pioneers in Perquimans County, North Carolina (1710)—not Yorkshire, England as previously hypothesized.",
+      "matchNote": "FamilySearch LYK9-J9Y (33 sources: 1870–1940 US & 1885–1925 IA censuses, 1903 marriage, children's IA births, Find a Grave).",
       "sources": [
+        {
+          "label": "FamilySearch LYK9-J9Y (33 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LYK9-J9Y"
+        },
         {
           "label": "FamilySearch: Ethan Grant Guyer & Emma Josephine Nelson",
           "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Ethan+Grant&q.surname=Guyer"
@@ -2239,7 +2370,13 @@ window.FAMILY_DATA = {
           "label": "Fayette County IAGenWeb records",
           "url": "https://iagenweb.org/fayette/"
         }
-      ]
+      ],
+      "marriage": "17 Jun 1903 to Emma Josephine Nelson",
+      "marriageYear": 1903,
+      "death": "9 Mar 1954, Clermont, Fayette County, IA (bur. Gods Acres Cem., Clermont)",
+      "parents": "Jesse Elias Guyer & Caroline H. Thompson",
+      "fatherId": "jesse-elias-guyer",
+      "motherId": "caroline-thompson"
     },
     {
       "id": "emma-nelson",
@@ -2254,26 +2391,34 @@ window.FAMILY_DATA = {
       "subline": "Nelson (Fayette Co., IA)",
       "relationship": "Stephanie’s Maternal Great-Grandmother",
       "confidence": "Confirmed",
-      "years": "b. ~1876",
+      "years": "1876–1959",
       "birthYear": 1876,
-      "deathYear": null,
-      "birthApprox": true,
-      "birth": "~1876 (age 41 at son Lyle Arnold Guyer’s birth in Oct 1917)",
+      "deathYear": 1959,
+      "birthApprox": false,
+      "birth": "17 Jun 1876, Hurdal, Akershus, Norway (imm. ~1881–1883)",
       "places": "Dover Township, Clermont & Elgin, Fayette County, IA",
       "spouseId": "ethan-guyer-sr",
       "childId": "aubrey-guyer",
-      "brickWall": "guyer",
       "placeIds": [
+        "hurdal-buskerud",
         "clermont-elgin"
       ],
-      "bio": "Wife of Ethan Grant Guyer and mother of Aubrey Clifford Guyer and his siblings in Dover Township, Fayette County, Iowa.",
-      "matchNote": "Confirmed as Aubrey Clifford Guyer’s mother and Ethan Grant Guyer’s wife in FamilySearch and Fayette County IAGenWeb records.",
+      "bio": "Born in Hurdal, Akershus, Norway (baptized Emma Josephine Nilsen) and immigrated to Iowa as a young girl; married Ethan Grant Guyer in 1903.",
+      "matchNote": "FamilySearch L6RW-1BT (28 sources: 1876 Norway Baptisms, 1903 IA marriage, 1910–1950 censuses, 1959 death).",
       "sources": [
+        {
+          "label": "FamilySearch L6RW-1BT (28 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/L6RW-1BT"
+        },
         {
           "label": "FamilySearch: Emma Josephine Nelson Guyer",
           "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Emma+Josephine&q.surname=Nelson"
         }
-      ]
+      ],
+      "death": "9 Jan 1959, Clermont, Fayette County, IA (bur. Gods Acres Cem., Clermont)",
+      "parents": "Ole Christian Nilsen & Johanne Mathea 'Mattie' Andersdatter",
+      "fatherId": "ole-christian-nilsen",
+      "motherId": "johanne-andersdatter"
     },
     {
       "id": "ole-christianson",
@@ -2288,24 +2433,35 @@ window.FAMILY_DATA = {
       "subline": "Christianson (Norway → IA)",
       "relationship": "Stephanie’s Maternal Great-Grandfather",
       "confidence": "Confirmed",
-      "years": "fl. 1900s–1940s",
-      "birthYear": 1878,
-      "deathYear": null,
-      "birthApprox": true,
+      "years": "1874–1949",
+      "birthYear": 1874,
+      "deathYear": 1949,
+      "birthApprox": false,
       "places": "Clermont & Elgin, Fayette County, IA",
       "childId": "mabel-christianson",
-      "brickWall": "christianson",
       "placeIds": [
         "clermont-elgin"
       ],
       "bio": "Resident of the Clermont and Elgin, Iowa Lutheran community; father of Mabel Etta (Guyer), Frances (married Robert Sperry at Clermont Lutheran Church in Sep 1937), Thelma (Olivia’s middle namesake), and Ethan Christianson. (Distinct from the childless 1855-born Ole Christianson of Gunder, IA.)",
-      "matchNote": "Documented as father of Mabel Etta Christianson, Frances Sperry, Thelma, and Ethan in Fayette County IAGenWeb, Elgin Echo, and Fayette County Leader archives.",
+      "matchNote": "FamilySearch MCFP-16H (29 sources: WWI draft, 1920–1940 US & 1925 IA censuses, 1949 Elgin obituary).",
       "sources": [
+        {
+          "label": "FamilySearch MCFP-16H (29 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/MCFP-16H"
+        },
         {
           "label": "Fayette County IAGenWeb archives",
           "url": "https://iagenweb.org/fayette/"
         }
-      ]
+      ],
+      "birth": "2 Oct 1874, Clayton County, IA",
+      "marriage": "24 Jan 1906, Saint Olaf, Clayton County, IA to Clara Josephine Ruroden",
+      "marriageYear": 1906,
+      "death": "2 May 1949, Clermont, Fayette County, IA (bur. Gods Acres Cem., Clermont)",
+      "parents": "Ole Kristian Christianson & Gunhild O. Wold (Nes & Flå, Buskerud, Norway)",
+      "spouseId": "clara-ruroden",
+      "fatherId": "ole-kristian-christianson",
+      "motherId": "gunhild-wold"
     },
     {
       "id": "rodney-drewes",
@@ -2536,24 +2692,30 @@ window.FAMILY_DATA = {
       "years": "1877–1938",
       "birthYear": 1877,
       "deathYear": 1938,
-      "birth": "1877, Iowa",
-      "death": "1938 (age ~61)",
+      "birth": "27 Jul 1877, Cresco, Howard County, IA",
+      "death": "22 Nov 1938, Eldorado, Fayette County, IA (bur. St. Peter's Cem., Eldorado)",
       "marriage": "31 Dec 1903 to Philip Henry Koester, Howard County, IA",
       "places": "Howard County & Eldorado, Fayette County, IA",
       "spouseId": "philip-koester",
       "childId": "gertrude-koester",
-      "brickWall": "hanneman",
       "placeIds": [
         "eldorado"
       ],
       "bio": "Married Philip Henry Koester on New Year’s Eve 1903 in Howard County, Iowa; mother of seven children including Gertrude E. (Koester) Drewes.",
-      "matchNote": "Confirmed mother of Gertrude E. Koester and wife of Philip Henry Koester on FamilySearch and West Union Cemetery records.",
+      "matchNote": "FamilySearch 2HS8-LNK (27 sources: US/IA censuses, 1903 Howard Co. marriage, Eldorado burial).",
       "sources": [
+        {
+          "label": "FamilySearch 2HS8-LNK (27 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/2HS8-LNK"
+        },
         {
           "label": "FamilySearch: Clara Annetta Hanneman (1877–1938)",
           "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Clara+Annetta&q.surname=Hanneman"
         }
-      ]
+      ],
+      "parents": "Julius Frederick E. Hannemann & Fredericka Louisa Groth (Pomerania)",
+      "fatherId": "julius-hannemann",
+      "motherId": "fredericka-groth"
     },
     {
       "id": "henry-drewes",
@@ -2568,21 +2730,25 @@ window.FAMILY_DATA = {
       "subline": "Drewes (Germany → IA)",
       "relationship": "Stephanie’s Paternal 2nd Great-Grandfather",
       "confidence": "Confirmed",
-      "years": "b. ~1863",
+      "years": "1863–1943",
       "birthYear": 1863,
-      "deathYear": null,
-      "birthApprox": true,
-      "birth": "~1863 (Germany or Iowa)",
+      "deathYear": 1943,
+      "birthApprox": false,
+      "birth": "5 Jun 1863, Hanover, Lower Saxony, Germany (imm. ~1870–1877)",
       "places": "Dover Township & Eldorado, Fayette County, IA",
       "spouseId": "adelaide-ney",
       "childId": "john-drewes",
-      "brickWall": "drewes-eldorado",
       "placeIds": [
+        "westersode",
         "eldorado"
       ],
       "bio": "Pioneer Dover Township / Eldorado farmer; father of John Diedrich (1889–1966), William Henry, Hulda Katherine, Alta Anna Margaret, and Inez A. Drewes. Strongly linked to the Eldorado German-immigrant family of Dietrich Drews & Anna Winter (1825–1898, buried St. Peter’s, Eldorado) alongside brother/kinsman Claus Drewes (1857–1918).",
-      "matchNote": "Confirmed father of John Diedrich Drewes on FamilySearch and West Union Cemetery records.",
+      "matchNote": "FamilySearch LY67-LQ6 (23 sources) confirms Henry is the son of Dietrich Drews & Anna Winter, married in Cadenberge—just 4 miles from Westersode!",
       "sources": [
+        {
+          "label": "FamilySearch LY67-LQ6 (23 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LY67-LQ6"
+        },
         {
           "label": "FamilySearch: Henry Drews & Adelaide Ney",
           "url": "https://www.familysearch.org/en/search/all-results?q.givenName=Henry&q.surname=Drewes"
@@ -2591,7 +2757,13 @@ window.FAMILY_DATA = {
           "label": "Fayette County IAGenWeb — St. Peter’s Cemetery, Eldorado",
           "url": "https://iagenweb.org/fayette/"
         }
-      ]
+      ],
+      "marriage": "21 Feb 1889, Fayette County, IA to Adelaide Ney",
+      "marriageYear": 1889,
+      "death": "14 Mar 1943, Iowa (bur. St. Peter's Cemetery, Eldorado, IA)",
+      "parents": "Dietrich Drews & Anna Winter (Cadenberge, Hanover)",
+      "fatherId": "dietrich-drews",
+      "motherId": "anna-winter"
     },
     {
       "id": "adelaide-ney",
@@ -2609,8 +2781,8 @@ window.FAMILY_DATA = {
       "years": "1867–1911",
       "birthYear": 1867,
       "deathYear": 1911,
-      "birth": "~1867",
-      "death": "23 Jul 1911 (age ~44)",
+      "birth": "30 Sep 1867, Germany (imm. ~1869)",
+      "death": "28 Jul 1911, Eldorado, Fayette County, IA",
       "burial": "St. Peter’s Cemetery (St. Petr Kirchof), Eldorado, Fayette County, IA",
       "places": "Dover Township & Eldorado, Fayette County, IA",
       "spouseId": "henry-drewes",
@@ -2621,10 +2793,17 @@ window.FAMILY_DATA = {
       "matchNote": "Confirmed mother of John Diedrich Drewes on FamilySearch and West Union Cemetery records; burial at St. Peter’s Churchyard in Eldorado confirmed on Fayette County IAGenWeb.",
       "sources": [
         {
+          "label": "FamilySearch LY67-G8V (24 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LY67-G8V"
+        },
+        {
           "label": "Fayette County IAGenWeb — St. Peter’s Cemetery, Eldorado",
           "url": "https://iagenweb.org/fayette/"
         }
-      ]
+      ],
+      "parents": "Heinrich Ney & Rebecka Klindtward",
+      "fatherId": "heinrich-ney",
+      "motherId": "rebecka-klindtward"
     },
     {
       "id": "max-grafenberg",
@@ -3161,7 +3340,7 @@ window.FAMILY_DATA = {
     },
     {
       "id": "carl-pagel",
-      "name": "Carl Pagel",
+      "name": "Carl Louis Pagel",
       "shortName": "Carl Pagel",
       "monogram": "CP",
       "gen": 3,
@@ -3172,20 +3351,23 @@ window.FAMILY_DATA = {
       "subline": "Pagel (Bremer/Butler, IA)",
       "relationship": "Julie’s Paternal Grandfather",
       "confidence": "Confirmed",
-      "years": "fl. 1934–1939",
-      "birthYear": 1906,
-      "deathYear": null,
-      "birthApprox": true,
+      "years": "1905–1981",
+      "birthYear": 1905,
+      "deathYear": 1981,
+      "birthApprox": false,
       "places": "Shell Rock, Waverly, Plainfield & Clarksville, Bremer/Butler Counties, IA",
       "spouseId": "anna-jurgens",
       "childId": "duane-pagel",
-      "brickWall": "pagel",
       "placeIds": [
         "nashua-waverly-ia"
       ],
       "bio": "Father of Duane Lavern Pagel (1934–2017), Joseph Wayne Pagel (1939–2024), Richard Pagel, Myrna (Leonard) Klunder, and Judy (Orville) VanRaden with wife Anna Jurgens.",
-      "matchNote": "Confirmed father of Duane & Joseph Pagel across both 2017 Hugeback FH and 2024 Kaiser-Corson obituaries.",
+      "matchNote": "Confirmed via IA Births, 1934–1946 IA Old Age Tax Assistance, 1940 WWII Draft, 1940/1950 US Censuses, and SSDI linking directly to Louis Fred Pagel (LT2S-741) & Alice Harms Poppen (G971-JW8).",
       "sources": [
+        {
+          "label": "FamilySearch: Louis Fred Pagel (LT2S-741) & IA Records",
+          "url": "https://www.familysearch.org/tree/person/details/LT2S-741"
+        },
         {
           "label": "Duane L. Pagel obituary (2017)",
           "url": "https://www.hugebackfuneralhome.com/"
@@ -3194,11 +3376,18 @@ window.FAMILY_DATA = {
           "label": "Joseph W. Pagel obituary (2024)",
           "url": "https://www.kaisercorson.com/"
         }
-      ]
+      ],
+      "birth": "6 Jul 1905, Jefferson Twp, Butler County, IA",
+      "marriage": "7 Jan 1931, Greene, Butler County, IA to Anna Sylvia Jurgens",
+      "marriageYear": 1931,
+      "death": "16 Feb 1981 (bur. Plainfield, Bremer County, IA)",
+      "parents": "Louis Fred Pagel (Holton, KS) & Alice Harms Poppen (Oldeborg, East Frisia)",
+      "fatherId": "louis-fred-pagel",
+      "motherId": "alice-poppen"
     },
     {
       "id": "anna-jurgens",
-      "name": "Anna (Jurgens) Pagel",
+      "name": "Anna Sylvia (Jurgens) Pagel",
       "shortName": "Anna Jurgens",
       "monogram": "AJ",
       "gen": 3,
@@ -3209,19 +3398,22 @@ window.FAMILY_DATA = {
       "subline": "Jurgens (IA)",
       "relationship": "Julie’s Paternal Grandmother",
       "confidence": "Confirmed",
-      "years": "fl. 1934–1939",
-      "birthYear": 1909,
+      "years": "b. ~1911",
+      "birthYear": 1911,
       "deathYear": null,
       "birthApprox": true,
       "places": "Shell Rock & Waverly, Bremer/Butler Counties, IA",
       "spouseId": "carl-pagel",
       "childId": "duane-pagel",
-      "brickWall": "pagel",
       "placeIds": [
         "nashua-waverly-ia"
       ],
-      "matchNote": "Confirmed mother of Duane & Joseph Pagel (maiden name Jurgens) in 2017 and 2024 obituaries.",
+      "matchNote": "Confirmed via 1920 Ripley Twp, Butler Co., IA census (as Annie Jurgens, daughter of George Juergens LD6Q-YVM & Jennie Weichers LDXR-PZZ) and children's IA birth records.",
       "sources": [
+        {
+          "label": "FamilySearch: George Juergens (LD6Q-YVM) & 1920 Census",
+          "url": "https://www.familysearch.org/tree/person/details/LD6Q-YVM"
+        },
         {
           "label": "Duane L. Pagel obituary (2017)",
           "url": "https://www.hugebackfuneralhome.com/"
@@ -3230,7 +3422,11 @@ window.FAMILY_DATA = {
           "label": "Joseph W. Pagel obituary (2024)",
           "url": "https://www.kaisercorson.com/"
         }
-      ]
+      ],
+      "birth": "~1911, Allison / Butler County, IA",
+      "parents": "George Juergens (Viktorbur, East Frisia) & Jennie Weichers",
+      "fatherId": "george-juergens",
+      "motherId": "jennie-weichers"
     },
     {
       "id": "bethany-creed",
@@ -3581,7 +3777,7 @@ window.FAMILY_DATA = {
     },
     {
       "id": "laverne-miller",
-      "name": "LaVerne Miller",
+      "name": "LaVerne Albert Miller",
       "shortName": "LaVerne Miller",
       "monogram": "LM",
       "gen": 3,
@@ -3592,20 +3788,25 @@ window.FAMILY_DATA = {
       "subline": "Miller (IN → SD → IA)",
       "relationship": "Garry Jr.’s Maternal Grandfather",
       "confidence": "Confirmed",
-      "years": "fl. 1945–1962",
-      "birthYear": 1920,
-      "deathYear": null,
-      "birthApprox": true,
+      "years": "1919–1987",
+      "birthYear": 1919,
+      "deathYear": 1987,
+      "birthApprox": false,
       "places": "Poseyville, Posey Co., IN; Deadwood, SD (1962)",
       "spouseId": "violet-christmas",
       "childId": "linda-miller",
-      "brickWall": "miller-christmas",
       "placeIds": [
-        "poseyville-in"
+        "holton-ks",
+        "poseyville-in",
+        "grandview-ia"
       ],
       "bio": "Father of nine children with Violet Christmas: Linda Lou Creed (1945–2015), Leslie A. \"Kemo\" Miller (d. 2020), Debbie Naomi Behnke (1962–2018), Johnny Earl, Charlie LaVerne, Mary Conner, Jack, Dan, and Patty Kinney.",
       "matchNote": "Confirmed father of Linda Lou Creed, Debbie Behnke, and Leslie Miller across 2015, 2018, and 2020 obituaries.",
       "sources": [
+        {
+          "label": "FamilySearch GQ8D-VVJ (11 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/GQ8D-VVJ"
+        },
         {
           "label": "Linda L. Creed obituary (2015)",
           "url": "https://www.sandhfuneralservice.com/"
@@ -3614,11 +3815,18 @@ window.FAMILY_DATA = {
           "label": "Son Leslie A. Miller obituary (Koehler FH, 2020)",
           "url": "https://www.koehlerfuneralhome.com/"
         }
-      ]
+      ],
+      "birth": "25 Jun 1919, Chelsea, Rogers County, OK",
+      "marriage": "10 Dec 1940, Henderson, KY to Violet Louise Christmas",
+      "marriageYear": 1940,
+      "death": "15 Mar 1987, Fort Myers, FL (bur. Grandview Cemetery, Grandview, IA)",
+      "parents": "John Albert Miller & Cora Elizabeth Lydick",
+      "fatherId": "john-albert-miller",
+      "motherId": "cora-lydick"
     },
     {
       "id": "violet-christmas",
-      "name": "Violet (Christmas) Miller",
+      "name": "Violet Louise (Christmas) Miller",
       "shortName": "Violet Christmas",
       "monogram": "VC",
       "gen": 3,
@@ -3629,19 +3837,22 @@ window.FAMILY_DATA = {
       "subline": "Christmas (Posey Co., IN)",
       "relationship": "Garry Jr.’s Maternal Grandmother",
       "confidence": "Confirmed",
-      "years": "fl. 1945–1962",
+      "years": "1923–1971",
       "birthYear": 1923,
-      "deathYear": null,
-      "birthApprox": true,
+      "deathYear": 1971,
+      "birthApprox": false,
       "places": "Poseyville, Posey County, IN; Deadwood, SD",
       "spouseId": "laverne-miller",
       "childId": "linda-miller",
-      "brickWall": "miller-christmas",
       "placeIds": [
         "poseyville-in"
       ],
       "matchNote": "Confirmed mother of Linda Lou Creed (maiden name Christmas) across 2015, 2018, and 2020 family obituaries.",
       "sources": [
+        {
+          "label": "FamilySearch GMDQ-8Y4 (9 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/GMDQ-8Y4"
+        },
         {
           "label": "Linda L. Creed obituary (2015)",
           "url": "https://www.sandhfuneralservice.com/"
@@ -3650,7 +3861,12 @@ window.FAMILY_DATA = {
           "label": "Son Leslie A. Miller obituary (2020)",
           "url": "https://www.koehlerfuneralhome.com/"
         }
-      ]
+      ],
+      "birth": "14 Feb 1923, Robb Twp, Posey County, IN",
+      "death": "7 Nov 1971, Iowa (bur. Grandview Cemetery, Grandview, IA)",
+      "parents": "Alva Earl Christmas & Naomi Grigsby",
+      "fatherId": "alva-christmas",
+      "motherId": "naomi-grigsby"
     },
     {
       "id": "earl-creed",
@@ -3729,8 +3945,8 @@ window.FAMILY_DATA = {
     },
     {
       "id": "charlie-carter",
-      "name": "Charlie Carter",
-      "shortName": "Charlie Carter",
+      "name": "Charley Earl Carter",
+      "shortName": "Charley Carter",
       "monogram": "CC",
       "gen": 4,
       "ahn": 0,
@@ -3740,28 +3956,38 @@ window.FAMILY_DATA = {
       "subline": "Carter (Marion Co., IL)",
       "relationship": "Garry Jr.’s Paternal Great-Grandfather",
       "confidence": "Confirmed",
-      "years": "fl. 1925",
-      "birthYear": 1898,
-      "deathYear": null,
-      "birthApprox": true,
+      "years": "1900–1985",
+      "birthYear": 1900,
+      "deathYear": 1985,
+      "birthApprox": false,
       "places": "Salem & Centralia, Marion County, IL",
       "spouseId": "fannie-williams",
       "childId": "donna-carter",
-      "brickWall": "carter-williams",
       "placeIds": [
         "centralia-il"
       ],
       "matchNote": "Named as father of Donna Earline (Carter) Creed (b. 3 Nov 1925, Salem, IL) in her 2021 obituary.",
       "sources": [
         {
+          "label": "FamilySearch LJKH-JMC (15 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LJKH-JMC"
+        },
+        {
           "label": "Donna Earline Creed obituary (2021)",
           "url": "https://www.sandhfuneralservice.com/"
         }
-      ]
+      ],
+      "birth": "16 May 1900, Marion County, IL",
+      "marriage": "1 Nov 1922, Marion County, IL to Fanny May Williams",
+      "marriageYear": 1922,
+      "death": "5 Dec 1985, Salem, Marion County, IL (bur. Deadmond Cem., Sandoval Twp)",
+      "parents": "William Stenson Carter & Katie Belle Deadmond",
+      "fatherId": "william-stenson-carter",
+      "motherId": "katie-deadmond"
     },
     {
       "id": "fannie-williams",
-      "name": "Fannie (Williams) Carter",
+      "name": "Fanny May (Williams) Carter",
       "shortName": "Fannie Williams",
       "monogram": "FW",
       "gen": 4,
@@ -3772,24 +3998,32 @@ window.FAMILY_DATA = {
       "subline": "Williams (Marion Co., IL)",
       "relationship": "Garry Jr.’s Paternal Great-Grandmother",
       "confidence": "Confirmed",
-      "years": "fl. 1925",
-      "birthYear": 1900,
-      "deathYear": null,
-      "birthApprox": true,
+      "years": "1904–1980",
+      "birthYear": 1904,
+      "deathYear": 1980,
+      "birthApprox": false,
       "places": "Salem & Centralia, Marion County, IL",
       "spouseId": "charlie-carter",
       "childId": "donna-carter",
-      "brickWall": "carter-williams",
       "placeIds": [
         "centralia-il"
       ],
       "matchNote": "Named as mother of Donna Earline (Carter) Creed in her 2021 obituary.",
       "sources": [
         {
+          "label": "FamilySearch MQF7-F85 (9 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/MQF7-F85"
+        },
+        {
           "label": "Donna Earline Creed obituary (2021)",
           "url": "https://www.sandhfuneralservice.com/"
         }
-      ]
+      ],
+      "birth": "31 Aug 1904, Marion County, IL",
+      "death": "29 Apr 1980, Marion County, IL (bur. Deadmond Cem., Sandoval Twp)",
+      "parents": "Robert Douglas Williams & Myrtle Florence Deadmond",
+      "fatherId": "robert-douglas-williams",
+      "motherId": "myrtle-deadmond"
     },
     {
       "id": "james-creed-jr",
@@ -4071,11 +4305,11 @@ window.FAMILY_DATA = {
       "branch": "creed-miller",
       "subline": "Creed (Tennessee)",
       "relationship": "Garry Jr.’s Paternal 4th Great-Grandfather",
-      "confidence": "Confirmed",
-      "years": "fl. 1827",
-      "birthYear": 1800,
-      "deathYear": null,
-      "birthApprox": true,
+      "confidence": "Probable",
+      "years": "1781–1833",
+      "birthYear": 1781,
+      "deathYear": 1833,
+      "birthApprox": false,
       "places": "Tennessee",
       "spouseId": "elizabeth-reed",
       "childId": "james-creed-sr",
@@ -4085,10 +4319,20 @@ window.FAMILY_DATA = {
       "matchNote": "Named as father of James Henderson Creed Sr. (b. 27 Sep 1827, Tennessee) on WikiTree.",
       "sources": [
         {
+          "label": "FamilySearch LY39-GCZ (Probable — 0 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LY39-GCZ"
+        },
+        {
           "label": "WikiTree: Robert Creed & Elizabeth Reed",
           "url": "https://www.wikitree.com/search/Robert+Creed"
         }
-      ]
+      ],
+      "birth": "1781, South Carolina (per FamilySearch LY39-GCZ; 0 attached sources)",
+      "death": "1833, Brazoria, TX",
+      "parents": "John Creed & Rebecca Smith (Probable — LY39-GCZ lacks primary sources)",
+      "fatherId": "john-creed-1752",
+      "motherId": "rebecca-smith-creed",
+      "brickWall": "creed-bridge"
     },
     {
       "id": "elizabeth-reed",
@@ -4103,10 +4347,10 @@ window.FAMILY_DATA = {
       "subline": "Reed (Tennessee)",
       "relationship": "Garry Jr.’s Paternal 4th Great-Grandmother",
       "confidence": "Confirmed",
-      "years": "fl. 1827",
-      "birthYear": 1803,
-      "deathYear": null,
-      "birthApprox": true,
+      "years": "1801–1873",
+      "birthYear": 1801,
+      "deathYear": 1873,
+      "birthApprox": false,
       "places": "Tennessee",
       "spouseId": "robert-creed",
       "childId": "james-creed-sr",
@@ -4116,10 +4360,15 @@ window.FAMILY_DATA = {
       "matchNote": "Named as mother of James Henderson Creed Sr. (Elizabeth Reed Mann/Creed) on WikiTree.",
       "sources": [
         {
+          "label": "FamilySearch LY39-G1L",
+          "url": "https://www.familysearch.org/tree/person/details/LY39-G1L"
+        },
+        {
           "label": "WikiTree: Elizabeth Reed Creed",
           "url": "https://www.wikitree.com/search/Elizabeth+Reed+Creed"
         }
-      ]
+      ],
+      "parents": "David Reed (1774–1815, SC) & Elizabeth McGowan (1776–1869)"
     },
     {
       "id": "william-randolph",
@@ -4134,10 +4383,10 @@ window.FAMILY_DATA = {
       "subline": "Randolph (Bledsoe Co., TN)",
       "relationship": "Garry Jr.’s Paternal 4th Great-Grandfather",
       "confidence": "Confirmed",
-      "years": "fl. 1827",
-      "birthYear": 1800,
-      "deathYear": null,
-      "birthApprox": true,
+      "years": "1796–1848",
+      "birthYear": 1796,
+      "deathYear": 1848,
+      "birthApprox": false,
       "places": "Bledsoe County, TN",
       "spouseId": "nancy-reed",
       "childId": "stacey-randolph",
@@ -4147,14 +4396,21 @@ window.FAMILY_DATA = {
       "matchNote": "Named as father of Stacey Jane Randolph (b. 11 Apr 1827, Bledsoe County, TN) on WikiTree.",
       "sources": [
         {
+          "label": "FamilySearch MBJJ-SJY",
+          "url": "https://www.familysearch.org/tree/person/details/MBJJ-SJY"
+        },
+        {
           "label": "WikiTree: William Thomas Randolph & Nancy Reed",
           "url": "https://www.wikitree.com/search/William+Thomas+Randolph"
         }
-      ]
+      ],
+      "parents": "Peyton Randolph (Albemarle Co., VA) & Elizabeth Lawson",
+      "fatherId": "peyton-randolph",
+      "motherId": "elizabeth-lawson"
     },
     {
       "id": "nancy-reed",
-      "name": "Nancy (Reed) Randolph",
+      "name": "Nancy Pearl (Reed) Randolph",
       "shortName": "Nancy Reed",
       "monogram": "NR",
       "gen": 7,
@@ -4165,10 +4421,10 @@ window.FAMILY_DATA = {
       "subline": "Reed (Bledsoe Co., TN)",
       "relationship": "Garry Jr.’s Paternal 4th Great-Grandmother",
       "confidence": "Confirmed",
-      "years": "fl. 1827",
-      "birthYear": 1804,
-      "deathYear": null,
-      "birthApprox": true,
+      "years": "1801–1896",
+      "birthYear": 1801,
+      "deathYear": 1896,
+      "birthApprox": false,
       "places": "Bledsoe County, TN",
       "spouseId": "william-randolph",
       "childId": "stacey-randolph",
@@ -4178,8 +4434,3761 @@ window.FAMILY_DATA = {
       "matchNote": "Named as mother of Stacey Jane Randolph (b. 11 Apr 1827, Bledsoe County, TN) on WikiTree.",
       "sources": [
         {
+          "label": "FamilySearch 2XLM-8N5",
+          "url": "https://www.familysearch.org/tree/person/details/2XLM-8N5"
+        },
+        {
           "label": "WikiTree: Nancy Reed Randolph",
           "url": "https://www.wikitree.com/search/Nancy+Reed+Randolph"
+        }
+      ],
+      "parents": "David Reed (1768–1863) & Patience Shrum (1774–1868)"
+    },
+    {
+      "id": "john-penning",
+      "name": "John Penning",
+      "shortName": "John Penning",
+      "monogram": "JP",
+      "gen": 6,
+      "ahn": 32,
+      "line": "paternal",
+      "branch": "penning-weber",
+      "subline": "Penning (Germany)",
+      "relationship": "Paternal 3rd Great-Grandfather",
+      "confidence": "Probable",
+      "years": "fl. 1868",
+      "birthYear": 1840,
+      "birthApprox": true,
+      "birth": "Germany (named on son Peter Stanley Penning's 1924 MN death certificate)",
+      "spouseId": "sophia-penning",
+      "childId": "peter-penning",
+      "brickWall": "penning",
+      "matchNote": "FamilySearch L1FJ-2GB (2 sources: both Peter's 1924 MN death records); exact German town remains a key frontier lead.",
+      "sources": [
+        {
+          "label": "FamilySearch L1FJ-2GB",
+          "url": "https://www.familysearch.org/tree/person/details/L1FJ-2GB"
+        }
+      ]
+    },
+    {
+      "id": "sophia-penning",
+      "name": "Sophia (—) Penning",
+      "shortName": "Sophia Penning",
+      "monogram": "SP",
+      "gen": 6,
+      "ahn": 33,
+      "line": "paternal",
+      "branch": "penning-weber",
+      "subline": "Penning (Germany)",
+      "relationship": "Paternal 3rd Great-Grandmother",
+      "confidence": "Probable",
+      "years": "fl. 1868",
+      "birthYear": 1842,
+      "birthApprox": true,
+      "birth": "Germany (named on son Peter Stanley Penning's 1924 MN death certificate)",
+      "spouseId": "john-penning",
+      "childId": "peter-penning",
+      "matchNote": "FamilySearch L1FJ-J96 (2 sources: Peter's 1924 MN death records); maiden name not recorded.",
+      "sources": [
+        {
+          "label": "FamilySearch L1FJ-J96",
+          "url": "https://www.familysearch.org/tree/person/details/L1FJ-J96"
+        }
+      ]
+    },
+    {
+      "id": "johann-jakob-gieser-1846",
+      "name": "Johann Jakob Gieser",
+      "shortName": "Johann Gieser (1846)",
+      "monogram": "JG",
+      "gen": 5,
+      "ahn": 20,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Gieser (Baden → MN)",
+      "relationship": "Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1846–1926",
+      "birthYear": 1846,
+      "deathYear": 1926,
+      "marriageYear": 1892,
+      "birth": "5 Dec 1846, Kirchheim, Heidelberg, Baden, Germany (chr. 9 Dec 1846)",
+      "marriage": "24 Feb 1892, Marshall, Lyon County, MN to Mary Olson",
+      "death": "2 Mar 1926, Nevis Twp, Hubbard County, MN (age 79)",
+      "parents": "Johann Jakob Gieser & Anna Katharina Pfisterer",
+      "spouseId": "mary-olson-1864",
+      "childId": "arthur-gieser",
+      "fatherId": "johann-jakob-gieser-1799",
+      "motherId": "anna-pfisterer",
+      "placeIds": [
+        "kirchheim-baden",
+        "austin"
+      ],
+      "bio": "Immigrated from Kirchheim (a historic district of Heidelberg, Baden, southwest Germany) to Minnesota in the 1860s; married Danish-born Mary Olson in Marshall, MN in 1892.",
+      "matchNote": "FamilySearch LC5L-1TZ (19 sources: 1846 Baden Protestant church books, 1875–1920 censuses, 1892 MN marriage, 1926 MN death).",
+      "sources": [
+        {
+          "label": "FamilySearch LC5L-1TZ (19 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LC5L-1TZ"
+        }
+      ]
+    },
+    {
+      "id": "mary-olson-1864",
+      "name": "Mary (Olson) Gieser",
+      "shortName": "Mary Olson",
+      "monogram": "MO",
+      "gen": 5,
+      "ahn": 21,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Olson (Lolland, DK)",
+      "relationship": "Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1864–1960",
+      "birthYear": 1864,
+      "deathYear": 1960,
+      "birth": "15 Sep 1864, Kappel, Lollands Sønder, Maribo, Denmark",
+      "death": "6 Sep 1960, Brown County, MN (age 95)",
+      "parents": "Hendrik Olsen & Bodil Christine Madsdatter",
+      "spouseId": "johann-jakob-gieser-1846",
+      "childId": "arthur-gieser",
+      "fatherId": "hendrik-olsen",
+      "motherId": "bodil-madsdatter",
+      "placeIds": [
+        "kappel-lolland",
+        "austin"
+      ],
+      "bio": "Born in Kappel on Denmark's island of Lolland; emigrated with her parents in 1881 and lived to age 95 in Minnesota.",
+      "matchNote": "FamilySearch LBBT-4CJ (17 sources: 1864 Danish church books, 1870 Denmark census, 1892 MN marriage, Find a Grave).",
+      "sources": [
+        {
+          "label": "FamilySearch LBBT-4CJ (17 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LBBT-4CJ"
+        }
+      ]
+    },
+    {
+      "id": "johann-jakob-gieser-1799",
+      "name": "Johann Jakob Gieser",
+      "shortName": "Johann Gieser (1799)",
+      "monogram": "JG",
+      "gen": 6,
+      "ahn": 40,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Gieser (Kirchheim)",
+      "relationship": "Paternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1799–1852",
+      "birthYear": 1799,
+      "deathYear": 1852,
+      "marriageYear": 1831,
+      "birth": "27 Dec 1799, Kirchheim, Heidelberg, Baden, Germany",
+      "marriage": "12 Jun 1831, Kirchheim, Heidelberg, Baden to Anna Katharina Pfisterer",
+      "death": "23 Dec 1852, Kirchheim, Heidelberg, Baden (age 52)",
+      "parents": "Johann Melchior Gieser & Maria Elisabetha Ulrich",
+      "spouseId": "anna-pfisterer",
+      "childId": "johann-jakob-gieser-1846",
+      "fatherId": "johann-melchior-gieser",
+      "motherId": "maria-ulrich",
+      "placeIds": [
+        "kirchheim-baden"
+      ],
+      "matchNote": "FamilySearch L85K-86X (50 sources including Kirchheim evangelical church books 1799–1852).",
+      "sources": [
+        {
+          "label": "FamilySearch L85K-86X (50 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/L85K-86X"
+        }
+      ]
+    },
+    {
+      "id": "anna-pfisterer",
+      "name": "Anna Katharina (Pfisterer) Gieser",
+      "shortName": "Anna Pfisterer",
+      "monogram": "AP",
+      "gen": 6,
+      "ahn": 41,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Pfisterer (Baden)",
+      "relationship": "Paternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1810–1851",
+      "birthYear": 1810,
+      "deathYear": 1851,
+      "birth": "1810, Kirchheim, Heidelberg, Baden, Germany",
+      "death": "1851, Kirchheim, Heidelberg, Baden",
+      "parents": "Johann Philipp Pfisterer (1780) & Amalia Katharina Weissmehl (1782)",
+      "spouseId": "johann-jakob-gieser-1799",
+      "childId": "johann-jakob-gieser-1846",
+      "placeIds": [
+        "kirchheim-baden"
+      ],
+      "bio": "Daughter of Johann Philipp Pfisterer & Amalia Katharina Weissmehl; her Pfisterer, Volkert, Knauber & Weissmehl ancestors are documented in Kirchheim, Leimen, Rohrbach, Sandhausen, and Dossenheim back to Rudolf Volckert (1640–1706).",
+      "sources": [
+        {
+          "label": "FamilySearch 9DZK-1V3 (Baden church books)",
+          "url": "https://www.familysearch.org/tree/person/details/9DZK-1V3"
+        }
+      ]
+    },
+    {
+      "id": "johann-melchior-gieser",
+      "name": "Johann Melchior Gieser",
+      "shortName": "Melchior Gieser",
+      "monogram": "MG",
+      "gen": 7,
+      "ahn": 80,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Gieser (Kirchheim)",
+      "relationship": "Paternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1763–1824",
+      "birthYear": 1763,
+      "deathYear": 1824,
+      "marriageYear": 1797,
+      "birth": "1763, Kirchheim, Heidelberg, Baden, Germany",
+      "marriage": "26 Feb 1797, Kirchheim, Baden to Maria Elisabetha Ulrich",
+      "death": "1824, Kirchheim, Heidelberg, Baden",
+      "parents": "Johann Christoph Gieser & Anna Maria Ganzhorn",
+      "spouseId": "maria-ulrich",
+      "childId": "johann-jakob-gieser-1799",
+      "fatherId": "johann-christoph-gieser",
+      "motherId": "anna-ganzhorn",
+      "placeIds": [
+        "kirchheim-baden"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LKRC-YQN",
+          "url": "https://www.familysearch.org/tree/person/details/LKRC-YQN"
+        }
+      ]
+    },
+    {
+      "id": "maria-ulrich",
+      "name": "Maria Elisabetha (Ulrich) Gieser",
+      "shortName": "Maria Ulrich",
+      "monogram": "MU",
+      "gen": 7,
+      "ahn": 81,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Ulrich (Leimen, Baden)",
+      "relationship": "Paternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1767–1848",
+      "birthYear": 1767,
+      "deathYear": 1848,
+      "birth": "1767, Leimen, Heidelberg, Baden, Germany",
+      "death": "1848, Kirchheim, Heidelberg, Baden",
+      "parents": "Johann Jacob Ulrich (1739–1819) & Anna Catharina Braun (1746–1807)",
+      "spouseId": "johann-melchior-gieser",
+      "childId": "johann-jakob-gieser-1799",
+      "placeIds": [
+        "kirchheim-baden"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L5JP-FK6",
+          "url": "https://www.familysearch.org/tree/person/details/L5JP-FK6"
+        }
+      ]
+    },
+    {
+      "id": "johann-christoph-gieser",
+      "name": "Johann Christoph Gieser",
+      "shortName": "Christoph Gieser",
+      "monogram": "CG",
+      "gen": 8,
+      "ahn": 160,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Gieser (Kirchheim)",
+      "relationship": "Paternal 5th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1724–1797",
+      "birthYear": 1724,
+      "deathYear": 1797,
+      "marriageYear": 1751,
+      "birth": "1724, Kirchheim, Heidelberg, Baden",
+      "marriage": "9 Feb 1751, Kirchheim to Anna Maria Ganzhorn",
+      "death": "1797, Kirchheim, Heidelberg, Baden",
+      "parents": "Leonhard Gieser & Eva Maria Teutsch",
+      "spouseId": "anna-ganzhorn",
+      "childId": "johann-melchior-gieser",
+      "fatherId": "leonhard-gieser",
+      "motherId": "eva-teutsch",
+      "placeIds": [
+        "kirchheim-baden"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LKRZ-6PR",
+          "url": "https://www.familysearch.org/tree/person/details/LKRZ-6PR"
+        }
+      ]
+    },
+    {
+      "id": "anna-ganzhorn",
+      "name": "Anna Maria (Ganzhorn) Gieser",
+      "shortName": "Anna Ganzhorn",
+      "monogram": "AG",
+      "gen": 8,
+      "ahn": 161,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Ganzhorn (Bammental)",
+      "relationship": "Paternal 5th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1729–1786",
+      "birthYear": 1729,
+      "deathYear": 1786,
+      "birth": "1729, Bammental / Heidelberg, Baden",
+      "death": "1786, Kirchheim, Heidelberg, Baden",
+      "parents": "Hans Sebastian Gansshorn (1696–1736) & Anna Barbara Müller (grandparents Georg Gantzhorn 1657–1729 & Anna Maria Haugk 1662, Heidelberg)",
+      "spouseId": "johann-christoph-gieser",
+      "childId": "johann-melchior-gieser",
+      "placeIds": [
+        "kirchheim-baden"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LKRZ-XXW",
+          "url": "https://www.familysearch.org/tree/person/details/LKRZ-XXW"
+        }
+      ]
+    },
+    {
+      "id": "leonhard-gieser",
+      "name": "Leonhard Gieser",
+      "shortName": "Leonhard Gieser",
+      "monogram": "LG",
+      "gen": 9,
+      "ahn": 320,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Gieser (Oftersheim)",
+      "relationship": "Paternal 6th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "b. 1688",
+      "birthYear": 1688,
+      "marriageYear": 1720,
+      "birth": "1688, Oftersheim / Kirchheim, Baden",
+      "marriage": "6 Feb 1720, Kirchheim, Baden to Eva Maria Teutsch",
+      "parents": "Philipp Gieser & Anna Barbara Gieser",
+      "spouseId": "eva-teutsch",
+      "childId": "johann-christoph-gieser",
+      "fatherId": "philipp-gieser",
+      "placeIds": [
+        "kirchheim-baden"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L5JP-Z3R",
+          "url": "https://www.familysearch.org/tree/person/details/L5JP-Z3R"
+        }
+      ]
+    },
+    {
+      "id": "eva-teutsch",
+      "name": "Eva Maria (Teutsch) Gieser",
+      "shortName": "Eva Teutsch",
+      "monogram": "ET",
+      "gen": 9,
+      "ahn": 321,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Teutsch / Deutsch (Baden)",
+      "relationship": "Paternal 6th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1701–1734",
+      "birthYear": 1701,
+      "deathYear": 1734,
+      "birth": "1701, Kirchheim, Heidelberg, Baden",
+      "death": "1734, Kirchheim, Heidelberg, Baden",
+      "parents": "Peter Deutsch (1635–1724) & Anna Katharina Knauber (1664–1734)",
+      "spouseId": "leonhard-gieser",
+      "childId": "johann-christoph-gieser",
+      "fatherId": "peter-deutsch",
+      "placeIds": [
+        "kirchheim-baden"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KGY5-Q55",
+          "url": "https://www.familysearch.org/tree/person/details/KGY5-Q55"
+        }
+      ]
+    },
+    {
+      "id": "philipp-gieser",
+      "name": "Philipp Gieser",
+      "shortName": "Philipp Gieser",
+      "monogram": "PG",
+      "gen": 10,
+      "ahn": 640,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Gieser (Oftersheim)",
+      "relationship": "Paternal 7th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1655–1697",
+      "birthYear": 1655,
+      "deathYear": 1697,
+      "birth": "1655, Oftersheim, Schwetzingen, Baden, Germany",
+      "death": "1697, Baden, Germany",
+      "marriage": "Married Anna Barbara Gieser (b. 1655) bef. 1680, Oftersheim",
+      "childId": "leonhard-gieser",
+      "placeIds": [
+        "kirchheim-baden"
+      ],
+      "bio": "Earliest known Gieser patriarch in the Heidelberg/Schwetzingen parishes of Baden during the aftermath of the Thirty Years' War.",
+      "sources": [
+        {
+          "label": "FamilySearch 9JQZ-1V2",
+          "url": "https://www.familysearch.org/tree/person/details/9JQZ-1V2"
+        }
+      ]
+    },
+    {
+      "id": "peter-deutsch",
+      "name": "Peter Deutsch",
+      "shortName": "Peter Deutsch",
+      "monogram": "PD",
+      "gen": 10,
+      "ahn": 642,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Deutsch (Baden, 1635)",
+      "relationship": "Paternal 7th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1635–1724",
+      "birthYear": 1635,
+      "deathYear": 1724,
+      "marriageYear": 1691,
+      "birth": "1635, Heidelberg / Kirchheim, Baden, Germany",
+      "death": "1724, Baden, Germany (age ~89)",
+      "marriage": "1691 to Anna Katharina Knauber (1664–1734)",
+      "childId": "eva-teutsch",
+      "placeIds": [
+        "kirchheim-baden"
+      ],
+      "bio": "Born during the Thirty Years' War in 1635; earliest confirmed German ancestor in the entire archive!",
+      "sources": [
+        {
+          "label": "FamilySearch KGYL-BJQ",
+          "url": "https://www.familysearch.org/tree/person/details/KGYL-BJQ"
+        }
+      ]
+    },
+    {
+      "id": "hendrik-olsen",
+      "name": "Hendrik Olsen",
+      "shortName": "Hendrik Olsen",
+      "monogram": "HO",
+      "gen": 6,
+      "ahn": 42,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Olsen (Lolland → MN)",
+      "relationship": "Paternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1834–1908",
+      "birthYear": 1834,
+      "deathYear": 1908,
+      "marriageYear": 1862,
+      "birth": "23 Dec 1834, Kappel, Lollands Sønder, Maribo, Denmark (imm. 1881)",
+      "marriage": "19 Nov 1862, Kappel, Denmark to Bodil Christine Madsdatter",
+      "death": "18 Jun 1908, Underwood Twp, Redwood County, MN (bur. Dannebod Cem., Morgan, MN)",
+      "parents": "Ole Rasmussen Hvid & Birthe Marie Nielsdatter",
+      "spouseId": "bodil-madsdatter",
+      "childId": "mary-olson-1864",
+      "fatherId": "ole-rasmussen-hvid",
+      "motherId": "birthe-nielsdatter",
+      "placeIds": [
+        "kappel-lolland"
+      ],
+      "matchNote": "FamilySearch LBBR-ZZF (29 sources: 1834–1878 Danish parish books, 1840–1880 Denmark censuses, 1895/1900 MN censuses, 1908 MN death).",
+      "sources": [
+        {
+          "label": "FamilySearch LBBR-ZZF (29 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LBBR-ZZF"
+        }
+      ]
+    },
+    {
+      "id": "bodil-madsdatter",
+      "name": "Bodil Christine (Madsdatter) Olsen",
+      "shortName": "Bodil Madsdatter",
+      "monogram": "BM",
+      "gen": 6,
+      "ahn": 43,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Drage (Lolland, DK)",
+      "relationship": "Paternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1834–1922",
+      "birthYear": 1834,
+      "deathYear": 1922,
+      "birth": "1834, Kappel, Lolland, Denmark",
+      "death": "1922, Minnesota (bur. Dannebod Cem., Morgan, MN)",
+      "parents": "Mads Christensen Drage (1792) & Karen Marie Jørgensdatter (1804)",
+      "spouseId": "hendrik-olsen",
+      "childId": "mary-olson-1864",
+      "placeIds": [
+        "kappel-lolland"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LBBR-XWP",
+          "url": "https://www.familysearch.org/tree/person/details/LBBR-XWP"
+        }
+      ]
+    },
+    {
+      "id": "ole-rasmussen-hvid",
+      "name": "Ole Rasmussen Hvid",
+      "shortName": "Ole Hvid",
+      "monogram": "OH",
+      "gen": 7,
+      "ahn": 84,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Hvid (Kappel, DK)",
+      "relationship": "Paternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1770–1838",
+      "birthYear": 1770,
+      "deathYear": 1838,
+      "marriageYear": 1820,
+      "birth": "1770, Kappel, Lolland, Denmark",
+      "marriage": "29 Jul 1820, Kappel to Birthe Marie Nielsdatter",
+      "death": "1838, Kappel, Lolland, Denmark",
+      "parents": "Rasmus Jensen (1733–1803)",
+      "spouseId": "birthe-nielsdatter",
+      "childId": "hendrik-olsen",
+      "fatherId": "rasmus-jensen-1733",
+      "placeIds": [
+        "kappel-lolland"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LZ42-9YX",
+          "url": "https://www.familysearch.org/tree/person/details/LZ42-9YX"
+        }
+      ]
+    },
+    {
+      "id": "birthe-nielsdatter",
+      "name": "Birthe Marie (Nielsdatter) Hvid",
+      "shortName": "Birthe Nielsdatter",
+      "monogram": "BN",
+      "gen": 7,
+      "ahn": 85,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Kappel, Denmark",
+      "relationship": "Paternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "b. 1797",
+      "birthYear": 1797,
+      "birth": "1797, Kappel, Lolland, Denmark",
+      "spouseId": "ole-rasmussen-hvid",
+      "childId": "hendrik-olsen",
+      "placeIds": [
+        "kappel-lolland"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LZ42-9WC",
+          "url": "https://www.familysearch.org/tree/person/details/LZ42-9WC"
+        }
+      ]
+    },
+    {
+      "id": "rasmus-jensen-1733",
+      "name": "Rasmus Jensen",
+      "shortName": "Rasmus Jensen",
+      "monogram": "RJ",
+      "gen": 8,
+      "ahn": 168,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Lolland, Denmark",
+      "relationship": "Paternal 5th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1733–1803",
+      "birthYear": 1733,
+      "deathYear": 1803,
+      "birth": "1733, Kappel / Vestenskov, Lolland, Denmark",
+      "death": "1803, Lolland, Denmark",
+      "parents": "Jens Pedersen (1700–1759)",
+      "childId": "ole-rasmussen-hvid",
+      "fatherId": "jens-pedersen-1700",
+      "placeIds": [
+        "kappel-lolland"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LX9Y-YNG",
+          "url": "https://www.familysearch.org/tree/person/details/LX9Y-YNG"
+        }
+      ]
+    },
+    {
+      "id": "jens-pedersen-1700",
+      "name": "Jens Pedersen",
+      "shortName": "Jens Pedersen",
+      "monogram": "JP",
+      "gen": 9,
+      "ahn": 336,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Lolland, Denmark",
+      "relationship": "Paternal 6th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1700–1759",
+      "birthYear": 1700,
+      "deathYear": 1759,
+      "birth": "1700, Kappel / Vestenskov, Lolland, Denmark",
+      "death": "1759, Lolland, Denmark",
+      "parents": "Peder Hansen (1665–1735)",
+      "childId": "rasmus-jensen-1733",
+      "fatherId": "peder-hansen-1665",
+      "placeIds": [
+        "kappel-lolland"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L7FW-85B",
+          "url": "https://www.familysearch.org/tree/person/details/L7FW-85B"
+        }
+      ]
+    },
+    {
+      "id": "peder-hansen-1665",
+      "name": "Peder Hansen",
+      "shortName": "Peder Hansen",
+      "monogram": "PH",
+      "gen": 10,
+      "ahn": 672,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Lolland, DK (1665)",
+      "relationship": "Paternal 7th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1665–1735",
+      "birthYear": 1665,
+      "deathYear": 1735,
+      "birth": "1665, Kappel / Vestenskov, Lolland, Denmark",
+      "death": "1735, Lolland, Denmark",
+      "childId": "jens-pedersen-1700",
+      "fatherId": "niels-rod-1625",
+      "placeIds": [
+        "kappel-lolland"
+      ],
+      "bio": "Part of the deep 17th-century Lolland Island Danish parish cluster alongside Mads Rasmussen (1665–1755), Rasmus Clausen Klyer (1665–1729), and Niels Rød (b. 1625).",
+      "sources": [
+        {
+          "label": "FamilySearch KLQ3-5GJ",
+          "url": "https://www.familysearch.org/tree/person/details/KLQ3-5GJ"
+        }
+      ]
+    },
+    {
+      "id": "niels-rod-1625",
+      "name": "Niels Rød",
+      "shortName": "Niels Rød",
+      "monogram": "NR",
+      "gen": 11,
+      "ahn": 1344,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Kappel, DK (1625)",
+      "relationship": "Paternal 8th Great-Grandfather",
+      "confidence": "Probable",
+      "years": "b. 1625",
+      "birthYear": 1625,
+      "birth": "1625, Kappel, Halsted Klosters, Lolland, Denmark (m. ~1656)",
+      "childId": "peder-hansen-1665",
+      "placeIds": [
+        "kappel-lolland"
+      ],
+      "bio": "Earliest documented ancestor in the entire 401-year archive — born in 1625 in Kappel Parish on Denmark's island of Lolland!",
+      "sources": [
+        {
+          "label": "FamilySearch 94C2-GSL",
+          "url": "https://www.familysearch.org/tree/person/details/94C2-GSL"
+        }
+      ]
+    },
+    {
+      "id": "ole-o-flatten",
+      "name": "Ole O. Flatten",
+      "shortName": "Ole Flatten",
+      "monogram": "OF",
+      "gen": 5,
+      "ahn": 22,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Flatten (Telemark, NO)",
+      "relationship": "Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1858–1949",
+      "birthYear": 1858,
+      "deathYear": 1949,
+      "marriageYear": 1884,
+      "birth": "22 Sep 1858, Fyresdal, Telemark, Norway (imm. 1871 on bark Rjukan)",
+      "marriage": "13 Nov 1884, Houston County, MN to Ingebor Moen",
+      "death": "15 Nov 1949, Houston, Houston County, MN (age 91)",
+      "parents": "Ole Tarjesen Flaten & Ingebor Knudsdatter",
+      "spouseId": "ingebor-moen",
+      "childId": "emma-flatten",
+      "fatherId": "ole-tarjesen-flaten",
+      "motherId": "ingebor-knudsdatter",
+      "placeIds": [
+        "fyresdal-telemark",
+        "houston-mn"
+      ],
+      "matchNote": "FamilySearch L8Q9-HYM (40 sources: 1858 Norway church books, 1875–1940 MN/US censuses, 1884 marriage, 1949 MN death).",
+      "sources": [
+        {
+          "label": "FamilySearch L8Q9-HYM (40 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/L8Q9-HYM"
+        }
+      ]
+    },
+    {
+      "id": "ingebor-moen",
+      "name": "Ingebor (Moen) Flatten",
+      "shortName": "Ingebor Moen",
+      "monogram": "IM",
+      "gen": 5,
+      "ahn": 23,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Moen (Telemark → MN)",
+      "relationship": "Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1867–1947",
+      "birthYear": 1867,
+      "deathYear": 1947,
+      "birth": "8 Jun 1867, Houston County, MN",
+      "death": "4 Feb 1947, Houston, Houston County, MN (age 79)",
+      "parents": "Ole Olsen Moen & Aase Nielsdatter (Fyresdal, Telemark)",
+      "spouseId": "ole-o-flatten",
+      "childId": "emma-flatten",
+      "fatherId": "ole-olsen-moen",
+      "motherId": "aase-nielsdatter",
+      "placeIds": [
+        "houston-mn"
+      ],
+      "matchNote": "FamilySearch L8Q9-HY6 (40 sources: 1884 marriage, MN/US censuses, 1947 MN death).",
+      "sources": [
+        {
+          "label": "FamilySearch L8Q9-HY6 (40 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/L8Q9-HY6"
+        }
+      ]
+    },
+    {
+      "id": "ole-tarjesen-flaten",
+      "name": "Ole Tarjesen Flaten",
+      "shortName": "Ole T. Flaten",
+      "monogram": "OF",
+      "gen": 6,
+      "ahn": 44,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Flaten (Mo, Telemark)",
+      "relationship": "Paternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1810–1889",
+      "birthYear": 1810,
+      "deathYear": 1889,
+      "marriageYear": 1839,
+      "birth": "3 Oct 1810, Åse, Skafså, Mo, Telemark, Norway",
+      "marriage": "19 Dec 1839, Moland, Telemark, Norway to Ingebor Knudsdatter",
+      "death": "16 Apr 1889, Sheldon, Houston County, MN (arrived 1871 on bark Rjukan)",
+      "parents": "Tarje Anundson Rønningen & Ingebjorg Olsdatter Haugen",
+      "spouseId": "ingebor-knudsdatter",
+      "childId": "ole-o-flatten",
+      "fatherId": "tarje-ronningen",
+      "motherId": "ingebjorg-haugen",
+      "placeIds": [
+        "fyresdal-telemark",
+        "houston-mn"
+      ],
+      "bio": "Farmed Flaten under Bondal nordre in Moland, Telemark before sailing to America in 1871 aboard the Norwegian bark Rjukan and settling in Sheldon, Houston County, Minnesota.",
+      "matchNote": "FamilySearch L8Q9-ZRR (47 sources: 1810–1861 Norway church books, 1865 Norway census, 1875–1885 MN censuses).",
+      "sources": [
+        {
+          "label": "FamilySearch L8Q9-ZRR (47 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/L8Q9-ZRR"
+        }
+      ]
+    },
+    {
+      "id": "ingebor-knudsdatter",
+      "name": "Ingebor (Knudsdatter) Flaten",
+      "shortName": "Ingebor Knudsdatter",
+      "monogram": "IK",
+      "gen": 6,
+      "ahn": 45,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Fossås (Fyresdal, NO)",
+      "relationship": "Paternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1818–1908",
+      "birthYear": 1818,
+      "deathYear": 1908,
+      "birth": "1818, Fyresdal, Telemark, Norway",
+      "death": "1908, Houston County, MN (age 90)",
+      "parents": "Knut Olavsen Fossas (1782–1855) & Bergit Jonsdotter Haugen (1789–1827); climbs to Tarjei Gjermundsen (b. 1700, Fyresdal)",
+      "spouseId": "ole-tarjesen-flaten",
+      "childId": "ole-o-flatten",
+      "placeIds": [
+        "fyresdal-telemark",
+        "houston-mn"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L8Q9-ZTD",
+          "url": "https://www.familysearch.org/tree/person/details/L8Q9-ZTD"
+        }
+      ]
+    },
+    {
+      "id": "tarje-ronningen",
+      "name": "Tarje Anundson Rønningen",
+      "shortName": "Tarje Rønningen",
+      "monogram": "TR",
+      "gen": 7,
+      "ahn": 88,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Rønningen (Mo, NO)",
+      "relationship": "Paternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1765–1843",
+      "birthYear": 1765,
+      "deathYear": 1843,
+      "marriageYear": 1800,
+      "birth": "1765, Mo, Telemark, Norway",
+      "marriage": "27 Jul 1800, Mo, Telemark to Ingebjorg Olsdatter Haugen",
+      "death": "1843, Telemark, Norway",
+      "parents": "Anund Tallievson Rønningen (1724–1792) & Liv Tarjeisdatter Tveiten (1734–1817)",
+      "spouseId": "ingebjorg-haugen",
+      "childId": "ole-tarjesen-flaten",
+      "fatherId": "anund-ronningen",
+      "placeIds": [
+        "fyresdal-telemark"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LYT4-6FF",
+          "url": "https://www.familysearch.org/tree/person/details/LYT4-6FF"
+        }
+      ]
+    },
+    {
+      "id": "ingebjorg-haugen",
+      "name": "Ingebjorg (Olsdatter Haugen) Rønningen",
+      "shortName": "Ingebjorg Haugen",
+      "monogram": "IH",
+      "gen": 7,
+      "ahn": 89,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Bakken (Mo, NO)",
+      "relationship": "Paternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1780–1853",
+      "birthYear": 1780,
+      "deathYear": 1853,
+      "birth": "1780, Mo, Telemark, Norway",
+      "death": "1853, Telemark, Norway",
+      "parents": "Ole Gunderssen Bakken (1752–1828) & Sigrid Olsdatter (1753–1829)",
+      "spouseId": "tarje-ronningen",
+      "childId": "ole-tarjesen-flaten",
+      "placeIds": [
+        "fyresdal-telemark"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LYTC-29M",
+          "url": "https://www.familysearch.org/tree/person/details/LYTC-29M"
+        }
+      ]
+    },
+    {
+      "id": "anund-ronningen",
+      "name": "Anund Tallievson Rønningen",
+      "shortName": "Anund Rønningen",
+      "monogram": "AR",
+      "gen": 8,
+      "ahn": 176,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Telemark, Norway",
+      "relationship": "Paternal 5th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1724–1792",
+      "birthYear": 1724,
+      "deathYear": 1792,
+      "birth": "1724, Mo, Telemark, Norway",
+      "death": "1792, Telemark, Norway",
+      "marriage": "Married Liv Tarjeisdatter Tveiten (1734–1817, daughter of Tarjei Olavson Tveten 1708–1792 & Åsne Tovsdatter, m. 1732 Mo)",
+      "childId": "tarje-ronningen",
+      "placeIds": [
+        "fyresdal-telemark"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LYTD-NLM",
+          "url": "https://www.familysearch.org/tree/person/details/LYTD-NLM"
+        }
+      ]
+    },
+    {
+      "id": "ole-olsen-moen",
+      "name": "Ole Olsen Moen",
+      "shortName": "Ole Moen",
+      "monogram": "OM",
+      "gen": 6,
+      "ahn": 46,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Moen (Fyresdal, NO)",
+      "relationship": "Paternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1833–1903",
+      "birthYear": 1833,
+      "deathYear": 1903,
+      "marriageYear": 1857,
+      "birth": "8 Feb 1833, Veum, Fyresdal, Telemark, Norway (arrived Quebec 1865)",
+      "marriage": "5 Jul 1857, Fyresdal, Telemark to Aase Nielsdatter",
+      "death": "7 Dec 1903, Houston County, MN (age 70)",
+      "parents": "Olav Olsen Solberg (1802–1869) & Saave Jonsdatter Tveiten Moen (1804–1875); climbs to Olav Olavson (1726–1794)",
+      "spouseId": "aase-nielsdatter",
+      "childId": "ingebor-moen",
+      "placeIds": [
+        "fyresdal-telemark",
+        "houston-mn"
+      ],
+      "matchNote": "FamilySearch L8Q9-DHM (40 sources: 1833 Norway baptism, 1857 marriage, 1865 Quebec arrival, MN censuses & death).",
+      "sources": [
+        {
+          "label": "FamilySearch L8Q9-DHM (40 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/L8Q9-DHM"
+        }
+      ]
+    },
+    {
+      "id": "aase-nielsdatter",
+      "name": "Aase (Nielsdatter) Moen",
+      "shortName": "Aase Nielsdatter",
+      "monogram": "AN",
+      "gen": 6,
+      "ahn": 47,
+      "line": "paternal",
+      "branch": "gieser-flatten",
+      "subline": "Brokke (Fyresdal, NO)",
+      "relationship": "Paternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1837–1914",
+      "birthYear": 1837,
+      "deathYear": 1914,
+      "birth": "1837, Fyresdal, Telemark, Norway",
+      "death": "1914, Houston County, MN",
+      "parents": "Niels Christianson Brokke (1814–1898) & Ingebjor Johnsdatter (1810–1890); climbs through Sauherad, Holla & Kviteseid to Ole Joensen (1719–1789)",
+      "spouseId": "ole-olsen-moen",
+      "childId": "ingebor-moen",
+      "placeIds": [
+        "fyresdal-telemark",
+        "houston-mn"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L8Q9-DHL",
+          "url": "https://www.familysearch.org/tree/person/details/L8Q9-DHL"
+        }
+      ]
+    },
+    {
+      "id": "christopher-andersen",
+      "name": "Christopher Andersen",
+      "shortName": "Christopher Andersen",
+      "monogram": "CA",
+      "gen": 7,
+      "ahn": 72,
+      "line": "paternal",
+      "branch": "hansen-andersen",
+      "subline": "Tybjerg, Denmark",
+      "relationship": "Paternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1789–1871",
+      "birthYear": 1789,
+      "deathYear": 1871,
+      "marriageYear": 1823,
+      "birth": "1789, Præstø, Zealand, Denmark",
+      "marriage": "19 Oct 1823, Tybjerg, Præstø to Kirsten Hansdatter",
+      "death": "1871, Denmark",
+      "parents": "Anders Olsen (1752–1819, Ulse) & Maren Jacobsdatter (1753–1833)",
+      "spouseId": "kirsten-hansdatter",
+      "childId": "hans-christophersen",
+      "fatherId": "anders-olsen-1752",
+      "placeIds": [
+        "tybjerg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LHJ1-2KC",
+          "url": "https://www.familysearch.org/tree/person/details/LHJ1-2KC"
+        }
+      ]
+    },
+    {
+      "id": "kirsten-hansdatter",
+      "name": "Kirsten (Hansdatter) Andersen",
+      "shortName": "Kirsten Hansdatter",
+      "monogram": "KH",
+      "gen": 7,
+      "ahn": 73,
+      "line": "paternal",
+      "branch": "hansen-andersen",
+      "subline": "Tybjerg, Denmark",
+      "relationship": "Paternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1790–1871",
+      "birthYear": 1790,
+      "deathYear": 1871,
+      "birth": "1790, Tybjerg, Præstø, Denmark",
+      "death": "1871, Denmark",
+      "parents": "Hans Jensen (1753–1822) & Ane Magdalene Bertelsdatter (1755–1843); climbs to Jens Rasmussen (1715–1785)",
+      "spouseId": "christopher-andersen",
+      "childId": "hans-christophersen",
+      "placeIds": [
+        "tybjerg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LZ42-8SX",
+          "url": "https://www.familysearch.org/tree/person/details/LZ42-8SX"
+        }
+      ]
+    },
+    {
+      "id": "anders-olsen-1752",
+      "name": "Anders Olsen",
+      "shortName": "Anders Olsen",
+      "monogram": "AO",
+      "gen": 8,
+      "ahn": 144,
+      "line": "paternal",
+      "branch": "hansen-andersen",
+      "subline": "Ulse / Sorø, DK",
+      "relationship": "Paternal 5th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1752–1819",
+      "birthYear": 1752,
+      "deathYear": 1819,
+      "marriageYear": 1780,
+      "birth": "1752, Præstø, Zealand, Denmark",
+      "marriage": "10 Dec 1780, Ulse, Fakse, Præstø to Maren Jacobsdatter (1753–1833, daughter of Jacob Hansen 1709–1799, Freerslev, Ringsted)",
+      "death": "1819, Denmark",
+      "parents": "Ole Christophersen (1734–1764) & Margrethe (1722–1771)",
+      "childId": "christopher-andersen",
+      "placeIds": [
+        "tybjerg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 2SFB-LPG",
+          "url": "https://www.familysearch.org/tree/person/details/2SFB-LPG"
+        }
+      ]
+    },
+    {
+      "id": "jorgen-jacobsen",
+      "name": "Jørgen Jacobsen",
+      "shortName": "Jørgen Jacobsen",
+      "monogram": "JJ",
+      "gen": 7,
+      "ahn": 74,
+      "line": "paternal",
+      "branch": "hansen-andersen",
+      "subline": "Høm, Ringsted, DK",
+      "relationship": "Paternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1806–1836",
+      "birthYear": 1806,
+      "deathYear": 1836,
+      "marriageYear": 1828,
+      "birth": "1806, Ringsted, Sorø, Denmark",
+      "marriage": "4 Oct 1828, Høm, Ringsted to Karen Jørgensdatter",
+      "death": "1836, Denmark",
+      "spouseId": "karen-jorgensdatter-sr",
+      "childId": "karen-jorgensdatter",
+      "placeIds": [
+        "tybjerg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch MK7S-9HC",
+          "url": "https://www.familysearch.org/tree/person/details/MK7S-9HC"
+        }
+      ]
+    },
+    {
+      "id": "karen-jorgensdatter-sr",
+      "name": "Karen (Jørgensdatter) Jacobsen",
+      "shortName": "Karen Jacobsen",
+      "monogram": "KJ",
+      "gen": 7,
+      "ahn": 75,
+      "line": "paternal",
+      "branch": "hansen-andersen",
+      "subline": "Høm, Ringsted, DK",
+      "relationship": "Paternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1802–1842",
+      "birthYear": 1802,
+      "deathYear": 1842,
+      "birth": "1802, Denmark",
+      "death": "1842, Denmark",
+      "spouseId": "jorgen-jacobsen",
+      "childId": "karen-jorgensdatter",
+      "placeIds": [
+        "tybjerg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LZ42-PB2",
+          "url": "https://www.familysearch.org/tree/person/details/LZ42-PB2"
+        }
+      ]
+    },
+    {
+      "id": "anders-nielsen-dk",
+      "name": "Anders Nielsen",
+      "shortName": "Anders Nielsen",
+      "monogram": "AN",
+      "gen": 7,
+      "ahn": 76,
+      "line": "paternal",
+      "branch": "hansen-andersen",
+      "subline": "Sandby / Sorø, DK",
+      "relationship": "Paternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "b. 1800",
+      "birthYear": 1800,
+      "birth": "1800, Zealand, Denmark",
+      "parents": "Niels Steffensen (1786–1840) & Ane Kirstine Sørensdatter (1799–1860, Sandby, Tybjerg)",
+      "spouseId": "anne-kirstine-jensdatter",
+      "childId": "niels-andersen",
+      "fatherId": "niels-steffensen",
+      "placeIds": [
+        "tybjerg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch MVSV-CLF",
+          "url": "https://www.familysearch.org/tree/person/details/MVSV-CLF"
+        }
+      ]
+    },
+    {
+      "id": "anne-kirstine-jensdatter",
+      "name": "Anne Kirstine (Jensdatter) Nielsen",
+      "shortName": "Anne Jensdatter",
+      "monogram": "AJ",
+      "gen": 7,
+      "ahn": 77,
+      "line": "paternal",
+      "branch": "hansen-andersen",
+      "subline": "Zealand, Denmark",
+      "relationship": "Paternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "b. 1801",
+      "birthYear": 1801,
+      "birth": "1801, Zealand, Denmark",
+      "spouseId": "anders-nielsen-dk",
+      "childId": "niels-andersen",
+      "placeIds": [
+        "tybjerg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch G8GZ-ZTJ",
+          "url": "https://www.familysearch.org/tree/person/details/G8GZ-ZTJ"
+        }
+      ]
+    },
+    {
+      "id": "niels-steffensen",
+      "name": "Niels Steffensen",
+      "shortName": "Niels Steffensen",
+      "monogram": "NS",
+      "gen": 8,
+      "ahn": 152,
+      "line": "paternal",
+      "branch": "hansen-andersen",
+      "subline": "Sandby / Lidemark, DK",
+      "relationship": "Paternal 5th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1786–1840",
+      "birthYear": 1786,
+      "deathYear": 1840,
+      "marriageYear": 1818,
+      "birth": "1786, Lidemark / Sandby, Præstø, Denmark",
+      "marriage": "4 Sep 1818, Sandby, Tybjerg to Ane Kirstine Sørensdatter (1799–1860)",
+      "death": "1840, Denmark",
+      "parents": "Stephan Hansen (1723–1790, Lidemark, Bjæverskov) & Ane Larsdatter (1757–1814)",
+      "childId": "anders-nielsen-dk",
+      "placeIds": [
+        "tybjerg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch GVZN-CYR",
+          "url": "https://www.familysearch.org/tree/person/details/GVZN-CYR"
+        }
+      ]
+    },
+    {
+      "id": "soren-jensen-nielsen",
+      "name": "Søren Jensen Nielsen",
+      "shortName": "Søren Nielsen",
+      "monogram": "SN",
+      "gen": 7,
+      "ahn": 78,
+      "line": "paternal",
+      "branch": "hansen-andersen",
+      "subline": "Sandby, Denmark",
+      "relationship": "Paternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1819–1895",
+      "birthYear": 1819,
+      "deathYear": 1895,
+      "marriageYear": 1847,
+      "birth": "1819, Sandby, Vordingborg, Denmark",
+      "marriage": "24 May 1847, Sandby to Berthe Marie Larsen",
+      "death": "1895, Denmark",
+      "spouseId": "berthe-marie-larsen",
+      "childId": "maren-sorensdatter",
+      "placeIds": [
+        "tybjerg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 99T5-N8G",
+          "url": "https://www.familysearch.org/tree/person/details/99T5-N8G"
+        }
+      ]
+    },
+    {
+      "id": "berthe-marie-larsen",
+      "name": "Berthe Marie (Larsen) Nielsen",
+      "shortName": "Berthe Larsen",
+      "monogram": "BL",
+      "gen": 7,
+      "ahn": 79,
+      "line": "paternal",
+      "branch": "hansen-andersen",
+      "subline": "Sandby, Denmark",
+      "relationship": "Paternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1823–1900",
+      "birthYear": 1823,
+      "deathYear": 1900,
+      "birth": "1823, Denmark",
+      "death": "1900, Denmark",
+      "spouseId": "soren-jensen-nielsen",
+      "childId": "maren-sorensdatter",
+      "placeIds": [
+        "tybjerg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 99T5-NDH",
+          "url": "https://www.familysearch.org/tree/person/details/99T5-NDH"
+        }
+      ]
+    },
+    {
+      "id": "william-schultz",
+      "name": "William Schultz",
+      "shortName": "William Schultz",
+      "monogram": "WS",
+      "gen": 6,
+      "ahn": 50,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Schultz (Brandenburg)",
+      "relationship": "Maternal 3rd Great-Grandfather",
+      "confidence": "Probable",
+      "years": "m. ~1853",
+      "birthYear": 1827,
+      "birthApprox": true,
+      "birth": "Germany (married Augusta Augrila Retzlaf ~1853, Gerzlow, Brandenburg)",
+      "spouseId": "augusta-retzlaf",
+      "childId": "ernestine-schultz",
+      "placeIds": [
+        "gerzlow"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 9WR4-D9G",
+          "url": "https://www.familysearch.org/tree/person/details/9WR4-D9G"
+        }
+      ]
+    },
+    {
+      "id": "augusta-retzlaf",
+      "name": "Augusta Augrila (Retzlaf) Schultz",
+      "shortName": "Augusta Retzlaf",
+      "monogram": "AR",
+      "gen": 6,
+      "ahn": 51,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Retzlaf (Prussia → SD)",
+      "relationship": "Maternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1829–1919",
+      "birthYear": 1829,
+      "deathYear": 1919,
+      "birth": "13 Sep 1829, Germany (immigrated 1883)",
+      "death": "9 Feb 1919, Clarno Twp, Lake County, SD (age 89; bur. Pleasant Hill Cem., Miner Co., SD)",
+      "spouseId": "william-schultz",
+      "childId": "ernestine-schultz",
+      "placeIds": [
+        "gerzlow",
+        "salem-sf"
+      ],
+      "bio": "Immigrated from Prussia in 1883 alongside her daughter Ernestine and son-in-law Ludwig Eichman, living to nearly 90 on the Dakota prairie.",
+      "sources": [
+        {
+          "label": "FamilySearch 9WR4-DS9 (5 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/9WR4-DS9"
+        }
+      ]
+    },
+    {
+      "id": "robert-horning",
+      "name": "Robert Horning",
+      "shortName": "Robert Horning",
+      "monogram": "RH",
+      "gen": 5,
+      "ahn": 26,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Horning (Prussia → SD)",
+      "relationship": "Maternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1861–1897",
+      "birthYear": 1861,
+      "deathYear": 1897,
+      "birth": "8 Oct 1861, Pomerania, Prussia (immigrated 1869)",
+      "death": "12 Aug 1897, Howard, Miner County, SD (age 35)",
+      "parents": "John Friedrich Carl Horning & Mary Marie Weide",
+      "spouseId": "louise-schwader",
+      "childId": "frances-horning",
+      "fatherId": "john-horning-1823",
+      "motherId": "mary-weide",
+      "placeIds": [
+        "neuendorf-pommern",
+        "salem-sf"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KFPL-QQ3",
+          "url": "https://www.familysearch.org/tree/person/details/KFPL-QQ3"
+        }
+      ]
+    },
+    {
+      "id": "louise-schwader",
+      "name": "Louise Sophia (Schwader) Horning",
+      "shortName": "Louise Schwader",
+      "monogram": "LS",
+      "gen": 5,
+      "ahn": 27,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Schwader (WI → SD)",
+      "relationship": "Maternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1863–1915",
+      "birthYear": 1863,
+      "deathYear": 1915,
+      "birth": "7 Feb 1863, Madison, Dane County, WI",
+      "death": "20 Apr 1915, Canistota, McCook County, SD (age 52)",
+      "parents": "Frederick 'Fritz' Schwader & Louisa Wittenberg",
+      "spouseId": "robert-horning",
+      "childId": "frances-horning",
+      "fatherId": "fritz-schwader",
+      "motherId": "louisa-wittenberg",
+      "placeIds": [
+        "salem-sf"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KC46-S7C (8 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/KC46-S7C"
+        }
+      ]
+    },
+    {
+      "id": "john-horning-1823",
+      "name": "John Friedrich Carl Horning",
+      "shortName": "John Horning (1823)",
+      "monogram": "JH",
+      "gen": 6,
+      "ahn": 52,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Hörning (Ueckermünde)",
+      "relationship": "Maternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1823–1880",
+      "birthYear": 1823,
+      "deathYear": 1880,
+      "marriageYear": 1859,
+      "birth": "27 Dec 1823, Neuendorf, Kreis Ueckermünde, Pomerania, Prussia (arrived NYC 24 May 1869)",
+      "marriage": "1859, Prussia to Mary Marie Weide",
+      "death": "1880, South Dakota (bur. Salem, McCook County, SD)",
+      "parents": "Johann Friedrich Hörning (1790–1868) & Elisabeth Frederika Kliefot (1779–1856, m. 1815 Neuendorf)",
+      "spouseId": "mary-weide",
+      "childId": "robert-horning",
+      "fatherId": "johann-horning-1790",
+      "placeIds": [
+        "neuendorf-pommern",
+        "salem-sf"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 9FPF-QZ2 (7 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/9FPF-QZ2"
+        }
+      ]
+    },
+    {
+      "id": "mary-weide",
+      "name": "Mary Marie Friederike (Weide) Horning",
+      "shortName": "Mary Weide",
+      "monogram": "MW",
+      "gen": 6,
+      "ahn": 53,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Weide (Pomerania)",
+      "relationship": "Maternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1823–1880",
+      "birthYear": 1823,
+      "deathYear": 1880,
+      "birth": "1823, Pomerania, Prussia",
+      "death": "1880, South Dakota",
+      "parents": "Friedrich Weide (1781–1858) & Maria Regina Risch (1782–1848)",
+      "spouseId": "john-horning-1823",
+      "childId": "robert-horning",
+      "placeIds": [
+        "neuendorf-pommern"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KFY6-G56",
+          "url": "https://www.familysearch.org/tree/person/details/KFY6-G56"
+        }
+      ]
+    },
+    {
+      "id": "johann-horning-1790",
+      "name": "Johann Friedrich Hörning",
+      "shortName": "Johann Hörning (1790)",
+      "monogram": "JH",
+      "gen": 7,
+      "ahn": 104,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Neuendorf, Pomerania",
+      "relationship": "Maternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1790–1868",
+      "birthYear": 1790,
+      "deathYear": 1868,
+      "marriageYear": 1815,
+      "birth": "1790, Neuendorf, Kreis Ueckermünde, Pomerania, Prussia",
+      "marriage": "23 Sep 1815, Neuendorf to Elisabeth Frederika Kliefot (1779–1856, daughter of Johann Kliefot b. 1759)",
+      "death": "1868, Pomerania, Prussia",
+      "childId": "john-horning-1823",
+      "placeIds": [
+        "neuendorf-pommern"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L278-VXP",
+          "url": "https://www.familysearch.org/tree/person/details/L278-VXP"
+        }
+      ]
+    },
+    {
+      "id": "fritz-schwader",
+      "name": "Frederick \"Fritz\" Schwader",
+      "shortName": "Fritz Schwader",
+      "monogram": "FS",
+      "gen": 6,
+      "ahn": 54,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Schwader (Mecklenburg)",
+      "relationship": "Maternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1836–1914",
+      "birthYear": 1836,
+      "deathYear": 1914,
+      "marriageYear": 1862,
+      "birth": "Sep 1836, Mecklenburg, Germany (immigrated 1853)",
+      "marriage": "1862, Wisconsin to Louisa Wittenberg",
+      "death": "19 Oct 1914, Howard, Miner County, SD (age 78)",
+      "parents": "Friedrich Carl Johann Schwader (b. 1822) & Maria",
+      "spouseId": "louisa-wittenberg",
+      "childId": "louise-schwader",
+      "placeIds": [
+        "zidderich-mecklenburg",
+        "salem-sf"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch K2FS-GFP (12 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/K2FS-GFP"
+        }
+      ]
+    },
+    {
+      "id": "louisa-wittenberg",
+      "name": "Louisa (Wittenberg) Schwader",
+      "shortName": "Louisa Wittenberg",
+      "monogram": "LW",
+      "gen": 6,
+      "ahn": 55,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Wittenberg (Mecklenburg)",
+      "relationship": "Maternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1840–1897",
+      "birthYear": 1840,
+      "deathYear": 1897,
+      "birth": "16 Sep 1840, Holstein / Mecklenburg, Germany (imm. 1858 NYC)",
+      "death": "17 Aug 1897, Howard, Miner County, SD (bur. St. John's Lutheran Cem., Howard)",
+      "parents": "Johann Jürgen Jochim Wittenburg & Luise Christine Pierstorf",
+      "spouseId": "fritz-schwader",
+      "childId": "louise-schwader",
+      "fatherId": "johann-wittenburg",
+      "motherId": "luise-pierstorf",
+      "placeIds": [
+        "zidderich-mecklenburg",
+        "salem-sf"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch K2FS-GN8 (9 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/K2FS-GN8"
+        }
+      ]
+    },
+    {
+      "id": "johann-wittenburg",
+      "name": "Johann Jürgen Jochim Wittenburg",
+      "shortName": "Johann Wittenburg",
+      "monogram": "JW",
+      "gen": 7,
+      "ahn": 110,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Barner Stück, Mecklenburg",
+      "relationship": "Maternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1814–1899",
+      "birthYear": 1814,
+      "deathYear": 1899,
+      "marriageYear": 1836,
+      "birth": "1814, Mecklenburg-Schwerin, Germany",
+      "marriage": "13 May 1836, Barner Stück, Mecklenburg-Schwerin to Luise Christine Pierstorf",
+      "death": "1899",
+      "parents": "Jürgen Friedrich Wittenberg & Christiana Burmeister (b. 1791)",
+      "spouseId": "luise-pierstorf",
+      "childId": "louisa-wittenberg",
+      "placeIds": [
+        "zidderich-mecklenburg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch GMG4-8GZ",
+          "url": "https://www.familysearch.org/tree/person/details/GMG4-8GZ"
+        }
+      ]
+    },
+    {
+      "id": "luise-pierstorf",
+      "name": "Luise Christine Christiane (Pierstorf) Wittenburg",
+      "shortName": "Luise Pierstorf",
+      "monogram": "LP",
+      "gen": 7,
+      "ahn": 111,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Pierstorff (Mecklenburg)",
+      "relationship": "Maternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1813–1884",
+      "birthYear": 1813,
+      "deathYear": 1884,
+      "birth": "1813, Groß Trebbow, Mecklenburg-Schwerin, Germany",
+      "death": "1884",
+      "parents": "Christian Heinrich Hartwig Pierstorff & Luisa Friederike Haendecke",
+      "spouseId": "johann-wittenburg",
+      "childId": "louisa-wittenberg",
+      "fatherId": "christian-pierstorff",
+      "placeIds": [
+        "zidderich-mecklenburg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch MS5F-KX3",
+          "url": "https://www.familysearch.org/tree/person/details/MS5F-KX3"
+        }
+      ]
+    },
+    {
+      "id": "christian-pierstorff",
+      "name": "Christian Heinrich Hartwig Pierstorff",
+      "shortName": "Christian Pierstorff",
+      "monogram": "CP",
+      "gen": 8,
+      "ahn": 222,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Groß Trebbow / Kolberg",
+      "relationship": "Maternal 5th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1781–1861",
+      "birthYear": 1781,
+      "deathYear": 1861,
+      "marriageYear": 1807,
+      "birth": "1781, Mecklenburg / Pomerania, Germany",
+      "marriage": "14 Jul 1807, Groß Trebbow, Mecklenburg-Schwerin to Luisa Friederike Marie Haendecke (1788–1852)",
+      "death": "1861",
+      "parents": "Joachim Heinrich Christoffer Pierstorff (1742–1823) & Christiana Sophia Pless (1744–1806, m. 1763 Groß Jestin, Kolberg-Körlin, Pomerania)",
+      "childId": "luise-pierstorf",
+      "fatherId": "joachim-pierstorff-1742",
+      "placeIds": [
+        "zidderich-mecklenburg",
+        "neuendorf-pommern"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch MS5C-KHJ",
+          "url": "https://www.familysearch.org/tree/person/details/MS5C-KHJ"
+        }
+      ]
+    },
+    {
+      "id": "joachim-pierstorff-1742",
+      "name": "Joachim Heinrich Christoffer Pierstorff",
+      "shortName": "Joachim Pierstorff",
+      "monogram": "JP",
+      "gen": 9,
+      "ahn": 444,
+      "line": "maternal",
+      "branch": "eichmann-horning",
+      "subline": "Kolberg-Körlin (1742)",
+      "relationship": "Maternal 6th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1742–1823",
+      "birthYear": 1742,
+      "deathYear": 1823,
+      "marriageYear": 1763,
+      "birth": "1742, Pomerania, Prussia",
+      "marriage": "1763, Groß Jestin, Kolberg-Körlin, Pomerania to Christiana Sophia Pless (1744–1806)",
+      "death": "1823",
+      "childId": "christian-pierstorff",
+      "placeIds": [
+        "neuendorf-pommern"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KXZL-GTY",
+          "url": "https://www.familysearch.org/tree/person/details/KXZL-GTY"
+        }
+      ]
+    },
+    {
+      "id": "frederick-bramow",
+      "name": "Frederick Christian Bramow",
+      "shortName": "Frederick Bramow",
+      "monogram": "FB",
+      "gen": 5,
+      "ahn": 30,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Bramow (Mecklenburg → SD)",
+      "relationship": "Maternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1878–1968",
+      "birthYear": 1878,
+      "deathYear": 1968,
+      "marriageYear": 1902,
+      "birth": "27 Feb 1878, Zidderich, Mecklenburg-Schwerin, Germany (sailed Hamburg 4 Oct 1891 on Rhaetia)",
+      "marriage": "3 Apr 1902, Delaware County, IA to Minnie Sommer",
+      "death": "18 Dec 1968, Salem, McCook County, SD (age 90; bur. Wildwood Cem., Salem)",
+      "parents": "Louis/Ludwig Bramon & Fredricka Reca Sisley/Zizler (older brother: August C. Bramow)",
+      "spouseId": "minnie-sommer",
+      "childId": "isadora-bramow",
+      "fatherId": "louis-bramon",
+      "motherId": "fredricka-sisley",
+      "placeIds": [
+        "zidderich-mecklenburg",
+        "manchester",
+        "salem-sf"
+      ],
+      "bio": "Emigrated at age 13 from Zidderich, Mecklenburg-Schwerin aboard the Rhaetia (1891); his 1902 Delaware County marriage record names parents Ludwig Bramon & Frederick Zizler, proving Beadle County's August C. Bramow was his older brother!",
+      "matchNote": "FamilySearch GMZP-CMW (17 sources: 1900–1930 censuses, 1902 IA marriage KC4M-PHK, WWI/WWII drafts, 1968 SSDI).",
+      "sources": [
+        {
+          "label": "FamilySearch GMZP-CMW (17 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/GMZP-CMW"
+        }
+      ]
+    },
+    {
+      "id": "minnie-sommer",
+      "name": "Minnie Friederica (Sommer) Bramow",
+      "shortName": "Minnie Sommer",
+      "monogram": "MS",
+      "gen": 5,
+      "ahn": 31,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Sommer (Mecklenburg → IA)",
+      "relationship": "Maternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1882–1946",
+      "birthYear": 1882,
+      "deathYear": 1946,
+      "birth": "3 Jun 1882, Zidderich, Mecklenburg-Schwerin, Germany (imm. ~1888)",
+      "death": "8 Jul 1946, Manchester, Delaware County, IA (bur. Oakland Cem., Manchester)",
+      "parents": "Frederick Karl Martin Sommer & Maria Johanna Wienke",
+      "spouseId": "frederick-bramow",
+      "childId": "isadora-bramow",
+      "fatherId": "frederick-sommer",
+      "motherId": "maria-wienke",
+      "placeIds": [
+        "zidderich-mecklenburg",
+        "manchester"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch GMZP-3MB (16 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/GMZP-3MB"
+        }
+      ]
+    },
+    {
+      "id": "louis-bramon",
+      "name": "Louis / Ludwig Bramon",
+      "shortName": "Louis Bramon",
+      "monogram": "LB",
+      "gen": 6,
+      "ahn": 60,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Zidderich, Mecklenburg",
+      "relationship": "Maternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1830–bef. 1891",
+      "birthYear": 1830,
+      "deathYear": 1890,
+      "birthApprox": true,
+      "deathApprox": true,
+      "birth": "~1830, Mecklenburg-Schwerin, Germany",
+      "death": "Before 1891, Zidderich, Mecklenburg-Schwerin, Germany",
+      "spouseId": "fredricka-sisley",
+      "childId": "frederick-bramow",
+      "placeIds": [
+        "zidderich-mecklenburg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KGYZ-7SH",
+          "url": "https://www.familysearch.org/tree/person/details/KGYZ-7SH"
+        }
+      ]
+    },
+    {
+      "id": "fredricka-sisley",
+      "name": "Fredricka Reca (Sisley / Zizler) Bramon",
+      "shortName": "Fredricka Sisley",
+      "monogram": "FS",
+      "gen": 6,
+      "ahn": 61,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Mecklenburg → SD",
+      "relationship": "Maternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1835–aft. 1910",
+      "birthYear": 1835,
+      "deathYear": 1912,
+      "deathApprox": true,
+      "birth": "Mar 1835, Mecklenburg-Schwerin, Germany (immigrated 1891)",
+      "death": "After 1910, Grant Twp, Beadle County, SD",
+      "spouseId": "louis-bramon",
+      "childId": "frederick-bramow",
+      "placeIds": [
+        "zidderich-mecklenburg",
+        "salem-sf"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 9K9N-44C",
+          "url": "https://www.familysearch.org/tree/person/details/9K9N-44C"
+        }
+      ]
+    },
+    {
+      "id": "frederick-sommer",
+      "name": "Frederick Karl Martin Sommer",
+      "shortName": "Frederick Sommer",
+      "monogram": "FS",
+      "gen": 6,
+      "ahn": 62,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Crivitz / Techentin",
+      "relationship": "Maternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1857–1927",
+      "birthYear": 1857,
+      "deathYear": 1927,
+      "marriageYear": 1882,
+      "birth": "1857, Mecklenburg-Schwerin, Germany",
+      "marriage": "27 Oct 1882, Crivitz, Mecklenburg-Schwerin to Maria Johanna Wienke",
+      "death": "1927",
+      "parents": "Joachim Friedrich Wilhelm Sommer (1828–1900) & Sophia Dorothea Plagmann (1833, Techentin; grandparents Joachim Plagmann 1795 & Dorothea Ortmann 1800)",
+      "spouseId": "maria-wienke",
+      "childId": "minnie-sommer",
+      "placeIds": [
+        "zidderich-mecklenburg"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LY3C-PXY",
+          "url": "https://www.familysearch.org/tree/person/details/LY3C-PXY"
+        }
+      ]
+    },
+    {
+      "id": "maria-wienke",
+      "name": "Maria Johanna Christiana (Wienke) Sommer",
+      "shortName": "Maria Wienke",
+      "monogram": "MW",
+      "gen": 6,
+      "ahn": 63,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Mecklenburg → IA",
+      "relationship": "Maternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1860–1953",
+      "birthYear": 1860,
+      "deathYear": 1953,
+      "birth": "30 Mar 1860, Mecklenburg-Schwerin, Germany",
+      "death": "23 Jan 1953, Manchester, Delaware County, IA (age 92)",
+      "spouseId": "frederick-sommer",
+      "childId": "minnie-sommer",
+      "placeIds": [
+        "zidderich-mecklenburg",
+        "manchester"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KGGF-82P (46 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/KGGF-82P"
+        }
+      ]
+    },
+    {
+      "id": "john-gamby",
+      "name": "John Gamby",
+      "shortName": "John Gamby",
+      "monogram": "JG",
+      "gen": 8,
+      "ahn": 226,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Gamby (Snyder Co., PA)",
+      "relationship": "Maternal 5th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1790–1862",
+      "birthYear": 1790,
+      "deathYear": 1862,
+      "marriageYear": 1815,
+      "birth": "1790, Pennsylvania",
+      "marriage": "1815, Perry Twp, Snyder County, PA to Susanna Swartz",
+      "death": "1862",
+      "spouseId": "susanna-swartz",
+      "childId": "hannah-gamby",
+      "placeIds": [
+        "juniata"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 2SFB-951",
+          "url": "https://www.familysearch.org/tree/person/details/2SFB-951"
+        }
+      ]
+    },
+    {
+      "id": "susanna-swartz",
+      "name": "Susanna (Swartz) Gamby",
+      "shortName": "Susanna Swartz",
+      "monogram": "SS",
+      "gen": 8,
+      "ahn": 227,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Swartz (PA)",
+      "relationship": "Maternal 5th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1798–1855",
+      "birthYear": 1798,
+      "deathYear": 1855,
+      "birth": "1798, Pennsylvania",
+      "death": "1855",
+      "spouseId": "john-gamby",
+      "childId": "hannah-gamby",
+      "placeIds": [
+        "juniata"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L71D-ZW8",
+          "url": "https://www.familysearch.org/tree/person/details/L71D-ZW8"
+        }
+      ]
+    },
+    {
+      "id": "william-beeks",
+      "name": "William James Beeks",
+      "shortName": "William Beeks",
+      "monogram": "WB",
+      "gen": 7,
+      "ahn": 114,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Beeks (OH → IA)",
+      "relationship": "Maternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1824–1910",
+      "birthYear": 1824,
+      "deathYear": 1910,
+      "marriageYear": 1845,
+      "birth": "1824",
+      "marriage": "28 Oct 1845, Dubuque, IA to Marguerite Jane Robinson",
+      "death": "1910",
+      "parents": "Samuel E. Beeks (1796–1867) & Elizabeth Ann Beal Lambdin (1799–1886, m. 1820 OH)",
+      "spouseId": "marguerite-robinson",
+      "childId": "elizabeth-beeks",
+      "placeIds": [
+        "manchester"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L4BQ-M3H",
+          "url": "https://www.familysearch.org/tree/person/details/L4BQ-M3H"
+        }
+      ]
+    },
+    {
+      "id": "marguerite-robinson",
+      "name": "Marguerite Jane (Robinson) Beeks",
+      "shortName": "Marguerite Robinson",
+      "monogram": "MR",
+      "gen": 7,
+      "ahn": 115,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Robinson (1759 → IA)",
+      "relationship": "Maternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1827–1909",
+      "birthYear": 1827,
+      "deathYear": 1909,
+      "birth": "1827",
+      "death": "1909",
+      "parents": "John Robinson (1759–1839) & Peggy Robinson (b. 1791)",
+      "spouseId": "william-beeks",
+      "childId": "elizabeth-beeks",
+      "placeIds": [
+        "manchester"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LCFZ-51M",
+          "url": "https://www.familysearch.org/tree/person/details/LCFZ-51M"
+        }
+      ]
+    },
+    {
+      "id": "norman-lamphier",
+      "name": "Norman Walter Lamphier",
+      "shortName": "Norman Lamphier",
+      "monogram": "NL",
+      "gen": 7,
+      "ahn": 116,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Lamphere (OH → IL)",
+      "relationship": "Maternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1805–1881",
+      "birthYear": 1805,
+      "deathYear": 1881,
+      "marriageYear": 1825,
+      "birth": "1805",
+      "marriage": "24 Dec 1825, Miami County, OH to Mehitabel Hetta Landrey",
+      "death": "1881",
+      "parents": "Levi Lamphere (1775–1846) & Celia Peters (b. 1785)",
+      "spouseId": "mehitabel-landrey",
+      "childId": "ambrose-lamphiear",
+      "fatherId": "levi-lamphere",
+      "placeIds": [
+        "galena"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L6M4-SXX",
+          "url": "https://www.familysearch.org/tree/person/details/L6M4-SXX"
+        }
+      ]
+    },
+    {
+      "id": "mehitabel-landrey",
+      "name": "Mehitabel Hetta (Landrey) Lamphier",
+      "shortName": "Mehitabel Landrey",
+      "monogram": "ML",
+      "gen": 7,
+      "ahn": 117,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Landry (Acadia → OH)",
+      "relationship": "Maternal 4th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1808–1889",
+      "birthYear": 1808,
+      "deathYear": 1889,
+      "birth": "1808, Miami County, OH",
+      "death": "1889",
+      "parents": "Simon Landry (1775–1827) & Nancy Landry (1775–1840)",
+      "spouseId": "norman-lamphier",
+      "childId": "ambrose-lamphiear",
+      "fatherId": "simon-landry",
+      "placeIds": [
+        "galena"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LZLL-C23",
+          "url": "https://www.familysearch.org/tree/person/details/LZLL-C23"
+        }
+      ]
+    },
+    {
+      "id": "levi-lamphere",
+      "name": "Levi Lamphere",
+      "shortName": "Levi Lamphere",
+      "monogram": "LL",
+      "gen": 8,
+      "ahn": 232,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Lamphere (CT → OH)",
+      "relationship": "Maternal 5th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1775–1846",
+      "birthYear": 1775,
+      "deathYear": 1846,
+      "birth": "1775",
+      "death": "1846",
+      "parents": "Samuel Lamphere Sr. (1752–1834) & Hannah Wells (b. 1752, daughter of Capt. Joseph Wells Sr. 1726–1819, New London, CT)",
+      "childId": "norman-lamphier",
+      "fatherId": "samuel-lamphere-1752",
+      "placeIds": [
+        "new-london-ct"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LZR7-WHT",
+          "url": "https://www.familysearch.org/tree/person/details/LZR7-WHT"
+        }
+      ]
+    },
+    {
+      "id": "samuel-lamphere-1752",
+      "name": "Samuel Lamphere Sr.",
+      "shortName": "Samuel Lamphere",
+      "monogram": "SL",
+      "gen": 9,
+      "ahn": 464,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "New London, CT (1752)",
+      "relationship": "Maternal 6th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1752–1834",
+      "birthYear": 1752,
+      "deathYear": 1834,
+      "birth": "1752, New London County, CT",
+      "death": "1834",
+      "parents": "Solomon Lamphere (1708–1782) & Mary Matilda Hewit Palmer (1719–1789, m. 28 Feb 1739 Norwich, CT)",
+      "childId": "levi-lamphere",
+      "fatherId": "solomon-lamphere-1708",
+      "placeIds": [
+        "new-london-ct"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KHK5-338",
+          "url": "https://www.familysearch.org/tree/person/details/KHK5-338"
+        }
+      ]
+    },
+    {
+      "id": "solomon-lamphere-1708",
+      "name": "Solomon Lamphere",
+      "shortName": "Solomon Lamphere",
+      "monogram": "SL",
+      "gen": 10,
+      "ahn": 928,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Norwich, CT (1708)",
+      "relationship": "Maternal 7th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1708–1782",
+      "birthYear": 1708,
+      "deathYear": 1782,
+      "marriageYear": 1739,
+      "birth": "1708, Colonial Connecticut",
+      "marriage": "28 Feb 1739, Norwich, New London County, CT to Mary Matilda Hewit Palmer (1719–1789)",
+      "death": "1782, Connecticut",
+      "childId": "samuel-lamphere-1752",
+      "placeIds": [
+        "new-london-ct"
+      ],
+      "bio": "Colonial New England patriarch in Norwich and New London County, Connecticut—pushing the maternal Grapes/Lamphiear line back to 1708.",
+      "sources": [
+        {
+          "label": "FamilySearch LZR7-4XM",
+          "url": "https://www.familysearch.org/tree/person/details/LZR7-4XM"
+        }
+      ]
+    },
+    {
+      "id": "simon-landry",
+      "name": "Simon Landry",
+      "shortName": "Simon Landry",
+      "monogram": "SL",
+      "gen": 8,
+      "ahn": 234,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Landry (Acadia → OH)",
+      "relationship": "Maternal 5th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1775–1827",
+      "birthYear": 1775,
+      "deathYear": 1827,
+      "marriageYear": 1795,
+      "birth": "1775",
+      "marriage": "1795, Miami County, OH to Nancy Landry (1775–1840)",
+      "death": "1827",
+      "parents": "Joseph Landry (1733–1787) & Marie Madeleine Doiron (1732–1803)",
+      "childId": "mehitabel-landrey",
+      "fatherId": "joseph-landry-1733",
+      "placeIds": [
+        "grand-pre-acadia"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L4GB-YLX",
+          "url": "https://www.familysearch.org/tree/person/details/L4GB-YLX"
+        }
+      ]
+    },
+    {
+      "id": "joseph-landry-1733",
+      "name": "Joseph Landry",
+      "shortName": "Joseph Landry",
+      "monogram": "JL",
+      "gen": 9,
+      "ahn": 468,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Grand-Pré, Acadia",
+      "relationship": "Maternal 6th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1733–1787",
+      "birthYear": 1733,
+      "deathYear": 1787,
+      "birth": "1733, Grand-Pré, Acadia (Nova Scotia)",
+      "marriage": "Married Marie Madeleine Doiron (1732–1803, daughter of Philippe Doiron 1682–1752 & Marie Josephe Guédry dit Grivois)",
+      "death": "1787",
+      "parents": "Jean Baptiste Landry (1699–1789) & Madeleine Melanson (1697–1769)",
+      "childId": "simon-landry",
+      "fatherId": "jean-baptiste-landry-1699",
+      "placeIds": [
+        "grand-pre-acadia"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KC1Z-5RY",
+          "url": "https://www.familysearch.org/tree/person/details/KC1Z-5RY"
+        }
+      ]
+    },
+    {
+      "id": "jean-baptiste-landry-1699",
+      "name": "Jean Baptiste Landry",
+      "shortName": "Jean B. Landry",
+      "monogram": "JL",
+      "gen": 10,
+      "ahn": 936,
+      "line": "maternal",
+      "branch": "grapes-bramow",
+      "subline": "Acadia, New France (1699)",
+      "relationship": "Maternal 7th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1699–1789",
+      "birthYear": 1699,
+      "deathYear": 1789,
+      "marriageYear": 1714,
+      "birth": "1699, Grand-Pré, Acadia, New France (Nova Scotia)",
+      "marriage": "22 Jan 1714, Saint-Charles-des-Mines, Grand-Pré, Acadia to Madeleine Melanson (1697–1769)",
+      "death": "1789 (age 90)",
+      "childId": "joseph-landry-1733",
+      "placeIds": [
+        "grand-pre-acadia"
+      ],
+      "bio": "French-Acadian ancestor married at Saint-Charles-des-Mines in Grand-Pré, Nova Scotia in 1714—four decades before the 1755 Great Expulsion (Le Grand Dérangement).",
+      "sources": [
+        {
+          "label": "FamilySearch M9MN-QMY",
+          "url": "https://www.familysearch.org/tree/person/details/M9MN-QMY"
+        }
+      ]
+    },
+    {
+      "id": "jesse-elias-guyer",
+      "name": "Jesse Elias Guyer",
+      "shortName": "Jesse Guyer (1837)",
+      "monogram": "JG",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Guyer (IL → IA)",
+      "relationship": "Stephanie’s Maternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1837–1915",
+      "birthYear": 1837,
+      "deathYear": 1915,
+      "marriageYear": 1861,
+      "birth": "1837",
+      "marriage": "18 Sep 1861, Fayette County, IA to Caroline H. Thompson",
+      "death": "1915, Fayette County, IA",
+      "parents": "Samuel Guyer & Eliza Albertson",
+      "spouseId": "caroline-thompson",
+      "childId": "ethan-guyer-sr",
+      "fatherId": "samuel-guyer-1816",
+      "motherId": "eliza-albertson",
+      "placeIds": [
+        "west-union"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 9ZD7-WYT",
+          "url": "https://www.familysearch.org/tree/person/details/9ZD7-WYT"
+        }
+      ]
+    },
+    {
+      "id": "caroline-thompson",
+      "name": "Caroline H. (Thompson) Guyer",
+      "shortName": "Caroline Thompson",
+      "monogram": "CT",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Thompson (PA → IA)",
+      "relationship": "Stephanie’s Maternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1841–1889",
+      "birthYear": 1841,
+      "deathYear": 1889,
+      "birth": "1841",
+      "death": "1889",
+      "parents": "David Thompson (1811–1885) & Francis Spriggle (1816–1903, m. ~1834 PA)",
+      "spouseId": "jesse-elias-guyer",
+      "childId": "ethan-guyer-sr",
+      "placeIds": [
+        "west-union"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 977P-VVQ",
+          "url": "https://www.familysearch.org/tree/person/details/977P-VVQ"
+        }
+      ]
+    },
+    {
+      "id": "samuel-guyer-1816",
+      "name": "Samuel Guyer",
+      "shortName": "Samuel Guyer",
+      "monogram": "SG",
+      "gen": 6,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Guyer (IN → IL → IA)",
+      "relationship": "Stephanie’s Maternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1816–1886",
+      "birthYear": 1816,
+      "deathYear": 1886,
+      "marriageYear": 1838,
+      "birth": "1816",
+      "marriage": "~1838, Illinois to Eliza Albertson",
+      "death": "1886",
+      "parents": "Jesse Guyer (1777–1857) & Rebecca Parks (1780–1853, m. 1808 IN)",
+      "spouseId": "eliza-albertson",
+      "childId": "jesse-elias-guyer",
+      "fatherId": "jesse-guyer-1777",
+      "placeIds": [
+        "perquimans-nc"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LYK9-53X",
+          "url": "https://www.familysearch.org/tree/person/details/LYK9-53X"
+        }
+      ]
+    },
+    {
+      "id": "eliza-albertson",
+      "name": "Eliza (Albertson) Guyer",
+      "shortName": "Eliza Albertson",
+      "monogram": "EA",
+      "gen": 6,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Albertson (Quaker NC)",
+      "relationship": "Stephanie’s Maternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1813–1864",
+      "birthYear": 1813,
+      "deathYear": 1864,
+      "birth": "1813, North Carolina / Indiana",
+      "death": "1864",
+      "parents": "Elias Albertson (b. 1784) & Mary Bundy (b. 1791, m. 1808 Deep River MM, Guilford Co., NC)",
+      "spouseId": "samuel-guyer-1816",
+      "childId": "jesse-elias-guyer",
+      "placeIds": [
+        "perquimans-nc"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 9ZD7-H3R",
+          "url": "https://www.familysearch.org/tree/person/details/9ZD7-H3R"
+        }
+      ]
+    },
+    {
+      "id": "jesse-guyer-1777",
+      "name": "Jesse Guyer",
+      "shortName": "Jesse Guyer (1777)",
+      "monogram": "JG",
+      "gen": 7,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Guyer (NC → IN)",
+      "relationship": "Stephanie’s Maternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1777–1857",
+      "birthYear": 1777,
+      "deathYear": 1857,
+      "marriageYear": 1808,
+      "birth": "1777, Perquimans County, NC",
+      "marriage": "7 Jan 1808, Indiana to Rebecca Parks (1780–1853)",
+      "death": "1857",
+      "parents": "John Guyer II (1751–1804) & Abigail Perisho (b. 1755, Perquimans MM, NC)",
+      "childId": "samuel-guyer-1816",
+      "fatherId": "john-guyer-1751",
+      "placeIds": [
+        "perquimans-nc"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch GLPQ-84Q",
+          "url": "https://www.familysearch.org/tree/person/details/GLPQ-84Q"
+        }
+      ]
+    },
+    {
+      "id": "john-guyer-1751",
+      "name": "John Guyer II",
+      "shortName": "John Guyer II",
+      "monogram": "JG",
+      "gen": 8,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Perquimans, NC (1751)",
+      "relationship": "Stephanie’s Maternal 5th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1751–1804",
+      "birthYear": 1751,
+      "deathYear": 1804,
+      "marriageYear": 1771,
+      "birth": "1751, Perquimans County, NC",
+      "marriage": "~1771, Perquimans, NC to Abigail Perisho",
+      "death": "1804",
+      "parents": "John Guyer I (1710–1754) & Miriam Pierce (1698–1785)",
+      "childId": "jesse-guyer-1777",
+      "fatherId": "john-guyer-1710",
+      "placeIds": [
+        "perquimans-nc"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KVL9-T6Q",
+          "url": "https://www.familysearch.org/tree/person/details/KVL9-T6Q"
+        }
+      ]
+    },
+    {
+      "id": "john-guyer-1710",
+      "name": "John Guyer I",
+      "shortName": "John Guyer I",
+      "monogram": "JG",
+      "gen": 9,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Perquimans, NC (1710)",
+      "relationship": "Stephanie’s Maternal 6th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1710–1754",
+      "birthYear": 1710,
+      "deathYear": 1754,
+      "marriageYear": 1742,
+      "birth": "1710, Colonial North Carolina",
+      "marriage": "3 Sep 1742, Perquimans County, NC to Miriam Pierce (1698–1785)",
+      "death": "1754, Perquimans County, NC",
+      "childId": "john-guyer-1751",
+      "placeIds": [
+        "perquimans-nc"
+      ],
+      "bio": "Earliest confirmed Quaker Guyer ancestor in Perquimans County, North Carolina. (An attached NJ father Nicholas Guyer 1680 has 0 sources and a FamilySearch researcher warning, so we stop here for accuracy.)",
+      "sources": [
+        {
+          "label": "FamilySearch LJJ8-YN5",
+          "url": "https://www.familysearch.org/tree/person/details/LJJ8-YN5"
+        }
+      ]
+    },
+    {
+      "id": "ole-christian-nilsen",
+      "name": "Ole Christian Nilsen",
+      "shortName": "Ole C. Nilsen",
+      "monogram": "ON",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Hurdal, Akershus, NO",
+      "relationship": "Stephanie’s Maternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1843–1912",
+      "birthYear": 1843,
+      "deathYear": 1912,
+      "marriageYear": 1873,
+      "birth": "1843, Hurdal, Akershus, Norway (imm. ~1881–1883)",
+      "marriage": "20 Nov 1873, Hurdal, Akershus, Norway to Johanne Mathea Andersdatter",
+      "death": "1912, Iowa",
+      "parents": "Nils Erichsen (1809–1873) & Dorthe Marie Pedersdatter (b. 1800, m. 1834 Hurdal)",
+      "spouseId": "johanne-andersdatter",
+      "childId": "emma-nelson",
+      "placeIds": [
+        "hurdal-buskerud",
+        "clermont-elgin"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L6RQ-3LQ",
+          "url": "https://www.familysearch.org/tree/person/details/L6RQ-3LQ"
+        }
+      ]
+    },
+    {
+      "id": "johanne-andersdatter",
+      "name": "Johanne Mathea \"Mattie\" (Andersdatter) Nilsen",
+      "shortName": "Johanne Andersdatter",
+      "monogram": "JA",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Hurdal, Akershus, NO",
+      "relationship": "Stephanie’s Maternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1846–1892",
+      "birthYear": 1846,
+      "deathYear": 1892,
+      "birth": "1846, Hurdal, Akershus, Norway",
+      "death": "1892, Iowa",
+      "parents": "Anders Johannesen (1784–1863) & Kari Christensdatter Rosaasen (1800–1871, m. 1822 Hurdal)",
+      "spouseId": "ole-christian-nilsen",
+      "childId": "emma-nelson",
+      "placeIds": [
+        "hurdal-buskerud"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch GMYX-MC8",
+          "url": "https://www.familysearch.org/tree/person/details/GMYX-MC8"
+        }
+      ]
+    },
+    {
+      "id": "clara-ruroden",
+      "name": "Clara Josephine (Ruroden) Christianson",
+      "shortName": "Clara Ruroden",
+      "monogram": "CR",
+      "gen": 4,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Ruroden (Gran, NO → IA)",
+      "relationship": "Stephanie’s Maternal Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1887–1974",
+      "birthYear": 1887,
+      "deathYear": 1974,
+      "birth": "1887, Iowa",
+      "death": "1974, Fayette County, IA",
+      "marriage": "24 Jan 1906, Saint Olaf, Clayton County, IA to Ole Christianson",
+      "parents": "Thorsten Thompson Ruroden & Kirsti Andersdatter (Gran, Oppland, Norway)",
+      "spouseId": "ole-christianson",
+      "childId": "mabel-christianson",
+      "fatherId": "thorsten-ruroden",
+      "motherId": "kirsti-andersdatter",
+      "placeIds": [
+        "clermont-elgin"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L2ZT-V2Y",
+          "url": "https://www.familysearch.org/tree/person/details/L2ZT-V2Y"
+        }
+      ]
+    },
+    {
+      "id": "ole-kristian-christianson",
+      "name": "Ole Kristian Christianson",
+      "shortName": "Ole K. Christianson",
+      "monogram": "OC",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Nes, Buskerud, NO",
+      "relationship": "Stephanie’s Maternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1850–1906",
+      "birthYear": 1850,
+      "deathYear": 1906,
+      "marriageYear": 1870,
+      "birth": "1850, Nes, Buskerud, Norway",
+      "marriage": "2 May 1870 to Gunhild O. Wold",
+      "death": "1906, Iowa",
+      "parents": "Christian Olsen Grimsgaard (1816–1906) & Birgit Blingsmoen Olsen (1818–1894, m. 1844 Nes, Buskerud)",
+      "spouseId": "gunhild-wold",
+      "childId": "ole-christianson",
+      "fatherId": "christian-grimsgaard",
+      "placeIds": [
+        "hurdal-buskerud",
+        "clermont-elgin"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KL6Y-XSP",
+          "url": "https://www.familysearch.org/tree/person/details/KL6Y-XSP"
+        }
+      ]
+    },
+    {
+      "id": "gunhild-wold",
+      "name": "Gunhild O. (Wold) Christianson",
+      "shortName": "Gunhild Wold",
+      "monogram": "GW",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Flå, Buskerud, NO",
+      "relationship": "Stephanie’s Maternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1853–1928",
+      "birthYear": 1853,
+      "deathYear": 1928,
+      "birth": "1853, Norway / Iowa",
+      "death": "1928, Iowa",
+      "parents": "Ole Wold Sr. (1814–1880) & Ambjør Halvorsdatter (1809–1891; climbs to Halvor Halvorsen 1766–1840, Flå, Nes, Buskerud)",
+      "spouseId": "ole-kristian-christianson",
+      "childId": "ole-christianson",
+      "placeIds": [
+        "hurdal-buskerud"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch MCFP-1PD",
+          "url": "https://www.familysearch.org/tree/person/details/MCFP-1PD"
+        }
+      ]
+    },
+    {
+      "id": "christian-grimsgaard",
+      "name": "Christian Olsen Grimsgaard",
+      "shortName": "Christian Grimsgaard",
+      "monogram": "CG",
+      "gen": 6,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Nes, Buskerud (1816)",
+      "relationship": "Stephanie’s Maternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1816–1906",
+      "birthYear": 1816,
+      "deathYear": 1906,
+      "marriageYear": 1844,
+      "birth": "1816, Nes, Buskerud, Norway",
+      "marriage": "2 Jul 1844, Nes, Buskerud to Birgit Blingsmoen Olsen (1818–1894)",
+      "death": "1906 (age 90)",
+      "parents": "Ole Christensen (1778–1830) & Sissel Aslesdatter Hesla (1793–1883)",
+      "childId": "ole-kristian-christianson",
+      "placeIds": [
+        "hurdal-buskerud"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KL6Y-DPY",
+          "url": "https://www.familysearch.org/tree/person/details/KL6Y-DPY"
+        }
+      ]
+    },
+    {
+      "id": "thorsten-ruroden",
+      "name": "Thorsten Thompson Ruroden",
+      "shortName": "Thorsten Ruroden",
+      "monogram": "TR",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Gran, Oppland, NO",
+      "relationship": "Stephanie’s Maternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1856–1933",
+      "birthYear": 1856,
+      "deathYear": 1933,
+      "marriageYear": 1874,
+      "birth": "1856, Gran, Oppland, Norway",
+      "marriage": "28 Dec 1874, Gran, Oppland, Norway to Kirsti Andersdatter",
+      "death": "1933, Iowa",
+      "parents": "Christen Torstensen (b. 1828) & Anne Amundsdatter (b. 1831; climbs to Torsten Andersen 1788–1833, Gran)",
+      "spouseId": "kirsti-andersdatter",
+      "childId": "clara-ruroden",
+      "placeIds": [
+        "hurdal-buskerud",
+        "clermont-elgin"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LVRF-253",
+          "url": "https://www.familysearch.org/tree/person/details/LVRF-253"
+        }
+      ]
+    },
+    {
+      "id": "kirsti-andersdatter",
+      "name": "Kirsti \"Chersti\" (Andersdatter) Ruroden",
+      "shortName": "Kirsti Andersdatter",
+      "monogram": "KA",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Gran, Oppland, NO",
+      "relationship": "Stephanie’s Maternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1853–1929",
+      "birthYear": 1853,
+      "deathYear": 1929,
+      "birth": "1853, Gran, Oppland, Norway",
+      "death": "1929, Iowa",
+      "parents": "Anders Andersen Bolken Haug (1819–1899) & Marthe Olsdatter Haug (1822–1895; climbs to Ole Larsen Haug b. 1779, Gran)",
+      "spouseId": "thorsten-ruroden",
+      "childId": "clara-ruroden",
+      "placeIds": [
+        "hurdal-buskerud"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LY6G-V8V",
+          "url": "https://www.familysearch.org/tree/person/details/LY6G-V8V"
+        }
+      ]
+    },
+    {
+      "id": "dietrich-drews",
+      "name": "Dietrich Drews",
+      "shortName": "Dietrich Drews",
+      "monogram": "DD",
+      "gen": 6,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Cadenberge, Hanover",
+      "relationship": "Stephanie’s Paternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "m. 1850",
+      "birthYear": 1824,
+      "birthApprox": true,
+      "marriageYear": 1850,
+      "birth": "Cadenberge, Neuhaus an der Oste, Province of Hanover, Prussia",
+      "marriage": "18 May 1850, Cadenberge, Hanover to Anna Winter",
+      "parents": "Claus Drewes (b. 1767) & Adelheit Rugen (1778–1841)",
+      "spouseId": "anna-winter",
+      "childId": "henry-drewes",
+      "fatherId": "claus-drewes-1767",
+      "placeIds": [
+        "westersode"
+      ],
+      "bio": "Married Anna Winter in Cadenberge, Hanover—just 4 miles from Westersode, where the Köster & Ahrens ancestors of his future granddaughter-in-law Gertrude Koester originated!",
+      "sources": [
+        {
+          "label": "FamilySearch LYQX-QKF (5 sources incl. 1850 church book)",
+          "url": "https://www.familysearch.org/tree/person/details/LYQX-QKF"
+        }
+      ]
+    },
+    {
+      "id": "anna-winter",
+      "name": "Anna (Winter) Drews",
+      "shortName": "Anna Winter",
+      "monogram": "AW",
+      "gen": 6,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Cadenberge, Hanover",
+      "relationship": "Stephanie’s Paternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1825–1898",
+      "birthYear": 1825,
+      "deathYear": 1898,
+      "birth": "1825, Hanover, Germany",
+      "death": "1898, Fayette County, IA (bur. Eldorado)",
+      "parents": "Johann Hinrich Winters (b. 1798) & Anna C. Wolbern (b. 1798)",
+      "spouseId": "dietrich-drews",
+      "childId": "henry-drewes",
+      "placeIds": [
+        "westersode",
+        "eldorado"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L1GH-JHG",
+          "url": "https://www.familysearch.org/tree/person/details/L1GH-JHG"
+        }
+      ]
+    },
+    {
+      "id": "claus-drewes-1767",
+      "name": "Claus Drewes",
+      "shortName": "Claus Drewes (1767)",
+      "monogram": "CD",
+      "gen": 7,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Hanover (1767)",
+      "relationship": "Stephanie’s Paternal 4th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "b. 1767",
+      "birthYear": 1767,
+      "marriageYear": 1799,
+      "birth": "1767, Province of Hanover, Germany",
+      "marriage": "~1799, Germany to Adelheit Rugen (1778–1841)",
+      "childId": "dietrich-drews",
+      "placeIds": [
+        "westersode"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch G33Z-X83",
+          "url": "https://www.familysearch.org/tree/person/details/G33Z-X83"
+        }
+      ]
+    },
+    {
+      "id": "heinrich-ney",
+      "name": "Heinrich Ney",
+      "shortName": "Heinrich Ney",
+      "monogram": "HN",
+      "gen": 6,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Ney (Hanover → IA)",
+      "relationship": "Stephanie’s Paternal 3rd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1839–1907",
+      "birthYear": 1839,
+      "deathYear": 1907,
+      "marriageYear": 1865,
+      "birth": "1839, Germany",
+      "marriage": "1865, Germany to Rebecka Klindtward",
+      "death": "1907, Iowa",
+      "parents": "Frank Ney (b. 1800) & Katherina Meyer",
+      "spouseId": "rebecka-klindtward",
+      "childId": "adelaide-ney",
+      "placeIds": [
+        "westersode",
+        "eldorado"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KGCJ-Q1Z",
+          "url": "https://www.familysearch.org/tree/person/details/KGCJ-Q1Z"
+        }
+      ]
+    },
+    {
+      "id": "rebecka-klindtward",
+      "name": "Rebecka (Klindtward) Ney",
+      "shortName": "Rebecka Klindtward",
+      "monogram": "RK",
+      "gen": 6,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Klindtward (Germany)",
+      "relationship": "Stephanie’s Paternal 3rd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1841–1936",
+      "birthYear": 1841,
+      "deathYear": 1936,
+      "birth": "1841, Germany",
+      "death": "1936, Iowa (age 95)",
+      "parents": "Claus Klindtward & Ella Hoft",
+      "spouseId": "heinrich-ney",
+      "childId": "adelaide-ney",
+      "placeIds": [
+        "westersode",
+        "eldorado"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KGCJ-7S4",
+          "url": "https://www.familysearch.org/tree/person/details/KGCJ-7S4"
+        }
+      ]
+    },
+    {
+      "id": "julius-hannemann",
+      "name": "Julius Frederick E. Hannemann",
+      "shortName": "Julius Hannemann",
+      "monogram": "JH",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Hannemann (Germany → IA)",
+      "relationship": "Stephanie’s Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1841–1891",
+      "birthYear": 1841,
+      "deathYear": 1891,
+      "marriageYear": 1866,
+      "birth": "20 Sep 1841, Germany",
+      "marriage": "21 Apr 1866, Watertown, Jefferson County, WI to Fredericka Louisa Groth",
+      "death": "20 Dec 1891, Howard County, IA (bur. Howard Center Twp Cem., Cresco)",
+      "spouseId": "fredericka-groth",
+      "childId": "clara-hanneman",
+      "placeIds": [
+        "eldorado"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch GP33-966 (28 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/GP33-966"
+        }
+      ]
+    },
+    {
+      "id": "fredericka-groth",
+      "name": "Fredericka Louisa (Groth) Hannemann",
+      "shortName": "Fredericka Groth",
+      "monogram": "FG",
+      "gen": 5,
+      "ahn": 0,
+      "side": "spouse",
+      "line": "spouse",
+      "branch": "drewes-guyer",
+      "subline": "Groth (Pomerania → IA)",
+      "relationship": "Stephanie’s Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1842–1935",
+      "birthYear": 1842,
+      "deathYear": 1935,
+      "birth": "21 Jun 1842, Pomerania, Prussia, Germany",
+      "death": "12 May 1935, Eldorado, Fayette County, IA (age 92; bur. Cresco, IA)",
+      "parents": "Johann Frederick William Groth (1812–1878) & Caroline Frederica Lowisa Goetsch (1816–1883)",
+      "spouseId": "julius-hannemann",
+      "childId": "clara-hanneman",
+      "placeIds": [
+        "zirkwitz",
+        "eldorado"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 2CB5-24X (29 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/2CB5-24X"
+        }
+      ]
+    },
+    {
+      "id": "louis-fred-pagel",
+      "name": "Louis Fred Pagel",
+      "shortName": "Louis Pagel",
+      "monogram": "LP",
+      "gen": 4,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Pagel (KS → Shell Rock)",
+      "relationship": "Julie’s Paternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1872–1955",
+      "birthYear": 1872,
+      "deathYear": 1955,
+      "marriageYear": 1901,
+      "birth": "1872, Holton, Jackson County, KS",
+      "marriage": "5 Mar 1901, Jackson Twp, Butler County, IA to Alice Harms Poppen",
+      "death": "1955, Iowa (bur. Riverside Cem., Shell Rock Twp, Butler Co., IA)",
+      "parents": "Carl Pagel (1840 Mecklenburg) & Christina Debower (1841–1891)",
+      "spouseId": "alice-poppen",
+      "childId": "carl-pagel",
+      "fatherId": "carl-pagel-1840",
+      "motherId": "christina-debower",
+      "placeIds": [
+        "holton-ks",
+        "nashua-waverly-ia"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LT2S-741 (33 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LT2S-741"
+        }
+      ]
+    },
+    {
+      "id": "alice-poppen",
+      "name": "Alice Harms (Poppen) Pagel",
+      "shortName": "Alice Poppen",
+      "monogram": "AP",
+      "gen": 4,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Poppen (East Frisia)",
+      "relationship": "Julie’s Paternal Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1874–1961",
+      "birthYear": 1874,
+      "deathYear": 1961,
+      "birth": "1874, Oldeborg, Aurich, East Frisia, Germany (imm. 1882/83)",
+      "death": "1961, Iowa (bur. Riverside Cem., Shell Rock Twp, Butler Co., IA)",
+      "parents": "Harm Frerichs Ubben Poppen & Rolfken G. Tieken",
+      "spouseId": "louis-fred-pagel",
+      "childId": "carl-pagel",
+      "fatherId": "harm-poppen",
+      "motherId": "rolfken-tieken",
+      "placeIds": [
+        "aurich-ostfriesland",
+        "nashua-waverly-ia"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch G971-JW8 (32 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/G971-JW8"
+        }
+      ]
+    },
+    {
+      "id": "carl-pagel-1840",
+      "name": "Carl Pagel",
+      "shortName": "Carl Pagel (1840)",
+      "monogram": "CP",
+      "gen": 5,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Mecklenburg → WI → KS",
+      "relationship": "Julie’s Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1840–1915",
+      "birthYear": 1840,
+      "deathYear": 1915,
+      "marriageYear": 1870,
+      "birth": "6 Aug 1840, Mecklenburg, Prussia (imm. 1867 to Madison, WI)",
+      "death": "26 Apr 1915, Holton, Jackson County, KS (age 74)",
+      "spouseId": "christina-debower",
+      "childId": "louis-fred-pagel",
+      "placeIds": [
+        "zidderich-mecklenburg",
+        "holton-ks"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LT29-YKN (15 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LT29-YKN"
+        }
+      ]
+    },
+    {
+      "id": "christina-debower",
+      "name": "Christina (Debower) Pagel",
+      "shortName": "Christina Debower",
+      "monogram": "CD",
+      "gen": 5,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Debower (KS)",
+      "relationship": "Julie’s Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1841–1891",
+      "birthYear": 1841,
+      "deathYear": 1891,
+      "birth": "1841",
+      "death": "1891",
+      "spouseId": "carl-pagel-1840",
+      "childId": "louis-fred-pagel",
+      "placeIds": [
+        "holton-ks"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L1ZJ-6LV",
+          "url": "https://www.familysearch.org/tree/person/details/L1ZJ-6LV"
+        }
+      ]
+    },
+    {
+      "id": "harm-poppen",
+      "name": "Harm Frerichs Ubben Poppen",
+      "shortName": "Harm Poppen",
+      "monogram": "HP",
+      "gen": 5,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Engerhafe, East Frisia",
+      "relationship": "Julie’s Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1841–1905",
+      "birthYear": 1841,
+      "deathYear": 1905,
+      "birth": "1841, Engerhafe, Aurich, Hanover (East Frisia)",
+      "death": "1905",
+      "parents": "Folkert Ubben Poppen (1806–1866) & Foolke Harms Groenewold (1809–1893, m. 22 Jul 1838 Engerhafe, Aurich)",
+      "spouseId": "rolfken-tieken",
+      "childId": "alice-poppen",
+      "placeIds": [
+        "aurich-ostfriesland"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LRCH-DT5",
+          "url": "https://www.familysearch.org/tree/person/details/LRCH-DT5"
+        }
+      ]
+    },
+    {
+      "id": "rolfken-tieken",
+      "name": "Rolfken G. (Tieken) Poppen",
+      "shortName": "Rolfken Tieken",
+      "monogram": "RT",
+      "gen": 5,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "East Frisia",
+      "relationship": "Julie’s Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1842–1910",
+      "birthYear": 1842,
+      "deathYear": 1910,
+      "birth": "1842, East Frisia, Germany",
+      "death": "1910",
+      "parents": "Wilm Jacobs Feÿken & Assel Eden",
+      "spouseId": "harm-poppen",
+      "childId": "alice-poppen",
+      "placeIds": [
+        "aurich-ostfriesland"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch G971-YDZ",
+          "url": "https://www.familysearch.org/tree/person/details/G971-YDZ"
+        }
+      ]
+    },
+    {
+      "id": "george-juergens",
+      "name": "George Juergens",
+      "shortName": "George Juergens",
+      "monogram": "GJ",
+      "gen": 4,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Viktorbur, East Frisia",
+      "relationship": "Julie’s Paternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1884–1958",
+      "birthYear": 1884,
+      "deathYear": 1958,
+      "marriageYear": 1907,
+      "birth": "16 Mar 1884, Viktorbur, Amt Aurich, East Frisia, Germany (imm. 1905)",
+      "marriage": "6 Jun 1907, Pleasant Valley, Grundy County, IA to Jennie Weichers",
+      "death": "2 Dec 1958, Greene, Butler County, IA (bur. Clarksville, IA)",
+      "parents": "Juergen Arends Juergens (b. 1838) & Christina Gerdes Geerdes (b. 1846, m. 1874 Visquard, Emden)",
+      "spouseId": "jennie-weichers",
+      "childId": "anna-jurgens",
+      "placeIds": [
+        "aurich-ostfriesland",
+        "nashua-waverly-ia"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LD6Q-YVM (36 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LD6Q-YVM"
+        }
+      ]
+    },
+    {
+      "id": "jennie-weichers",
+      "name": "Jennie (Weichers) Juergens",
+      "shortName": "Jennie Weichers",
+      "monogram": "JW",
+      "gen": 4,
+      "ahn": 0,
+      "side": "pagel",
+      "line": "pagel",
+      "branch": "pagel-oleson",
+      "subline": "Weichers (East Frisia)",
+      "relationship": "Julie’s Paternal Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1887–1944",
+      "birthYear": 1887,
+      "deathYear": 1944,
+      "birth": "1887, Iowa / East Frisia",
+      "death": "1944, Butler County, IA",
+      "parents": "Jann Peters Weichers (1845–1926) & Anka Annie Johnson (1851–1900, m. 1872 Hesel, Leer; climbs to Jan Ubben Janssen Seehusen 1793–1865, Strackholt, Aurich)",
+      "spouseId": "george-juergens",
+      "childId": "anna-jurgens",
+      "placeIds": [
+        "aurich-ostfriesland",
+        "nashua-waverly-ia"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LDXR-PZZ",
+          "url": "https://www.familysearch.org/tree/person/details/LDXR-PZZ"
+        }
+      ]
+    },
+    {
+      "id": "john-albert-miller",
+      "name": "John Albert Miller",
+      "shortName": "John A. Miller",
+      "monogram": "JM",
+      "gen": 4,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Miller (AR → OK)",
+      "relationship": "Garry Jr.’s Maternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1873–1948",
+      "birthYear": 1873,
+      "deathYear": 1948,
+      "marriageYear": 1895,
+      "birth": "1873",
+      "marriage": "22 Dec 1895, Carter County, OK to Cora Elizabeth Lydick",
+      "death": "1948",
+      "parents": "Hiram Rountree Miller (1849–1921) & Sarah Lavisa Daugherty (1849–1910, m. 1869 Washington Co., AR; climbs to Joseph Dillard Miller Sr. 1795–1869)",
+      "spouseId": "cora-lydick",
+      "childId": "laverne-miller",
+      "placeIds": [
+        "holton-ks"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch K8Q3-X6G",
+          "url": "https://www.familysearch.org/tree/person/details/K8Q3-X6G"
+        }
+      ]
+    },
+    {
+      "id": "cora-lydick",
+      "name": "Cora Elizabeth (Lydick) Miller",
+      "shortName": "Cora Lydick",
+      "monogram": "CL",
+      "gen": 4,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Lydick / Gannon (OK)",
+      "relationship": "Garry Jr.’s Maternal Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1879–1970",
+      "birthYear": 1879,
+      "deathYear": 1970,
+      "birth": "1879",
+      "death": "1970",
+      "parents": "William Stevens Lydick (1854–1926) & Nancy Ellen Gannon (1859–1951)",
+      "spouseId": "john-albert-miller",
+      "childId": "laverne-miller",
+      "placeIds": [
+        "holton-ks"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch K8VC-F24",
+          "url": "https://www.familysearch.org/tree/person/details/K8VC-F24"
+        }
+      ]
+    },
+    {
+      "id": "alva-christmas",
+      "name": "Alva Earl Christmas",
+      "shortName": "Alva Christmas",
+      "monogram": "AC",
+      "gen": 4,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Christmas (Posey, IN)",
+      "relationship": "Garry Jr.’s Maternal Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1899–1973",
+      "birthYear": 1899,
+      "deathYear": 1973,
+      "marriageYear": 1918,
+      "birth": "1899, Indiana",
+      "marriage": "15 May 1918, Vanderburgh County, IN to Naomi Grigsby",
+      "death": "1973",
+      "parents": "William S. Christmas (1871–1935) & Mary Helen Bell (1873–1911; climbs to Isaac Thomas Christmas 1846–1888 & Robert James Bell 1814–1893)",
+      "spouseId": "naomi-grigsby",
+      "childId": "violet-christmas",
+      "placeIds": [
+        "poseyville-in"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LD2G-HLD",
+          "url": "https://www.familysearch.org/tree/person/details/LD2G-HLD"
+        }
+      ]
+    },
+    {
+      "id": "naomi-grigsby",
+      "name": "Naomi (Grigsby) Christmas",
+      "shortName": "Naomi Grigsby",
+      "monogram": "NG",
+      "gen": 4,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Grigsby (Gibson/Posey, IN)",
+      "relationship": "Garry Jr.’s Maternal Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1899–1985",
+      "birthYear": 1899,
+      "deathYear": 1985,
+      "birth": "1899, Indiana",
+      "death": "1985",
+      "parents": "John Franklin Grigsby (1855–1909) & Louisa Johnson (1856–1945; grandparents Bailey Grigsby 1834–1875 & Elizabeth Bryant 1833–1902)",
+      "spouseId": "alva-christmas",
+      "childId": "violet-christmas",
+      "placeIds": [
+        "poseyville-in"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LDLM-S8Q",
+          "url": "https://www.familysearch.org/tree/person/details/LDLM-S8Q"
+        }
+      ]
+    },
+    {
+      "id": "william-stenson-carter",
+      "name": "William Stenson Carter",
+      "shortName": "William Carter",
+      "monogram": "WC",
+      "gen": 5,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Carter (Marion Co., IL)",
+      "relationship": "Garry Jr.’s Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1874–1954",
+      "birthYear": 1874,
+      "deathYear": 1954,
+      "birth": "1874, Marion County, IL",
+      "death": "1954, Marion County, IL",
+      "parents": "George U. Carter (1850–1915) & Emily Frances Garrison (1849–1929)",
+      "spouseId": "katie-deadmond",
+      "childId": "charlie-carter",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KNXC-VXB",
+          "url": "https://www.familysearch.org/tree/person/details/KNXC-VXB"
+        }
+      ]
+    },
+    {
+      "id": "katie-deadmond",
+      "name": "Katie Belle (Deadmond) Carter",
+      "shortName": "Katie Deadmond",
+      "monogram": "KD",
+      "gen": 5,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Deadmond (Marion Co., IL)",
+      "relationship": "Garry Jr.’s Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1878–1970",
+      "birthYear": 1878,
+      "deathYear": 1970,
+      "birth": "1878, Marion County, IL",
+      "death": "1970",
+      "parents": "Andrew Jackson Deadmond (1845–1938) & Sarah Catherine Arrowsmith (1853–1917; climbs to Joseph Deadmond 1811–1879 & John Arrowsmith 1811–1898)",
+      "spouseId": "william-stenson-carter",
+      "childId": "charlie-carter",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch PSFH-CRX",
+          "url": "https://www.familysearch.org/tree/person/details/PSFH-CRX"
+        }
+      ]
+    },
+    {
+      "id": "robert-douglas-williams",
+      "name": "Robert Douglas Williams",
+      "shortName": "Robert Williams",
+      "monogram": "RW",
+      "gen": 5,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Williams (Marion Co., IL)",
+      "relationship": "Garry Jr.’s Paternal 2nd Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1880–1963",
+      "birthYear": 1880,
+      "deathYear": 1963,
+      "marriageYear": 1899,
+      "birth": "1880, Illinois",
+      "marriage": "1 Mar 1899, Decatur, Macon County, IL to Myrtle Florence Deadmond",
+      "death": "1963",
+      "parents": "Phillip Allen Williams (1853–1938) & Sarah Frances Day (1857–1929; climbs to John J. Williams 1812–1876 & Mary Ann Brashear 1818–1895)",
+      "spouseId": "myrtle-deadmond",
+      "childId": "fannie-williams",
+      "placeIds": [
+        "centralia-il"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch 249F-2BD",
+          "url": "https://www.familysearch.org/tree/person/details/249F-2BD"
+        }
+      ]
+    },
+    {
+      "id": "myrtle-deadmond",
+      "name": "Myrtle Florence (Deadmond) Williams",
+      "shortName": "Myrtle Deadmond",
+      "monogram": "MD",
+      "gen": 5,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Deadmond / Day (VA → IL)",
+      "relationship": "Garry Jr.’s Paternal 2nd Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1881–1958",
+      "birthYear": 1881,
+      "deathYear": 1958,
+      "birth": "1881, Marion County, IL",
+      "death": "1958",
+      "parents": "Thomas Jefferson Deadmond (1844–1919) & Ella Louisa Day (1851–1884; maternal grandfather Arthur L. Day m. 1849 Fauquier Co., VA)",
+      "spouseId": "robert-douglas-williams",
+      "childId": "fannie-williams",
+      "placeIds": [
+        "centralia-il",
+        "albemarle-va"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch KC13-2QL",
+          "url": "https://www.familysearch.org/tree/person/details/KC13-2QL"
+        }
+      ]
+    },
+    {
+      "id": "peyton-randolph",
+      "name": "Peyton Randolph",
+      "shortName": "Peyton Randolph",
+      "monogram": "PR",
+      "gen": 8,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Randolph (VA → TN)",
+      "relationship": "Garry Jr.’s Paternal 5th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1760–1851",
+      "birthYear": 1760,
+      "deathYear": 1851,
+      "marriageYear": 1791,
+      "birth": "1760, Albemarle County, VA",
+      "marriage": "~1791, Albemarle County, VA to Elizabeth Lawson",
+      "death": "1851 (age 91)",
+      "parents": "Thomas Randolph (1740–1815) & Jane Gentry (1746–1814)",
+      "spouseId": "elizabeth-lawson",
+      "childId": "william-randolph",
+      "fatherId": "thomas-randolph-1740",
+      "placeIds": [
+        "albemarle-va",
+        "bledsoe-tn"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch LY29-DMV",
+          "url": "https://www.familysearch.org/tree/person/details/LY29-DMV"
+        }
+      ]
+    },
+    {
+      "id": "elizabeth-lawson",
+      "name": "Elizabeth (Lawson) Randolph",
+      "shortName": "Elizabeth Lawson",
+      "monogram": "EL",
+      "gen": 8,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Lawson (Albemarle, VA)",
+      "relationship": "Garry Jr.’s Paternal 5th Great-Grandmother",
+      "confidence": "Confirmed",
+      "years": "1768–1810",
+      "birthYear": 1768,
+      "deathYear": 1810,
+      "birth": "1768, Virginia",
+      "death": "1810",
+      "parents": "Thomas Lawson (1745–1804) & Mary Varley (1741–1812)",
+      "spouseId": "peyton-randolph",
+      "childId": "william-randolph",
+      "placeIds": [
+        "albemarle-va"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch P3GY-NL3",
+          "url": "https://www.familysearch.org/tree/person/details/P3GY-NL3"
+        }
+      ]
+    },
+    {
+      "id": "thomas-randolph-1740",
+      "name": "Thomas Randolph",
+      "shortName": "Thomas Randolph",
+      "monogram": "TR",
+      "gen": 9,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Albemarle Co., VA",
+      "relationship": "Garry Jr.’s Paternal 6th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1740–1815",
+      "birthYear": 1740,
+      "deathYear": 1815,
+      "birth": "1740, Virginia",
+      "marriage": "Married Jane Gentry (1746–1814)",
+      "death": "1815",
+      "parents": "Henry Randolph (1710–1778) & Mary Woodson (1723–1752)",
+      "childId": "peyton-randolph",
+      "fatherId": "henry-randolph-1710",
+      "placeIds": [
+        "albemarle-va"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L759-N5X",
+          "url": "https://www.familysearch.org/tree/person/details/L759-N5X"
+        }
+      ]
+    },
+    {
+      "id": "henry-randolph-1710",
+      "name": "Henry Randolph",
+      "shortName": "Henry Randolph",
+      "monogram": "HR",
+      "gen": 10,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "England → Albemarle, VA",
+      "relationship": "Garry Jr.’s Paternal 7th Great-Grandfather",
+      "confidence": "Confirmed",
+      "years": "1710–1778",
+      "birthYear": 1710,
+      "deathYear": 1778,
+      "marriageYear": 1740,
+      "birth": "1710, England (likely arrived Maryland ~1728–1732 as 'Henry Randol')",
+      "marriage": "1740, Henrico County, VA to Mary Woodson (1723–1752, daughter of John Lewis Woodson 1685–1746)",
+      "death": "Aug 1778, Albemarle County, VA",
+      "childId": "thomas-randolph-1740",
+      "brickWall": "randolph-england",
+      "placeIds": [
+        "norwich-england",
+        "albemarle-va"
+      ],
+      "bio": "Confirmed Albemarle County, Virginia patriarch (21 sources on FamilySearch). Note: DNA and documentation prove he is NOT related to the Turkey Island Virginia Randolphs, and his English parents remain unproven.",
+      "sources": [
+        {
+          "label": "FamilySearch LBCQ-68J (21 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/LBCQ-68J"
+        }
+      ]
+    },
+    {
+      "id": "john-creed-1752",
+      "name": "John Creed",
+      "shortName": "John Creed",
+      "monogram": "JC",
+      "gen": 8,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Creed (VA → TN)",
+      "relationship": "Garry Jr.’s Paternal 5th Great-Grandfather",
+      "confidence": "Probable",
+      "years": "1752–1805",
+      "birthYear": 1752,
+      "deathYear": 1805,
+      "birth": "1752, Virginia",
+      "death": "1805, Hawkins County, TN",
+      "parents": "Matthew Creed (1722–1799) & Margaret McKinney (1722–1798)",
+      "spouseId": "rebecca-smith-creed",
+      "childId": "robert-creed",
+      "fatherId": "matthew-creed-1722",
+      "placeIds": [
+        "albemarle-va",
+        "bledsoe-tn"
+      ],
+      "matchNote": "Marked Probable because son Robert Creed (LY39-GCZ) currently has 0 attached primary sources linking him to John Creed.",
+      "sources": [
+        {
+          "label": "FamilySearch LCPN-LL3",
+          "url": "https://www.familysearch.org/tree/person/details/LCPN-LL3"
+        }
+      ]
+    },
+    {
+      "id": "rebecca-smith-creed",
+      "name": "Rebecca (Smith) Creed",
+      "shortName": "Rebecca Smith",
+      "monogram": "RS",
+      "gen": 8,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Smith (TN)",
+      "relationship": "Garry Jr.’s Paternal 5th Great-Grandmother",
+      "confidence": "Probable",
+      "years": "d. 1836",
+      "birthYear": 1758,
+      "deathYear": 1836,
+      "birthApprox": true,
+      "death": "1836",
+      "spouseId": "john-creed-1752",
+      "childId": "robert-creed",
+      "placeIds": [
+        "bledsoe-tn"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch PS1N-5JJ",
+          "url": "https://www.familysearch.org/tree/person/details/PS1N-5JJ"
+        }
+      ]
+    },
+    {
+      "id": "matthew-creed-1722",
+      "name": "Matthew Creed",
+      "shortName": "Matthew Creed",
+      "monogram": "MC",
+      "gen": 9,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Orange Co., VA (1722)",
+      "relationship": "Garry Jr.’s Paternal 6th Great-Grandfather",
+      "confidence": "Probable",
+      "years": "1722–1799",
+      "birthYear": 1722,
+      "deathYear": 1799,
+      "marriageYear": 1744,
+      "birth": "1722, Virginia",
+      "marriage": "1744, St. Thomas Parish, Orange County, VA to Margaret McKinney (1722–1798)",
+      "death": "1799",
+      "parents": "Matthew John Creed (1691 England – 1750 VA) & Elizabeth Hubbard (1683–1767)",
+      "childId": "john-creed-1752",
+      "fatherId": "matthew-john-creed-1691",
+      "placeIds": [
+        "albemarle-va"
+      ],
+      "sources": [
+        {
+          "label": "FamilySearch L4MM-7QQ",
+          "url": "https://www.familysearch.org/tree/person/details/L4MM-7QQ"
+        }
+      ]
+    },
+    {
+      "id": "matthew-john-creed-1691",
+      "name": "Matthew John Creed",
+      "shortName": "Matthew J. Creed",
+      "monogram": "MC",
+      "gen": 10,
+      "ahn": 0,
+      "side": "creed",
+      "line": "creed",
+      "branch": "creed-miller",
+      "subline": "Norwich, England → VA",
+      "relationship": "Garry Jr.’s Paternal 7th Great-Grandfather",
+      "confidence": "Probable",
+      "years": "1691–1750",
+      "birthYear": 1691,
+      "deathYear": 1750,
+      "marriageYear": 1710,
+      "birth": "27 Feb 1691, England (m. 12 Oct 1710 St. Mary at Coslany, Norwich, Norfolk, England to Elizabeth Hubbard)",
+      "death": "~1750, Caroline County, VA",
+      "parents": "Christopher Creed Jr. (1651–1739, Norwich) & Elizabeth Dandry; grandfather Christopher Creed (1618–1681, Charing, Kent, England)",
+      "childId": "matthew-creed-1722",
+      "placeIds": [
+        "norwich-england",
+        "albemarle-va"
+      ],
+      "bio": "English immigrant married in Norwich, Norfolk in 1710 who settled in Caroline County, Virginia. Marked Probable pending primary-source verification of the Robert Creed (1781) bridge.",
+      "sources": [
+        {
+          "label": "FamilySearch GXT7-9PP (5 sources)",
+          "url": "https://www.familysearch.org/tree/person/details/GXT7-9PP"
         }
       ]
     }
@@ -4457,6 +8466,118 @@ window.FAMILY_DATA = {
       "label": "Shell Rock, Nashua & Waverly, IA",
       "detail": "Carl & Anna Pagel, Duane & Janet (Oleson) Pagel (56 yrs in Nashua), and Greg & Julie Drewes (Waverly).",
       "category": "Pagel & Oleson"
+    },
+    {
+      "id": "kirchheim-baden",
+      "label": "Kirchheim / Heidelberg, Baden, Germany",
+      "category": "Gieser & Flatten",
+      "lat": 49.38,
+      "lng": 8.66,
+      "detail": "Gieser, Pfisterer, Ulrich & Deutsch lines in Heidelberg parishes (1635–1861)."
+    },
+    {
+      "id": "kappel-lolland",
+      "label": "Kappel, Lolland, Denmark",
+      "category": "Gieser & Flatten",
+      "lat": 54.78,
+      "lng": 11.03,
+      "detail": "Mary Olson's Danish ancestors (Olsen, Hvid, Rød) from 1625 to 1881."
+    },
+    {
+      "id": "fyresdal-telemark",
+      "label": "Fyresdal & Mo, Telemark, Norway",
+      "category": "Gieser & Flatten",
+      "lat": 59.18,
+      "lng": 8.09,
+      "detail": "Flatten, Flaten, Rønningen & Moen ancestral farms (1700–1871; bark Rjukan)."
+    },
+    {
+      "id": "hurdal-buskerud",
+      "label": "Hurdal, Nes & Gran, Norway",
+      "category": "Drewes & Guyer",
+      "lat": 60.41,
+      "lng": 10.65,
+      "detail": "Emma Nelson (Hurdal), Ole Christianson (Nes/Flå) & Clara Ruroden (Gran) (1766–1883)."
+    },
+    {
+      "id": "zidderich-mecklenburg",
+      "label": "Zidderich & Crivitz, Mecklenburg, Germany",
+      "category": "Grapes & Lamphiear",
+      "lat": 53.57,
+      "lng": 12.01,
+      "detail": "Bramow, Sommer, Schwader, Wittenberg & Pagel Mecklenburg homeland (1781–1891)."
+    },
+    {
+      "id": "neuendorf-pommern",
+      "label": "Neuendorf & Kolberg, Pomerania",
+      "category": "Eichmann & Horning",
+      "lat": 53.75,
+      "lng": 14.07,
+      "detail": "Horning (Ueckermünde) & Pierstorff (Kolberg-Körlin) lines (1742–1869)."
+    },
+    {
+      "id": "aurich-ostfriesland",
+      "label": "Aurich & Engerhafe, East Frisia, Germany",
+      "category": "Pagel & Oleson",
+      "lat": 53.47,
+      "lng": 7.48,
+      "detail": "Julie Pagel's Poppen, Juergens & Weichers ancestors (1793–1905)."
+    },
+    {
+      "id": "norwich-england",
+      "label": "Norwich, Norfolk, England",
+      "category": "Creed & Miller",
+      "lat": 52.63,
+      "lng": 1.3,
+      "detail": "Probable Creed (1651–1710) & Henry Randolph (1710) English roots."
+    },
+    {
+      "id": "grand-pre-acadia",
+      "label": "Grand-Pré, Acadia (Nova Scotia)",
+      "category": "Grapes & Lamphiear",
+      "lat": 45.1,
+      "lng": -64.31,
+      "detail": "French-Acadian Landry, Melanson & Doiron ancestors (1682–1755)."
+    },
+    {
+      "id": "new-london-ct",
+      "label": "Norwich & New London, Connecticut",
+      "category": "Grapes & Lamphiear",
+      "lat": 41.52,
+      "lng": -72.08,
+      "detail": "Colonial Lamphere & Wells ancestors (1708–1782)."
+    },
+    {
+      "id": "perquimans-nc",
+      "label": "Perquimans & Guilford Co., North Carolina",
+      "category": "Drewes & Guyer",
+      "lat": 36.18,
+      "lng": -76.47,
+      "detail": "Colonial Quaker Guyer, Perisho & Albertson ancestors (1710–1808)."
+    },
+    {
+      "id": "albemarle-va",
+      "label": "Albemarle & Orange Co., Virginia",
+      "category": "Creed & Miller",
+      "lat": 38.03,
+      "lng": -78.48,
+      "detail": "Henry & Peyton Randolph, Woodson & Probable Creed colonial Virginia roots (1710–1791)."
+    },
+    {
+      "id": "houston-mn",
+      "label": "Houston & Sheldon, Minnesota",
+      "category": "Gieser & Flatten",
+      "lat": 43.76,
+      "lng": -91.57,
+      "detail": "Norwegian-American Flatten & Moen settlement (1871–1949)."
+    },
+    {
+      "id": "holton-ks",
+      "label": "Holton, KS & Chelsea, OK",
+      "category": "Pagel & Oleson",
+      "lat": 39.46,
+      "lng": -95.74,
+      "detail": "Carl & Louis Pagel in Holton, KS (1872–1915) and Miller family in Chelsea, OK."
     }
   ],
   "placeNotes": {
@@ -4589,6 +8710,76 @@ window.FAMILY_DATA = {
       "title": "Shell Rock, Nashua & Waverly, Iowa",
       "era": "1934–2026",
       "summary": "Cedar Valley communities home to Carl & Anna (Jurgens) Pagel, Duane & Janet (Oleson) Pagel (married 56 years in Nashua), and Greg & Julie (Pagel) Drewes with sons Sean and Daniel in Waverly."
+    },
+    "kirchheim-baden": {
+      "title": "Kirchheim & Heidelberg, Baden, Germany",
+      "era": "1635–1861",
+      "summary": "German Protestant church books trace Arthur Gieser's paternal line—Gieser, Pfisterer, Ulrich, Ganzhorn & Deutsch—through Kirchheim, Heidelberg, Oftersheim, and Leimen all the way back to Peter Deutsch (1635–1724)."
+    },
+    "kappel-lolland": {
+      "title": "Kappel, Lolland Island, Denmark",
+      "era": "1625–1881",
+      "summary": "Home to Arthur Gieser's Danish mother Mary Olson and her Olsen, Hvid, Drage, and Rød ancestors—reaching Niels Rød (b. 1625), the earliest documented person in the archive."
+    },
+    "fyresdal-telemark": {
+      "title": "Fyresdal, Mo & Kviteseid, Telemark, Norway",
+      "era": "1700–1871",
+      "summary": "Mountain parishes of Telemark where Emma Flatten's Flaten, Rønningen, Fossås, and Moen ancestors farmed for centuries before sailing to America on the bark Rjukan (1871) and via Quebec (1865)."
+    },
+    "hurdal-buskerud": {
+      "title": "Hurdal (Akershus), Nes (Buskerud) & Gran (Oppland), Norway",
+      "era": "1766–1883",
+      "summary": "Three distinct Norwegian parish clusters behind Stephanie's maternal line: Emma Nelson in Hurdal, Ole Christianson's Grimsgaard/Wold kin in Nes & Flå, and Clara Ruroden's family in Gran."
+    },
+    "zidderich-mecklenburg": {
+      "title": "Zidderich, Crivitz & Groß Trebbow, Mecklenburg-Schwerin",
+      "era": "1781–1891",
+      "summary": "Northern German duchy uniting Isadora Bramow's Bramow & Sommer lines (1891 Hamburg voyage on Rhaetia), Frances Horning's Schwader & Wittenberg lines, and Julie's great-great-grandfather Carl Pagel (b. 1840)."
+    },
+    "neuendorf-pommern": {
+      "title": "Neuendorf (Ueckermünde) & Kolberg, Pomerania",
+      "era": "1742–1869",
+      "summary": "Baltic Pomeranian parishes of Frances Horning's paternal Hörning/Weide/Kliefot line (1759–1869) and maternal Pierstorff/Pless ancestors (1742–1823)."
+    },
+    "aurich-ostfriesland": {
+      "title": "Aurich, Engerhafe & Viktorbur, East Frisia, Germany",
+      "era": "1793–1905",
+      "summary": "North Sea coastal homeland of Julie (Pagel) Drewes's Poppen, Juergens, and Weichers ancestors—tracing back to 1793 before settling Butler County, Iowa."
+    },
+    "norwich-england": {
+      "title": "Norwich, Norfolk & Kent, England",
+      "era": "1618–1728",
+      "summary": "English origins of Henry Randolph (b. 1710 England → Albemarle, VA) and the Probable Matthew John Creed (m. 1710 Norwich) lineage."
+    },
+    "grand-pre-acadia": {
+      "title": "Grand-Pré, Acadia (Nova Scotia, Canada)",
+      "era": "1682–1755",
+      "summary": "Historic French-Acadian parish of Saint-Charles-des-Mines where Jean Baptiste Landry & Madeleine Melanson married in 1714—ancestors of Chester Grapes via Ambrose Lamphiear's mother Mehitabel Landrey."
+    },
+    "new-london-ct": {
+      "title": "Norwich & New London, Connecticut",
+      "era": "1708–1782",
+      "summary": "Colonial New England home of Solomon Lamphere (1708–1782), Mary Matilda Hewit Palmer, and Capt. Joseph Wells Sr. (1726–1819)."
+    },
+    "perquimans-nc": {
+      "title": "Perquimans & Guilford Counties, North Carolina",
+      "era": "1710–1808",
+      "summary": "Colonial Quaker meetings (Perquimans & Deep River) where Stephanie's Guyer, Perisho, Albertson, and Bundy ancestors worshipped from 1710 before migrating to Indiana, Illinois, and Iowa."
+    },
+    "albemarle-va": {
+      "title": "Albemarle, Orange & Fauquier Counties, Virginia",
+      "era": "1710–1849",
+      "summary": "Colonial Virginia roots of Garry Creed's confirmed Randolph & Woodson lines (Henry Randolph 1710–1778), Probable Creed line (Matthew Creed m. 1744 Orange Co.), and Arthur L. Day (m. 1849 Fauquier Co.)."
+    },
+    "houston-mn": {
+      "title": "Houston & Sheldon, Houston County, Minnesota",
+      "era": "1871–1949",
+      "summary": "Driftless-area Minnesota valley where Telemark immigrants Ole Tarjesen Flaten and Ole Olsen Moen settled and where Emma Anderena Flatten was born in 1891."
+    },
+    "holton-ks": {
+      "title": "Holton, Kansas & Chelsea, Oklahoma",
+      "era": "1870–1940",
+      "summary": "Plains frontier stops for Carl & Louis Pagel (Holton, KS, 1872–1915) and LaVerne Albert Miller (born Chelsea, OK, 1919)."
     }
   },
   "migrationArcs": [
@@ -4762,9 +8953,147 @@ window.FAMILY_DATA = {
       "year": 1990,
       "label": "Dawn Drewes & Garry Creed Jr. unite the West Union Drewes and Grandview Creed lines in Center Point, IA",
       "era": "Modern"
+    },
+    {
+      "from": "kirchheim-baden",
+      "to": "austin",
+      "branch": "gieser-flatten",
+      "label": "Gieser (1861)"
+    },
+    {
+      "from": "kappel-lolland",
+      "to": "austin",
+      "branch": "gieser-flatten",
+      "label": "Olson (1881)"
+    },
+    {
+      "from": "fyresdal-telemark",
+      "to": "houston-mn",
+      "branch": "gieser-flatten",
+      "label": "Flatten & Moen (1865–71)"
+    },
+    {
+      "from": "houston-mn",
+      "to": "austin",
+      "branch": "gieser-flatten",
+      "label": "Emma Flatten"
+    },
+    {
+      "from": "hurdal-buskerud",
+      "to": "clermont-elgin",
+      "branch": "drewes-guyer",
+      "label": "Nelson & Christianson (1870s–83)"
+    },
+    {
+      "from": "perquimans-nc",
+      "to": "west-union",
+      "branch": "drewes-guyer",
+      "label": "Quaker Guyer (1710–1861)"
+    },
+    {
+      "from": "zidderich-mecklenburg",
+      "to": "manchester",
+      "branch": "grapes-bramow",
+      "label": "Bramow & Sommer (1888–91)"
+    },
+    {
+      "from": "neuendorf-pommern",
+      "to": "salem-sf",
+      "branch": "eichmann-horning",
+      "label": "Horning (1869)"
+    },
+    {
+      "from": "grand-pre-acadia",
+      "to": "galena",
+      "branch": "grapes-bramow",
+      "label": "Acadian Landry (1755–1848)"
+    },
+    {
+      "from": "new-london-ct",
+      "to": "galena",
+      "branch": "grapes-bramow",
+      "label": "Lamphere (1708–1848)"
+    },
+    {
+      "from": "aurich-ostfriesland",
+      "to": "nashua-waverly-ia",
+      "branch": "pagel-oleson",
+      "label": "Poppen & Juergens (1882–1905)"
+    },
+    {
+      "from": "zidderich-mecklenburg",
+      "to": "holton-ks",
+      "branch": "pagel-oleson",
+      "label": "Carl Pagel (1867)"
+    },
+    {
+      "from": "holton-ks",
+      "to": "nashua-waverly-ia",
+      "branch": "pagel-oleson",
+      "label": "Louis Pagel (1901)"
+    },
+    {
+      "from": "norwich-england",
+      "to": "albemarle-va",
+      "branch": "creed-miller",
+      "label": "Randolph & Creed (1710–32)"
+    },
+    {
+      "from": "albemarle-va",
+      "to": "bledsoe-tn",
+      "branch": "creed-miller",
+      "label": "Randolph & Creed (1791–1820)"
     }
   ],
   "timelineEvents": [
+    {
+      "year": 1625,
+      "lead": "1625–1881",
+      "title": "Kappel, Lolland Island, Denmark",
+      "detail": "Niels Rød (b. 1625) begins seven documented Danish generations on Lolland culminating in Mary (Olson) Gieser.",
+      "placeId": "kappel-lolland",
+      "branch": "gieser-flatten"
+    },
+    {
+      "year": 1635,
+      "lead": "1635–1861",
+      "title": "Kirchheim & Heidelberg, Baden, Germany",
+      "detail": "German Protestant church books trace Peter Deutsch (1635) and Philipp Gieser (1655) across Heidelberg parishes to Johann Jakob Gieser.",
+      "placeId": "kirchheim-baden",
+      "branch": "gieser-flatten"
+    },
+    {
+      "year": 1699,
+      "lead": "1682–1755",
+      "title": "Grand-Pré, Acadia & New London, Connecticut",
+      "detail": "Jean Baptiste Landry marries Madeleine Melanson at Saint-Charles-des-Mines (1714), while Solomon Lamphere (1708) anchors colonial Connecticut.",
+      "placeId": "grand-pre-acadia",
+      "branch": "grapes-bramow"
+    },
+    {
+      "year": 1700,
+      "lead": "1700–1871",
+      "title": "Fyresdal & Mo, Telemark, Norway",
+      "detail": "Generations of Flaten, Rønningen, and Moen farmers in Telemark before sailing to Minnesota on the bark Rjukan (1871).",
+      "placeId": "fyresdal-telemark",
+      "branch": "gieser-flatten"
+    },
+    {
+      "year": 1710,
+      "lead": "1710–1808",
+      "title": "Perquimans Quaker Meeting, North Carolina & Albemarle, Virginia",
+      "detail": "John Guyer I (1710, NC) establishes Stephanie's Quaker Guyer root while Henry Randolph (1710 England → VA) anchors Garry's Virginia line.",
+      "placeId": "perquimans-nc",
+      "branch": "drewes-guyer"
+    },
+    {
+      "year": 1742,
+      "lead": "1742–1891",
+      "title": "Mecklenburg-Schwerin & Ueckermünde, Pomerania",
+      "detail": "Horning, Pierstorff, Schwader, Bramow, and Sommer ancestors live across Mecklenburg and Baltic Pomerania before emigrating to Iowa and South Dakota.",
+      "placeId": "zidderich-mecklenburg",
+      "branch": "grapes-bramow"
+    },
     {
       "year": 1754,
       "endYear": 1882,
@@ -4773,6 +9102,22 @@ window.FAMILY_DATA = {
       "detail": "Four generations of Webers, Riebes, and Jahnkes live in Zirkwitz, Sellin, Schruptow, and Küssin.",
       "placeId": "zirkwitz",
       "branch": "penning-weber"
+    },
+    {
+      "year": 1766,
+      "lead": "1766–1883",
+      "title": "Hurdal, Nes & Gran, Norway → Fayette County, IA",
+      "detail": "Norwegian ancestors of Emma Nelson, Ole Christianson, and Clara Ruroden bridge eastern Norway and Clermont, Iowa.",
+      "placeId": "hurdal-buskerud",
+      "branch": "drewes-guyer"
+    },
+    {
+      "year": 1793,
+      "lead": "1793–1905",
+      "title": "Aurich & Engerhafe, East Frisia → Butler County, IA",
+      "detail": "Julie (Pagel) Drewes's Poppen, Juergens, and Weichers ancestors emigrate from East Frisia to Shell Rock and Greene, Iowa.",
+      "placeId": "aurich-ostfriesland",
+      "branch": "pagel-oleson"
     },
     {
       "year": 1815,
@@ -4966,44 +9311,40 @@ window.FAMILY_DATA = {
   ],
   "historicalEras": [
     {
-      "year": 1756,
-      "label": "Seven Years’ War"
+      "year": 1648,
+      "label": "Peace of Westphalia"
     },
     {
-      "year": 1789,
-      "label": "U.S. Constitution"
+      "year": 1714,
+      "label": "Grand-Pré Acadia"
+    },
+    {
+      "year": 1776,
+      "label": "U.S. Independence"
     },
     {
       "year": 1848,
-      "label": "European Revolutions"
+      "label": "German Revolutions"
     },
     {
-      "year": 1861,
-      "label": "U.S. Civil War"
+      "year": 1865,
+      "label": "U.S. Civil War Ends"
     },
     {
       "year": 1883,
-      "label": "Eichman Arrival"
+      "label": "Dakota Homestead"
     },
     {
-      "year": 1914,
-      "label": "World War I"
+      "year": 1917,
+      "label": "WWI"
     },
     {
-      "year": 1929,
-      "label": "Great Depression"
-    },
-    {
-      "year": 1941,
-      "label": "World War II"
+      "year": 1945,
+      "label": "WWII Ends"
     },
     {
       "year": 1969,
       "label": "Apollo 11"
-    },
-    {
-      "year": 2000,
-      "label": "Millennium"
     }
   ],
   "conflicts": [
@@ -5247,76 +9588,12 @@ window.FAMILY_DATA = {
       "line": "paternal",
       "branch": "penning-weber",
       "surname": "Penning",
-      "personId": "peter-penning",
-      "title": "Peter Stanley Penning (Nov 1868 – 5 Jul 1924)",
-      "detail": "Buried Myrtle, MN, but parents and birthplace (US vs. Germany/Netherlands) are not on his public Find a Grave stub. Needs 1900/1910/1920 Freeborn Co. census + 1897 MN marriage certificate.",
+      "personId": "john-penning",
+      "title": "John Penning & Sophia (Parents of Peter Stanley Penning, b. Nov 1868 Germany)",
+      "detail": "FamilySearch LYDS-MD7 confirmed Peter was born in Germany and named parents John Penning & Sophia on his 1924 MN death record—the last remaining unlock is locating their exact German town (likely East Frisia / Hanover / Prussia) via an 1884–1887 passenger manifest or naturalization petition.",
       "recordsNeeded": [
-        "1900/1910/1920 Freeborn Co. Census",
-        "1897 MN Marriage Certificate"
-      ]
-    },
-    {
-      "id": "gieser",
-      "line": "paternal",
-      "branch": "gieser-flatten",
-      "surname": "Gieser",
-      "personId": "arthur-gieser",
-      "title": "Arthur Gieser (1 Feb 1902 – 8 Dec 1972)",
-      "detail": "Buried Grandview Cemetery, Austin, MN. Parents not indexed publicly. Needs 1910–1940 census + MN birth/death index.",
-      "recordsNeeded": [
-        "1910–1940 U.S. Census",
-        "MN Birth & Death Index"
-      ]
-    },
-    {
-      "id": "flatten",
-      "line": "paternal",
-      "branch": "gieser-flatten",
-      "surname": "Flatten",
-      "personId": "emma-flatten",
-      "title": "Emma Andrena Flatten (28 Sep 1891 – 30 Jan 1969)",
-      "detail": "Likely Norwegian-American Flatten/Flaten family in Mower/Freeborn Co., MN. Needs 1900/1910 census + marriage records to Anton Mythen and Arthur Gieser.",
-      "recordsNeeded": [
-        "1900/1910 MN Census",
-        "Mythen & Gieser Marriage Records"
-      ]
-    },
-    {
-      "id": "grapes",
-      "line": "maternal",
-      "branch": "grapes-bramow",
-      "surname": "Grapes",
-      "personId": "chester-grapes",
-      "title": "Chester Burdette Grapes (1 Sep 1909 – 20 Mar 1952)",
-      "detail": "Major progress: WikiTree links Chester (1909–1952) into the Delaware Co., IA → Salem, SD family of James Edward Grapes Sr. (1877–1948) & Augusta Ellen Lamphiear (1881–1911), extending 3 more generations back to Samuel Grapes (~1815, PA) and Wrandel Gray (Ontario). One 1910/1920 census image check will lock this Probable link to Confirmed.",
-      "recordsNeeded": [
-        "1910/1920 Census (Confirm Chester → James E. Grapes Sr.)"
-      ]
-    },
-    {
-      "id": "bramow",
-      "line": "maternal",
-      "branch": "grapes-bramow",
-      "surname": "Bramow",
-      "personId": "isadora-bramow",
-      "title": "Isadora Isabella Maria Bramow (18 Jul 1914 – 12 Feb 2009)",
-      "detail": "Strong lead: Hazel Bernice Marie Bramow (b. 1912, Beadle Co., SD; lived near Howard/Winfred, SD) was daughter of August C. Bramow & Sophia Brose (WikiTree Bramow-12), whose family came from Mecklenburg, Germany. Needs 1920/1930 census to confirm if Isadora is a younger sister or cousin.",
-      "recordsNeeded": [
-        "1920/1930 SD Census",
-        "WikiTree Bramow-12 Verification"
-      ]
-    },
-    {
-      "id": "horning",
-      "line": "maternal",
-      "branch": "eichmann-horning",
-      "surname": "Horning",
-      "personId": "frances-horning",
-      "title": "Frances Johana Horning (30 Aug 1894 – 18 Mar 1951)",
-      "detail": "Married in Canistota, McCook Co., SD (1911). Likely sister of Wilhelmina Horning (1890–1934, Greenland Twp, McCook Co.). Needs 1900/1910 McCook Co. census + SD marriage record.",
-      "recordsNeeded": [
-        "1900/1910 McCook Co. Census",
-        "1911 SD Marriage Record"
+        "1884–1887 Passenger Manifest",
+        "Freeborn Co. Naturalization"
       ]
     },
     {
@@ -5325,89 +9602,11 @@ window.FAMILY_DATA = {
       "branch": "eichmann-horning",
       "surname": "Eichmann",
       "personId": "ludwig-eichman",
-      "title": "Ludwig John Eichman (1852) & Ernestine Schultz (1857)",
-      "detail": "FamilySearch KCC2-ZDB leaves Ludwig’s parents unnamed, but reveals two brothers—Frederich J. and August Eichman—and confirms Ernestine was born May 1857. Checking Frederich & August’s U.S. death certificates plus FamilySearch’s \"Prussia, Brandenburg and Posen, Church Book Duplicates (1794–1874)\" for Gerzlow, Kreis Soldin will unlock Ludwig’s parents.",
+      "title": "Ludwig John Eichman's Parents (Gerzlow, Kreis Soldin, Brandenburg)",
+      "detail": "Brother Frederich J. Eichman's FamilySearch profile notes Gerzlow's church books were lost during WWII. Checking Frederich (1930 WI) and August's (1899 SD) death certificates or civil standesamt duplicates in Polish archives (Szukaj w Archiwach) is the best remaining path.",
       "recordsNeeded": [
-        "Brandenburg Church Book Duplicates (1794–1874)",
-        "Frederich & August Eichman Death Certs",
-        "1883 Baltimore Manifest"
-      ]
-    },
-    {
-      "id": "denmark",
-      "line": "paternal",
-      "branch": "hansen-andersen",
-      "surname": "Denmark",
-      "personId": "hans-christophersen",
-      "title": "Hans Christophersen (~1825) & Niels Andersen (~1838)",
-      "detail": "Danish parish books (Tybjerg, Præstø/Vordingborg) and Danish censuses (1834–1880) on Arkivalieronline/FamilySearch will push both Danish lines into the 1700s.",
-      "recordsNeeded": [
-        "Arkivalieronline Tybjerg Parish Books",
-        "1834–1880 Danish Censuses"
-      ]
-    },
-    {
-      "id": "guyer",
-      "line": "spouse",
-      "branch": "drewes-guyer",
-      "surname": "Guyer & Nelson",
-      "personId": "ethan-guyer-sr",
-      "title": "Ethan Grant Guyer (b. ~1864) & Emma Josephine Nelson (b. ~1876)",
-      "detail": "Farmed Dover Township, Fayette County, IA. WikiTree documents pioneer Ishmael Guyer & Mary (Bell) from Keighley, Yorkshire, England settling in Fayette, IA—checking the 1870/1880/1900 Fayette County censuses will test whether Ethan Grant Guyer descends from that Yorkshire line and reveal Emma Nelson’s parents.",
-      "recordsNeeded": [
-        "1870/1880/1900 Fayette Co., IA Census",
-        "Ethan & Emma Marriage Record"
-      ]
-    },
-    {
-      "id": "christianson",
-      "line": "spouse",
-      "branch": "drewes-guyer",
-      "surname": "Christianson",
-      "personId": "ole-christianson",
-      "title": "Ole Christianson (Clermont / Elgin, Fayette Co., IA)",
-      "detail": "Father of Mabel Etta (Guyer), Frances (Sperry), Thelma, and Ethan Christianson. Needs 1910/1920/1930 Fayette County census to confirm his wife’s maiden name, birth year, and Norwegian parish of origin (separate from the childless 1855 Gunder, IA Ole Christianson).",
-      "recordsNeeded": [
-        "1910/1920/1930 Fayette Co. Census",
-        "West Clermont Lutheran Parish Records"
-      ]
-    },
-    {
-      "id": "drewes-eldorado",
-      "line": "spouse",
-      "branch": "drewes-guyer",
-      "surname": "Drewes & Ney",
-      "personId": "henry-drewes",
-      "title": "Henry Drewes (b. ~1863) & Adelheid Ney (1867–1911)",
-      "detail": "Strong Eldorado lead: Claus Drewes (1857–1918, buried St. Peter’s, Eldorado) was son of German immigrants Dietrich Drews & Anna Winter (1825–1898) and married Catherine Ney. Henry named his children John Diedrich & Alta Anna—checking the 1880/1885 Fayette County census will confirm if Henry is Claus’s younger brother and unlock Dietrich & Anna Winter.",
-      "recordsNeeded": [
-        "1880/1885 Dover Twp Census",
-        "St. Peter’s Eldorado Parish Register"
-      ]
-    },
-    {
-      "id": "hanneman",
-      "line": "spouse",
-      "branch": "drewes-guyer",
-      "surname": "Hanneman",
-      "personId": "clara-hanneman",
-      "title": "Clara Annetta Hanneman (1877–1938)",
-      "detail": "Married Philip Henry Koester on 31 Dec 1903 in Howard County, IA. The 1903 Howard County marriage register image on FamilySearch will immediately name both of her parents.",
-      "recordsNeeded": [
-        "1903 Howard Co., IA Marriage Register",
-        "1880/1900 Howard Co. Census"
-      ]
-    },
-    {
-      "id": "pagel",
-      "line": "pagel",
-      "branch": "pagel-oleson",
-      "surname": "Pagel & Jurgens",
-      "personId": "carl-pagel",
-      "title": "Carl Pagel & Anna Jurgens (Shell Rock / Waverly, IA)",
-      "detail": "Parents of Duane (1934–2017) & Joseph Pagel (1939–2024). Checking the 1930/1940 Bremer & Butler County, Iowa censuses will immediately reveal their parents and likely Pomeranian/East Frisian roots.",
-      "recordsNeeded": [
-        "1930/1940 Bremer & Butler Co., IA Census"
+        "1930 WI Death Cert (Frederich)",
+        "Szukaj w Archiwach (Soldin)"
       ]
     },
     {
@@ -5416,53 +9615,55 @@ window.FAMILY_DATA = {
       "branch": "pagel-oleson",
       "surname": "Oleson",
       "personId": "janet-oleson",
-      "title": "Janet (Oleson) Pagel’s Parents (Nashua, IA)",
-      "detail": "Married Duane Pagel at St. John Lutheran Church, Nashua on 10 Apr 1960. The 1940/1950 Chickasaw County census or wedding notice will name her Oleson parents.",
+      "title": "Janet (Oleson) Pagel's Parents (Nashua, Chickasaw County, IA)",
+      "detail": "Carl Pagel & Anna Jurgens are now fully unlocked back to 1793 East Frisia & 1840 Mecklenburg! Next frontier on Julie's side: Janet Oleson's parents via the 1940/1950 Chickasaw Co. census or 10 Apr 1960 St. John Lutheran wedding notice.",
       "recordsNeeded": [
         "1940/1950 Chickasaw Co. Census",
         "1960 Nashua Wedding Notice"
       ]
     },
     {
-      "id": "miller-christmas",
+      "id": "creed-bridge",
       "line": "creed",
       "branch": "creed-miller",
-      "surname": "Miller & Christmas",
-      "personId": "laverne-miller",
-      "title": "LaVerne Miller & Violet Christmas (Poseyville, IN)",
-      "detail": "Raised nine children starting on the family farm in Poseyville, Posey County, Indiana. The 1930/1940 Posey County census will unlock both the Miller and distinctive Indiana Christmas lines.",
+      "surname": "Creed (SC–TN)",
+      "personId": "robert-creed",
+      "title": "Robert Creed (1781 SC – 1833 TX) Primary-Source Bridge",
+      "detail": "FamilySearch connects Capt. James Henderson Creed Sr. (1827 TN) up through Robert Creed (LY39-GCZ) into Orange Co., VA & 1710 Norwich, England—but Robert's profile currently has 0 attached sources. A Tennessee probate, land deed, or 1830 census check will lock this Probable colonial/English chain to Confirmed.",
       "recordsNeeded": [
-        "1930/1940 Posey Co., IN Census"
+        "1820/1830 TN Census",
+        "Bledsoe / Hawkins Probate"
       ]
     },
     {
-      "id": "carter-williams",
+      "id": "randolph-england",
       "line": "creed",
       "branch": "creed-miller",
-      "surname": "Carter & Williams",
-      "personId": "charlie-carter",
-      "title": "Charlie Carter & Fannie Williams (Salem, Marion Co., IL)",
-      "detail": "Parents of Donna Earline Carter (b. 3 Nov 1925, Salem, IL). The 1930 Marion County, Illinois census will name their birth states and unlock their parents.",
+      "surname": "Randolph",
+      "personId": "henry-randolph-1710",
+      "title": "Henry Randolph (1710 England – 1778 Albemarle, VA) English Parish",
+      "detail": "Confirmed to Albemarle County, VA (21 sources), with DNA proving he is distinct from the Turkey Island Randolphs. Maryland 1728–1732 indentured arrival records ('Henry Randol') are the key lead to his English parish.",
       "recordsNeeded": [
-        "1930 Marion Co., IL Census"
+        "1728–1732 MD Arrival Records",
+        "Y-DNA Randolph Study"
       ]
     }
   ],
   "topUnlocks": [
     {
       "num": "01",
-      "title": "Unlock Primary Census & Immigration Scans",
-      "detail": "A free FamilySearch or Ancestry login opens 1880–1930 U.S. census images, state birth/marriage certificates, and the 1883 Baltimore passenger list."
+      "title": "Find Peter Stanley Penning's German Village",
+      "detail": "Now that FamilySearch confirmed Peter was born Nov 1868 in Germany to John Penning & Sophia, checking Freeborn Co. naturalization declarations will pinpoint his exact German parish."
     },
     {
       "num": "02",
-      "title": "Verify Peter Penning & Arthur Gieser Birthplaces",
-      "detail": "Any family Bible notes or birthplaces for Peter Stanley Penning (1868–1924) and Arthur Gieser (1902–1972) immediately unlock two Gen 4–5 walls."
+      "title": "Verify Robert Creed's 1781 SC–TN Bridge",
+      "detail": "Confirming one primary record for Robert Creed (LY39-GCZ) upgrades Garry's entire Virginia & 1710 Norwich, England Creed chain from Probable to Confirmed."
     },
     {
       "num": "03",
-      "title": "Test the Bramow Mecklenburg Connection",
-      "detail": "Confirming Isadora Bramow’s parents tests whether she connects directly to the August C. Bramow & Sophia Brose cluster in Benton Co., IA / Beadle Co., SD."
+      "title": "Unlock Janet (Oleson) Pagel's Parents",
+      "detail": "Julie's Pagel & Jurgens lines now reach 1793 East Frisia; checking the 1940/1950 Chickasaw Co. census opens her maternal Oleson tree too."
     }
   ]
 };

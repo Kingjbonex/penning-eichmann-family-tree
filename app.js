@@ -23,7 +23,7 @@
   const DEAD_ENDS_BY_ID = new Map(DEAD_ENDS.map((d) => [d.id, d]));
   const MARKERS_BY_ID = new Map(MARKERS.map((m) => [m.id, m]));
 
-  const GEN_ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+  const GEN_ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
   const GEN_TITLES = [
     "Children",
     "Subject, Spouse & Siblings",
@@ -34,8 +34,15 @@
     "3rd Great-Grandparents",
     "4th Great-Grandparents",
     "5th Great-Grandparents",
-    "6th Great-Grandparents"
+    "6th Great-Grandparents",
+    "7th Great-Grandparents",
+    "8th Great-Grandparents"
   ];
+  const EUROPE_PLACE_IDS = new Set([
+    "zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow", "westersode", "bad-windsheim",
+    "kirchheim-baden", "kappel-lolland", "fyresdal-telemark", "hurdal-buskerud",
+    "zidderich-mecklenburg", "neuendorf-pommern", "aurich-ostfriesland", "norwich-england"
+  ]);
 
   // ==================== APP STATE ====================
   const state = {
@@ -272,9 +279,9 @@
         x = PAD_X + depth * COL_STEP;
         y = PAD_Y + slot * ROW_STEP;
       } else {
-        // Bottom-to-top vertical tree: Gen 0 at very bottom, Gen 9 at top
+        // Bottom-to-top vertical tree: Gen 0 at very bottom, Gen XI at top
         x = PAD_X + slot * COL_STEP;
-        y = PAD_Y + (9 - p.gen) * ROW_STEP;
+        y = PAD_Y + (11 - p.gen) * ROW_STEP;
       }
 
       nodes.set(p.id, { person: p, x, y, w: CARD_W, h: CARD_H, slot });
@@ -483,9 +490,9 @@
     svgHtml += `<g id="treeFlowOverlay"></g>`;
     svg.innerHTML = svgHtml;
 
-    // 2. Render Generation Column Headers (Gen 0 through Gen IX)
+    // 2. Render Generation Column Headers (Gen 0 through Gen XI)
     let headersHtml = "";
-    for (let g = 0; g <= 9; g++) {
+    for (let g = 0; g <= 11; g++) {
       const gp = genPositions.get(g);
       if (!gp) continue;
       if (isHoriz) {
@@ -1009,14 +1016,14 @@
     const isGarryOnly = state.fanRoot === "garry-creed-jr";
     // RING_RADII[0] = core radius; ringDepth d draws from RING_RADII[d-1] to RING_RADII[d]
     const RING_RADII = isCombined
-      ? [54, 94, 134, 174, 214, 254, 294, 334, 374, 412, 448]
+      ? [48, 84, 120, 156, 192, 228, 264, 300, 336, 372, 408, 444, 476]
       : isStephOnly
-      ? [58, 112, 166, 220, 274, 328, 382, 434]
+      ? [54, 102, 150, 198, 246, 294, 342, 390, 438]
       : isGarryOnly
-      ? [58, 118, 178, 238, 298, 358, 418]
+      ? [54, 98, 142, 186, 230, 274, 318, 362, 406, 448]
       : isJulieOnly
-      ? [68, 194, 326]
-      : [56, 104, 152, 200, 248, 296, 344, 388, 430];
+      ? [62, 134, 206, 278, 350, 422]
+      : [52, 92, 132, 172, 212, 252, 292, 332, 372, 412, 450];
 
     const weights = new Map();
     function computeWeight(id) {
@@ -1365,15 +1372,15 @@
 
   // ==================== VIEW 3: LIVING HISTORY TIMELINE ====================
   const MILESTONES = [
-    { year: 1754, label: "1754 Maria Born", text: "Maria (Ziemer) Weber is born in Prussian Pomerania during the reign of Frederick the Great." },
-    { year: 1840, label: "1840 Pomerania", text: "Carl Weber & Bertha Jahnke are born in neighboring villages of Kreis Greifenberg, Pomerania." },
-    { year: 1862, label: "1862 Denmark", text: "Jørgen Hansen is born in Tybjerg, Vordingborg, Denmark." },
-    { year: 1883, label: "1883 Baltimore", text: "Ludwig & Ernestine Eichman arrive in Baltimore en route to their Dakota Territory homestead." },
+    { year: 1635, label: "1635 Baden", text: "Peter Deutsch is born in Heidelberg/Kirchheim, Baden during the Thirty Years' War." },
+    { year: 1714, label: "1714 Acadia", text: "Jean Baptiste Landry marries Madeleine Melanson at Saint-Charles-des-Mines, Grand-Pré, Nova Scotia." },
+    { year: 1754, label: "1754 Pomerania", text: "Maria (Ziemer) Weber is born in Prussian Pomerania while John Guyer II lives in Quaker North Carolina." },
+    { year: 1840, label: "1840 Prussia", text: "Carl Weber & Bertha Jahnke are born in Kreis Greifenberg, Pomerania, and Carl Pagel in Mecklenburg." },
+    { year: 1871, label: "1871 Bark Rjukan", text: "Ole Tarjesen Flaten sails from Telemark, Norway on the bark Rjukan to Houston County, Minnesota." },
+    { year: 1883, label: "1883 Baltimore", text: "Ludwig & Ernestine Eichman arrive in Baltimore en route to Dakota Territory; Jørgen Hansen emigrates from Denmark." },
     { year: 1897, label: "1897 Myrtle", text: "Peter Stanley Penning marries Pomeranian-born Augusta Weber in Freeborn County, Minnesota." },
-    { year: 1929, label: "1929 Christmas Eve", text: "Erhart Penning marries Hazel Hansen in Myrtle, MN—uniting Pomeranian and Danish lines." },
-    { year: 1936, label: "1936 Peak Overlap", text: "Eleanor Grapes is born outside Manchester, IA—peak multi-generational overlap across the family tree!" },
-    { year: 1954, label: "1954 Austin", text: "Elroy “Rocky” Penning marries Lois Jean Gieser in Austin, Minnesota." },
-    { year: 1999, label: "1999 Century Bridge", text: "Erhart (95), Hazel (~92), Isadora (85), Rocky, Lois, Willie, and Eleanor bridge into the 21st century." }
+    { year: 1936, label: "1936 Peak Overlap", text: "Eleanor Grapes is born outside Manchester, IA—peak multi-generational overlap across all five families!" },
+    { year: 1999, label: "1999 Century Bridge", text: "Erhart (95), Hazel (~92), Isadora (85), Rodney, Gertrude, Rocky, Lois, Willie, and Eleanor bridge into the 21st century." }
   ];
 
   function renderTimeline() {
@@ -1399,10 +1406,10 @@
       return a.branch.localeCompare(b.branch) || (a.birthYear || 0) - (b.birthYear || 0);
     });
 
-    const MIN_Y = 1750;
+    const MIN_Y = 1620;
     const MAX_Y = 2028;
     const LABEL_W = 224;
-    const CHART_W = 948;
+    const CHART_W = 1040;
     const TOTAL_W = LABEL_W + CHART_W + 76;
     const ROW_H = 26;
     const TOP_PAD = 54;
@@ -1417,7 +1424,7 @@
     let svg = `<svg viewBox="0 0 ${TOTAL_W} ${TOTAL_H}" width="${TOTAL_W}" height="${TOTAL_H}" xmlns="http://www.w3.org/2000/svg">`;
 
     // Decade gridlines & axis labels
-    for (let yr = 1760; yr <= 2020; yr += 20) {
+    for (let yr = 1640; yr <= 2020; yr += 20) {
       const x = xOf(yr);
       svg += `<line x1="${x}" y1="${TOP_PAD - 8}" x2="${x}" y2="${TOTAL_H - 12}" stroke="${gridCol}" stroke-width="1" />`;
       svg += `<text x="${x}" y="16" text-anchor="middle" fill="${mutedCol}" font-family="JetBrains Mono, monospace" font-size="10">${yr}</text>`;
@@ -1481,7 +1488,7 @@
   }
 
   function setScrubYear(year) {
-    state.scrubYear = Math.max(1754, Math.min(2025, year));
+    state.scrubYear = Math.max(1625, Math.min(2025, year));
     document.getElementById("yearScrubber").value = state.scrubYear;
     renderTimeline();
   }
@@ -1524,7 +1531,7 @@
       stopTimelinePlay();
       return;
     }
-    if (state.scrubYear >= 2024) state.scrubYear = 1754;
+    if (state.scrubYear >= 2024) state.scrubYear = 1625;
     btn.innerHTML = `<svg viewBox="0 0 14 14" fill="currentColor"><rect x="3" y="2.5" width="3" height="9" rx="1"/><rect x="8" y="2.5" width="3" height="9" rx="1"/></svg><span>Pause</span>`;
     state.timelineTimer = setInterval(() => {
       if (state.scrubYear >= 2025) {
@@ -1546,14 +1553,15 @@
 
   // ==================== VIEW 4: TRANSATLANTIC MIGRATION ATLAS ====================
   const ATLAS_REGIONS = {
-    transatlantic: { minLng: -134, maxLng: 28, minLat: 20, maxLat: 65 },
-    europe: { minLng: 3, maxLng: 23, minLat: 47.8, maxLat: 59 },
-    america: { minLng: -129, maxLng: -69, minLat: 30, maxLat: 51 }
+    transatlantic: { minLng: -134, maxLng: 28, minLat: 20, maxLat: 66 },
+    europe: { minLng: -4, maxLng: 22, minLat: 47.2, maxLat: 62.6 },
+    america: { minLng: -129, maxLng: -60, minLat: 29, maxLat: 51 }
   };
 
   function categoryToBranch(cat) {
     if (cat === "Penning & Weber") return "penning-weber";
     if (cat === "Hansen & Andersen") return "hansen-andersen";
+    if (cat === "Gieser & Flatten") return "gieser-flatten";
     if (cat === "Grapes & Lamphiear") return "grapes-bramow";
     if (cat === "Drewes & Guyer") return "drewes-guyer";
     if (cat === "Pagel & Oleson") return "pagel-oleson";
@@ -1662,13 +1670,27 @@
       "west-union": [-14, -12],
       "clermont-elgin": [14, -10],
       westersode: [-14, -10],
-      "bad-windsheim": [-14, 10],
+      "bad-windsheim": [14, 4],
       eldorado: [-14, -14],
       "bledsoe-tn": [14, 6],
       "centralia-il": [-14, 4],
       "poseyville-in": [14, 4],
       "grandview-ia": [-14, 14],
-      "nashua-waverly-ia": [-14, 0]
+      "nashua-waverly-ia": [-14, 0],
+      "kirchheim-baden": [-14, 4],
+      "kappel-lolland": [-14, -10],
+      "fyresdal-telemark": [-14, 4],
+      "hurdal-buskerud": [14, -4],
+      "zidderich-mecklenburg": [-14, 12],
+      "neuendorf-pommern": [14, 14],
+      "aurich-ostfriesland": [-14, -4],
+      "norwich-england": [-14, 4],
+      "grand-pre-acadia": [-14, -12],
+      "new-london-ct": [14, 6],
+      "perquimans-nc": [14, 8],
+      "albemarle-va": [14, 2],
+      "houston-mn": [14, -4],
+      "holton-ks": [-14, 4]
     };
 
     const shortLabels = {
@@ -1678,14 +1700,28 @@
       juniata: "Juniata Co., PA",
       "west-union": "West Union",
       "clermont-elgin": "Clermont & Elgin",
-      westersode: "Westersode",
+      westersode: "Cadenberge / Westersode",
       "bad-windsheim": "Bad Windsheim",
       eldorado: "Eldorado, IA",
       "bledsoe-tn": "Bledsoe Co., TN",
       "centralia-il": "Centralia, IL",
       "poseyville-in": "Poseyville, IN",
       "grandview-ia": "Grandview, IA",
-      "nashua-waverly-ia": "Nashua / Waverly"
+      "nashua-waverly-ia": "Nashua / Waverly",
+      "kirchheim-baden": "Heidelberg, Baden",
+      "kappel-lolland": "Kappel, Lolland",
+      "fyresdal-telemark": "Telemark, Norway",
+      "hurdal-buskerud": "Hurdal & Buskerud, NO",
+      "zidderich-mecklenburg": "Mecklenburg",
+      "neuendorf-pommern": "Neuendorf / Kolberg",
+      "aurich-ostfriesland": "Aurich, East Frisia",
+      "norwich-england": "Norwich, England",
+      "grand-pre-acadia": "Grand-Pré, Acadia",
+      "new-london-ct": "New London, CT",
+      "perquimans-nc": "Perquimans, NC",
+      "albemarle-va": "Albemarle, VA",
+      "houston-mn": "Houston, MN",
+      "holton-ks": "Holton, KS / OK"
     };
 
     MARKERS.forEach((m, idx) => {
@@ -1697,9 +1733,9 @@
       const anchor = ox < 0 ? "end" : "start";
       const shortCity = shortLabels[m.id] || m.label.split(",")[0];
       const showLabel = isSelected ||
-        (state.atlasRegion === "transatlantic" && ["zirkwitz", "tybjerg", "westersode", "bad-windsheim", "baltimore", "austin", "salem-sf", "santa-rosa", "bledsoe-tn"].includes(m.id)) ||
-        (state.atlasRegion === "europe") ||
-        (state.atlasRegion === "america" && !["myrtle", "glenville", "elkader", "clermont-elgin", "eldorado", "nashua-waverly-ia", "manchester"].includes(m.id));
+        (state.atlasRegion === "transatlantic" && ["zirkwitz", "fyresdal-telemark", "norwich-england", "kirchheim-baden", "grand-pre-acadia", "perquimans-nc", "austin", "salem-sf", "santa-rosa", "bledsoe-tn"].includes(m.id)) ||
+        (state.atlasRegion === "europe" && !["sellin", "kussin", "neuendorf-pommern"].includes(m.id)) ||
+        (state.atlasRegion === "america" && !["myrtle", "glenville", "elkader", "clermont-elgin", "eldorado", "nashua-waverly-ia", "manchester", "houston-mn", "juniata"].includes(m.id));
 
       svg += `
         <g class="atlas-pin" data-place="${m.id}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
@@ -1743,7 +1779,7 @@
     if (!ch) return;
     state.selectedPlaceId = ch.placeId;
     if (autoZoom) {
-      if (["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow", "westersode", "bad-windsheim"].includes(ch.placeId)) {
+      if (EUROPE_PLACE_IDS.has(ch.placeId)) {
         state.atlasRegion = "europe";
       } else if (ch.placeId === "baltimore") {
         state.atlasRegion = "transatlantic";
@@ -1848,35 +1884,34 @@
     const storiesEl = document.getElementById("storiesGrid");
     storiesEl.innerHTML = `
       <article class="story-card">
-        <span class="eyebrow">Paternal Line &middot; 9 Generations &middot; 1754–2026</span>
-        <h3>Story of the Penning &amp; Gieser Line</h3>
-        <p>The deepest verified root in the entire tree runs through your paternal great-great-grandmother, ${inlineLink("augusta-weber", "Auguste Wilhelmine Friederike Weber")}. Evangelical church-book indexes for Kreis Greifenberg in Prussian Pomerania (now northwestern Poland) trace her father’s family back four more generations in the village of Zirkwitz: from ${inlineLink("carl-weber", "Carl Gottlieb Ferdinand Weber")} (a day laborer in Tressin, Parpart, and Zirkwitz) to ${inlineLink("martin-weber", "Martin Wilhelm Weber")}, ${inlineLink("christian-weber", "Christian Friedrich Weber")} (a village cottager, or <em>Kossäth</em>), and ${inlineLink("joachim-weber", "Joachim Weber")} and ${inlineLink("maria-ziemer", "Maria Ziemer")}, born in 1754. After raising eleven children in Pomerania, Carl and ${inlineLink("bertha-jahnke", "Bertha (Jahnke) Weber")} brought their family to southern Minnesota, where Augusta married ${inlineLink("peter-penning", "Peter Stanley Penning")} in Freeborn County in 1897.</p>
-        <p>One generation later, their son ${inlineLink("erhart-penning", "Erhart Emil Penning")} married ${inlineLink("hazel-hansen", "Hazel Margaret Hansen")} in Myrtle, Minnesota, on Christmas Eve 1929—uniting the Pomeranian-German line with a Danish-American line from Tybjerg, Denmark (${inlineLink("jorgen-hansen", "Jørgen Hansen")}) and Riceland Township, Minnesota (${inlineLink("anna-andersen", "Anna Andersen")}). Erhart and Hazel farmed back and forth across the Minnesota–Iowa border near London, Northwood, Otranto, and Lyle. Their oldest son, ${inlineLink("elroy-penning", "Elroy “Rocky” Penning")} (1930–2009), married Austin native ${inlineLink("lois-gieser", "Lois Jean Gieser")} (1932–2024) in 1954. Lois’s mother, ${inlineLink("emma-flatten", "Emma Andrena Flatten")} (1891–1969), had lived an earlier chapter in northern Minnesota’s Hubbard County with first husband Anton Mythen before marrying ${inlineLink("arthur-gieser", "Arthur Gieser")} in Austin—which is why Lois grew up with older half-brother Elmer “Bud” Mytten and sister Evelyn Madison.</p>
+        <span class="eyebrow">Paternal Line &middot; 12 Generations &middot; 1625–2026</span>
+        <h3>Story of the Penning, Gieser &amp; Flatten Line</h3>
+        <p>Your paternal ancestry now spans <strong>401 years</strong> across four European homelands. Through ${inlineLink("arthur-gieser", "Arthur Gieser")}’s father ${inlineLink("johann-jakob-gieser-1846", "Johann Jakob Gieser")} (1846–1926), German Protestant church books in <strong>Kirchheim &amp; Heidelberg, Baden</strong> trace the Gieser, Pfisterer, Ulrich, and Deutsch families all the way back to ${inlineLink("philipp-gieser", "Philipp Gieser")} (1655–1697) and ${inlineLink("peter-deutsch", "Peter Deutsch")} (1635–1724). Arthur’s mother, ${inlineLink("mary-olson-1864", "Mary Olson")} (1864–1960), adds a deep Danish root on <strong>Lolland Island</strong> (${inlineLink("hendrik-olsen", "Hendrik Olsen")} &rarr; ${inlineLink("niels-rod-1625", "Niels Rød")}, b. 1625 in Kappel)—while ${inlineLink("emma-flatten", "Emma Anderena Flatten")}’s parents ${inlineLink("ole-o-flatten", "Ole O. Flatten")} and ${inlineLink("ingebor-moen", "Ingebor Moen")} trace back to 1700 in <strong>Fyresdal &amp; Mo, Telemark, Norway</strong> (${inlineLink("ole-tarjesen-flaten", "Ole Tarjesen Flaten")} sailed in 1871 on the bark <em>Rjukan</em>).</p>
+        <p>On the Penning–Weber–Hansen half, Pomeranian church books trace ${inlineLink("augusta-weber", "Augusta Weber")} back to 1754 in Zirkwitz (${inlineLink("maria-ziemer", "Maria Ziemer")}), where she married German-born ${inlineLink("peter-penning", "Peter Stanley Penning")} (1868–1924, son of ${inlineLink("john-penning", "John Penning")} &amp; Sophia). Their son ${inlineLink("erhart-penning", "Erhart Penning")} married ${inlineLink("hazel-hansen", "Hazel Hansen")} in 1929, whose Danish ancestors (${inlineLink("jorgen-hansen", "Jørgen Hansen")} &amp; ${inlineLink("anna-andersen", "Anna Andersen")}) now climb back to 1709–1723 across Zealand (${inlineLink("anders-olsen-1752", "Anders Olsen")} &amp; ${inlineLink("niels-steffensen", "Niels Steffensen")}).</p>
       </article>
       <article class="story-card">
-        <span class="eyebrow" style="color:var(--branch-eichmann);">Maternal Line &middot; 7 Generations &middot; 1815–2026</span>
-        <h3>Story of the Eichmann &amp; Grapes Line</h3>
-        <p>Your maternal grandfather’s line begins in the records in Gerzlow, Kreis Soldin, in the Neumark region of Brandenburg, Prussia (now Jarosławsko, Poland), where ${inlineLink("ludwig-eichman", "Ludwig John Eichman", "maternal")} was born in 1852 (brother to Frederich J. and August Eichman) and married ${inlineLink("ernestine-schultz", "Ernestine Wilhelmina “Minnie” Schultz", "maternal")} (b. May 1857) in 1879. They immigrated through Baltimore in 1883 with eldest daughter Emelie Bertha (1880–1953) and staked a homestead in Clarno Township, Lake County, South Dakota—where daughters Ida Johanna Sophia Weerts (1884–1967) and son ${inlineLink("edward-eichmann", "Edward William Eichmann", "maternal")} (1888–1974) grew up. After Ludwig and Minnie retired to Santa Rosa, California, Edward and ${inlineLink("frances-horning", "Frances Johana Horning", "maternal")} (married in Canistota in 1911) raised ten children on the homestead—the youngest of whom was ${inlineLink("wilbert-eichmann", "Wilbert Franklin “Willie” Eichmann", "maternal")}, born June 25, 1933.</p>
-        <p>On your maternal grandmother’s side, deeper WikiTree and Iowa records extend ${inlineLink("chester-grapes", "Chester Burdette Grapes", "maternal")} (1909–1952) three additional generations (marked Probable pending 1910/1920 census confirmation) through ${inlineLink("james-grapes-sr", "James Edward Grapes Sr.", "maternal")} (1877–1948, Delaware Co., IA &rarr; Salem, SD) and ${inlineLink("augusta-lamphiear", "Augusta Ellen Lamphiear", "maternal")} (1881–1911) back to ${inlineLink("jeremiah-grapes", "Jeremiah B. Grapes", "maternal")} &amp; ${inlineLink("samuel-grapes", "Samuel Grapes", "maternal")} (~1815, Juniata Co., PA) and ${inlineLink("ambrose-lamphiear", "Ambrose Lamphiear", "maternal")} (Galena, IL) &amp; Ontario-born ${inlineLink("edith-gray", "Edith L. Gray", "maternal")} (Bayham, Canada). Chester and ${inlineLink("isadora-bramow", "Isadora Isabella Maria Bramow", "maternal")} (1914–2009, who later married Ray Marquardt after Chester’s passing) moved from outside Manchester, Iowa to Salem, South Dakota—where ${inlineLink("eleanor-grapes", "Eleanor Marie", "maternal")} married Willie Eichmann on December 23, 1956, beginning a 66-year partnership of teaching, church music, and Laborers For Christ.</p>
+        <span class="eyebrow" style="color:var(--branch-eichmann);">Maternal Line &middot; 11 Generations &middot; 1682–2026</span>
+        <h3>Story of the Eichmann, Horning, Grapes &amp; Bramow Line</h3>
+        <p>Your maternal tree unites German pioneers with unexpected <strong>French-Acadian</strong> and <strong>Colonial New England</strong> roots. ${inlineLink("ludwig-eichman", "Ludwig John Eichman", "maternal")} (1852–1924) and ${inlineLink("ernestine-schultz", "Ernestine Schultz", "maternal")} (daughter of ${inlineLink("augusta-retzlaf", "Augusta Retzlaf", "maternal")}, 1829–1919) emigrated from Gerzlow, Brandenburg in 1883 to Lake County, South Dakota. Their son ${inlineLink("edward-eichmann", "Edward Eichmann", "maternal")} married ${inlineLink("frances-horning", "Frances Johana Horning", "maternal")}, whose parents ${inlineLink("robert-horning", "Robert Horning", "maternal")} and ${inlineLink("louise-schwader", "Louise Schwader", "maternal")} now unlock <strong>Neuendorf, Pomerania</strong> (${inlineLink("johann-horning-1790", "Johann Hörning", "maternal")}), <strong>Mecklenburg-Schwerin</strong> (${inlineLink("fritz-schwader", "Fritz Schwader", "maternal")} &amp; ${inlineLink("louisa-wittenberg", "Louisa Wittenberg", "maternal")}), and 1742 Kolberg (${inlineLink("joachim-pierstorff-1742", "Joachim Pierstorff", "maternal")}).</p>
+        <p>On your grandmother ${inlineLink("eleanor-grapes", "Eleanor Grapes", "maternal")}’s side, FamilySearch confirmed ${inlineLink("chester-grapes", "Chester Burdette Grapes", "maternal")} (b. Kingfisher, OK) as the son of ${inlineLink("james-grapes-sr", "James E. Grapes Sr.", "maternal")} &amp; ${inlineLink("augusta-lamphiear", "Augusta Lamphiear", "maternal")}—unlocking both <strong>Colonial Connecticut</strong> (${inlineLink("solomon-lamphere-1708", "Solomon Lamphere", "maternal")}, 1708–1782, Norwich) and <strong>Grand-Pré, Acadia (Nova Scotia)</strong> (${inlineLink("jean-baptiste-landry-1699", "Jean Baptiste Landry", "maternal")}, m. 1714 at Saint-Charles-des-Mines!). Meanwhile, ${inlineLink("isadora-bramow", "Isadora Bramow", "maternal")}’s parents ${inlineLink("frederick-bramow", "Frederick Christian Bramow", "maternal")} (sailed 1891 on <em>Rhaetia</em>) and ${inlineLink("minnie-sommer", "Minnie Sommer", "maternal")} hail from <strong>Zidderich &amp; Crivitz, Mecklenburg-Schwerin</strong>.</p>
       </article>
       <article class="story-card span-wide">
-        <span class="eyebrow" style="color:var(--branch-drewes);">Stephanie’s Lineage &middot; 7 Generations &middot; 1790s Hanover &amp; Bavaria &rarr; Fayette County, Iowa</span>
-        <h3>Story of the Drewes, Koester &amp; Guyer Line</h3>
-        <p>Your wife ${inlineLink("stephanie-penning", "Stephanie (Drewes) Penning", "spouse")} grew up in West Union, Fayette County, Iowa alongside sister ${inlineLink("dawn-creed", "Dawn (Drewes) Creed", "spouse")} and brother ${inlineLink("greg-drewes", "Gregory “Greg” Drewes", "spouse")}. Their parents, ${inlineLink("steve-drewes", "Steven “Steve” Drewes", "spouse")} and ${inlineLink("olivia-guyer", "Olivia Thelma (Guyer) Drewes", "spouse")} (1945–2017), married at Zion Lutheran Church in West Union on July 10, 1965, sharing 51 years together while Olivia ran a beloved in-home daycare for over three decades.</p>
-        <p>Steve’s parents, West Union farmers ${inlineLink("rodney-drewes", "Rodney H. Drewes", "spouse")} (1915–2004) and ${inlineLink("gertrude-koester", "Gertrude E. Koester", "spouse")} (1915–2000), unite four deeply rooted German-Lutheran pioneer families of Eldorado, Iowa. Rodney’s parents were ${inlineLink("john-drewes", "John Diedrich Drewes", "spouse")} (1889–1966, son of ${inlineLink("henry-drewes", "Henry Drewes", "spouse")} &amp; ${inlineLink("adelaide-ney", "Adelheid Ney", "spouse")}) and ${inlineLink("verna-grafenberg", "Verna E. Grafenberg", "spouse")} (1894–1973, daughter of German-born Holstein breeder ${inlineLink("max-grafenberg", "Max Fredwig Grafenberg", "spouse")} &amp; ${inlineLink("mary-trapp", "Mary Anna Trapp", "spouse")}, and granddaughter of ${inlineLink("william-grafenberg", "William Grafenberg", "spouse")} &amp; ${inlineLink("hulda-schatz", "Hulda Schatz", "spouse")}). Gertrude’s father, ${inlineLink("philip-koester", "Philip Henry Koester", "spouse")} (1879–1964, married ${inlineLink("clara-hanneman", "Clara Annetta Hanneman", "spouse")} in 1903), traces directly back to Hanover and Bavaria: his father ${inlineLink("johann-koster", "Johann Köster", "spouse")} (1851–1925) came from Westersode, Hanover with his widowed mother ${inlineLink("anna-ahrens", "Anna Margaretha Ahrens", "spouse")} (1819–1901, daughter of ${inlineLink("gerd-ahrens", "Gerd Ahrens", "spouse")} &amp; ${inlineLink("trine-steffens", "Trine Adelheid Steffens", "spouse")}) and married ${inlineLink("anna-maria-trapp", "Anna Maria Trapp", "spouse")} (b. 1851 in Bad Windsheim, Bavaria) in Fort Atkinson in 1870.</p>
-        <p>On Olivia’s side, her parents ${inlineLink("aubrey-guyer", "Aubrey Clifford Guyer", "spouse")} and ${inlineLink("mabel-christianson", "Mabel Etta Christianson", "spouse")} married in Clermont in August 1927 (celebrating their 50th anniversary in 1977) and raised fifteen children on their farm near Elgin—tracing back to Dover Township farmers ${inlineLink("ethan-guyer-sr", "Ethan Grant Guyer", "spouse")} (b. ~1864) and ${inlineLink("emma-nelson", "Emma Josephine Nelson", "spouse")} (b. ~1876), and Clermont’s ${inlineLink("ole-christianson", "Ole Christianson", "spouse")}.</p>
+        <span class="eyebrow" style="color:var(--branch-drewes);">Stephanie’s Lineage &middot; 10 Generations &middot; 1710 Quaker NC, Norway, Hanover, Bavaria &amp; Pomerania</span>
+        <h3>Story of the Drewes, Koester, Guyer &amp; Christianson Line</h3>
+        <p>Your wife ${inlineLink("stephanie-penning", "Stephanie (Drewes) Penning", "spouse")} grew up in West Union, Iowa alongside ${inlineLink("dawn-creed", "Dawn Creed", "spouse")} and ${inlineLink("greg-drewes", "Greg Drewes", "spouse")}. On ${inlineLink("steve-drewes", "Steve Drewes", "spouse")}’s side, ${inlineLink("rodney-drewes", "Rodney Drewes", "spouse")} and ${inlineLink("gertrude-koester", "Gertrude Koester", "spouse")} unite neighbors from northern Germany: ${inlineLink("henry-drewes", "Henry Drewes", "spouse")}’s parents ${inlineLink("dietrich-drews", "Dietrich Drews", "spouse")} &amp; ${inlineLink("anna-winter", "Anna Winter", "spouse")} married in <strong>Cadenberge, Hanover</strong> (1850, climbing to ${inlineLink("claus-drewes-1767", "Claus Drewes", "spouse")}, b. 1767)—just four miles from ${inlineLink("johann-koster", "Johann Köster", "spouse")}’s home in Westersode! ${inlineLink("clara-hanneman", "Clara Hanneman", "spouse")} adds Pomeranian roots via ${inlineLink("fredericka-groth", "Fredericka Groth", "spouse")} (1842–1935), alongside ${inlineLink("anna-maria-trapp", "Anna Maria Trapp", "spouse")} from Bad Windsheim, Bavaria.</p>
+        <p>On ${inlineLink("olivia-guyer", "Olivia Guyer", "spouse")}’s side, FamilySearch revealed a surprise: ${inlineLink("ethan-guyer-sr", "Ethan Grant Guyer", "spouse")} (1864–1954) descends from <strong>Colonial Quaker pioneers in Perquimans County, North Carolina</strong>—climbing through ${inlineLink("jesse-elias-guyer", "Jesse Elias", "spouse")}, ${inlineLink("samuel-guyer-1816", "Samuel", "spouse")} &amp; ${inlineLink("eliza-albertson", "Eliza Albertson", "spouse")}, and ${inlineLink("jesse-guyer-1777", "Jesse", "spouse")} to ${inlineLink("john-guyer-1710", "John Guyer I", "spouse")} (1710–1754)! Equally rich are Olivia’s three <strong>Norwegian parish lines</strong>: ${inlineLink("emma-nelson", "Emma Josephine Nelson", "spouse")} from <strong>Hurdal, Akershus</strong> (${inlineLink("ole-christian-nilsen", "Ole Christian Nilsen", "spouse")}), ${inlineLink("ole-christianson", "Ole Christianson", "spouse")} from <strong>Nes &amp; Flå, Buskerud</strong> (${inlineLink("christian-grimsgaard", "Christian Grimsgaard", "spouse")}, 1816), and wife ${inlineLink("clara-ruroden", "Clara Josephine Ruroden", "spouse")} from <strong>Gran, Oppland</strong> (${inlineLink("thorsten-ruroden", "Thorsten Ruroden", "spouse")}).</p>
       </article>
       <article class="story-card">
-        <span class="eyebrow" style="color:var(--branch-pagel);">Julie’s Lineage &middot; 4 Generations &middot; Shell Rock, Nashua &amp; Waverly, Iowa</span>
+        <span class="eyebrow" style="color:var(--branch-pagel);">Julie’s Lineage &middot; 7 Generations &middot; 1793 East Frisia &amp; Mecklenburg &rarr; Iowa</span>
         <h3>Story of Julie (Pagel) Drewes’s Line</h3>
-        <p>${inlineLink("greg-drewes", "Gregory “Greg” Drewes", "spouse")} married ${inlineLink("julie-pagel", "Julie (Pagel) Drewes", "pagel")}, raising sons ${inlineLink("sean-drewes", "Sean Drewes", "pagel")} and ${inlineLink("daniel-drewes", "Daniel Drewes", "pagel")} in Waverly, Iowa. Julie’s father, ${inlineLink("duane-pagel", "Duane Lavern Pagel", "pagel")} (1934–2017), was born in Shell Rock, Butler County, Iowa, served in the U.S. Army in Yokohama, Japan (1955–1957), and married ${inlineLink("janet-oleson", "Janet (Oleson) Pagel", "pagel")} on April 10, 1960. Together they farmed near Nashua before Duane worked for the Iowa Department of Transportation.</p>
-        <p>Duane was the son of ${inlineLink("carl-pagel", "Carl Pagel", "pagel")} and ${inlineLink("anna-jurgens", "Anna (Jurgens) Pagel", "pagel")} of Shell Rock and Waverly, Iowa, who raised five children—Duane, Joseph Wayne (1939–2024), Richard, Myrna (Klunder), and Judy (VanRaden). Two clean research frontiers remain to push Julie’s tree further back: the 1940/1950 Butler County censuses for Carl Pagel &amp; Anna Jurgens, and Janet Oleson’s parents in Chickasaw or Bremer County.</p>
+        <p>${inlineLink("greg-drewes", "Greg Drewes", "spouse")} and ${inlineLink("julie-pagel", "Julie (Pagel) Drewes", "pagel")} raise sons ${inlineLink("sean-drewes", "Sean", "pagel")} and ${inlineLink("daniel-drewes", "Daniel", "pagel")} in Waverly, Iowa. FamilySearch records unlocked both of ${inlineLink("duane-pagel", "Duane Pagel", "pagel")}’s parents—${inlineLink("carl-pagel", "Carl Louis Pagel", "pagel")} (1905–1981) and ${inlineLink("anna-jurgens", "Anna Sylvia Jurgens", "pagel")}—all the way back to <strong>East Frisia</strong> and <strong>Mecklenburg, Germany</strong>!</p>
+        <p>Carl’s father ${inlineLink("louis-fred-pagel", "Louis Fred Pagel", "pagel")} (1872 Holton, KS – 1955 Shell Rock, IA) was the son of Mecklenburg immigrant ${inlineLink("carl-pagel-1840", "Carl Pagel", "pagel")} (b. 1840), while mother ${inlineLink("alice-poppen", "Alice Harms Poppen", "pagel")} (1874 Oldeborg) and Anna’s parents ${inlineLink("george-juergens", "George Juergens", "pagel")} (1884 Viktorbur) &amp; ${inlineLink("jennie-weichers", "Jennie Weichers", "pagel")} trace through <strong>Aurich, Engerhafe, Visquard, Hesel &amp; Strackholt</strong> back to 1793.</p>
       </article>
       <article class="story-card">
-        <span class="eyebrow" style="color:var(--branch-creed);">Garry’s Lineage &middot; 7 Generations &middot; Early-1800s Tennessee &rarr; Illinois &rarr; Indiana &rarr; Iowa</span>
+        <span class="eyebrow" style="color:var(--branch-creed);">Garry’s Lineage &middot; 11 Generations &middot; Colonial Virginia, England, TN, IL, IN &amp; OK &rarr; Iowa</span>
         <h3>Story of Garry Creed’s Line</h3>
-        <p>${inlineLink("dawn-creed", "Dawn (Drewes) Creed", "spouse")} married ${inlineLink("garry-creed-jr", "Garry Creed Jr.", "creed")}, raising ${inlineLink("bethany-creed", "Bethany", "creed")}, ${inlineLink("kyle-creed", "Kyle", "creed")}, ${inlineLink("tyler-creed", "Tyler", "creed")}, and ${inlineLink("hannah-creed", "Hannah Creed", "creed")} in Center Point, Iowa. Garry Jr.’s parents—${inlineLink("garry-creed-sr", "Garry Creed Sr.", "creed")} and Poseyville, Indiana native ${inlineLink("linda-miller", "Linda Lou (Miller) Creed", "creed")} (1945–2015, daughter of ${inlineLink("laverne-miller", "LaVerne Miller", "creed")} and ${inlineLink("violet-christmas", "Violet Christmas", "creed")})—married in East Dubuque in 1965 and settled in Grandview and Muscatine, Iowa.</p>
-        <p>Garry’s paternal line reaches back seven verified generations into early-1800s Tennessee. His grandparents ${inlineLink("dwight-creed", "Dwight Samuel Creed", "creed")} (1916–1984) and ${inlineLink("donna-carter", "Donna Earline Carter", "creed")} (1925–2021, Centralia’s City Treasurer for 29 years, daughter of ${inlineLink("charlie-carter", "Charlie Carter", "creed")} &amp; ${inlineLink("fannie-williams", "Fannie Williams", "creed")}) lived in Centralia, Illinois. Dwight was the son of coal miner ${inlineLink("earl-creed", "Earl Newton Creed", "creed")} (1891–1931) and ${inlineLink("vivian-garren", "Vivian Mae Garren", "creed")} (1895–1945, daughter of ${inlineLink("walter-garren", "Walter Garren", "creed")} &amp; ${inlineLink("harriet-sanders", "Harriet Sanders", "creed")}), grandson of ${inlineLink("james-creed-jr", "James Henderson Creed Jr.", "creed")} (1851–1909) and ${inlineLink("cora-warren", "Cora Angeline Warren", "creed")} (1869–1898), and great-grandson of Tennessee natives ${inlineLink("james-creed-sr", "James Henderson Creed Sr.", "creed")} (1827–1902, son of ${inlineLink("robert-creed", "Robert Creed", "creed")} &amp; ${inlineLink("elizabeth-reed", "Elizabeth Reed", "creed")}) and ${inlineLink("stacey-randolph", "Stacey Jane Randolph", "creed")} (1827–1885, born in Bledsoe County, TN to ${inlineLink("william-randolph", "William Randolph", "creed")} &amp; ${inlineLink("nancy-reed", "Nancy Reed", "creed")}).</p>
+        <p>${inlineLink("dawn-creed", "Dawn Creed", "spouse")} and ${inlineLink("garry-creed-jr", "Garry Creed Jr.", "creed")} raise ${inlineLink("bethany-creed", "Bethany", "creed")}, ${inlineLink("kyle-creed", "Kyle", "creed")}, ${inlineLink("tyler-creed", "Tyler", "creed")}, and ${inlineLink("hannah-creed", "Hannah", "creed")} in Center Point, Iowa. On Garry’s mother ${inlineLink("linda-miller", "Linda Lou Miller", "creed")}’s side, ${inlineLink("laverne-miller", "LaVerne Albert Miller", "creed")} (b. 1919 Chelsea, OK) and ${inlineLink("violet-christmas", "Violet Louise Christmas", "creed")} (b. 1923 Posey Co., IN) trace back through ${inlineLink("john-albert-miller", "John Albert Miller", "creed")} and ${inlineLink("alva-christmas", "Alva Earl Christmas", "creed")} across Indiana, Arkansas, Kentucky, and Oklahoma.</p>
+        <p>On ${inlineLink("garry-creed-sr", "Garry Sr.", "creed")}’s side, ${inlineLink("dwight-creed", "Dwight Creed", "creed")} &amp; ${inlineLink("donna-carter", "Donna Carter", "creed")} (parents ${inlineLink("charlie-carter", "Charley Carter", "creed")} &amp; ${inlineLink("fannie-williams", "Fanny Williams", "creed")}) connect through ${inlineLink("james-creed-sr", "Capt. James Henderson Creed", "creed")} &amp; ${inlineLink("stacey-randolph", "Stacey Randolph", "creed")} straight into <strong>Colonial Virginia</strong>: ${inlineLink("peyton-randolph", "Peyton Randolph", "creed")} (1760–1851) &rarr; ${inlineLink("henry-randolph-1710", "Henry Randolph", "creed")} (1710 England &rarr; Albemarle Co., VA, confirmed!), plus a Probable Creed chain through ${inlineLink("matthew-creed-1722", "Matthew Creed", "creed")} (Orange Co., VA) to ${inlineLink("matthew-john-creed-1691", "Matthew John Creed", "creed")} (m. 1710 Norwich, England).</p>
       </article>
     `;
     storiesEl.querySelectorAll(".inline-person-link").forEach((btn) => {
@@ -2164,7 +2199,7 @@
       atlasBtn.addEventListener("click", () => {
         closeDossier();
         state.selectedPlaceId = p.placeIds[0];
-        if (["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow", "westersode", "bad-windsheim"].includes(state.selectedPlaceId)) {
+        if (EUROPE_PLACE_IDS.has(state.selectedPlaceId)) {
           state.atlasRegion = "europe";
         } else {
           state.atlasRegion = "america";
@@ -2269,7 +2304,7 @@
         action: () => {
           closeCmd();
           state.selectedPlaceId = m.id;
-          state.atlasRegion = ["zirkwitz", "sellin", "kussin", "tybjerg", "gerzlow", "westersode", "bad-windsheim"].includes(m.id) ? "europe" : "america";
+          state.atlasRegion = EUROPE_PLACE_IDS.has(m.id) ? "europe" : "america";
           switchView("atlas");
         }
       });
@@ -2316,9 +2351,9 @@
 
   // ==================== BUILD STATIC CHROME & BIND EVENTS ====================
   function buildDockControls() {
-    // Generation Jump Pills (0..IX)
+    // Generation Jump Pills (0..XI)
     const genPills = document.getElementById("genJumpPills");
-    genPills.innerHTML = Array.from({ length: 10 }, (_, g) => {
+    genPills.innerHTML = Array.from({ length: 12 }, (_, g) => {
       return `<button class="gen-pill" data-gen="${g}" title="Jump to Generation ${GEN_ROMAN[g]} (${GEN_TITLES[g]})">${GEN_ROMAN[g]}</button>`;
     }).join("");
     genPills.querySelectorAll(".gen-pill").forEach((btn) => {
